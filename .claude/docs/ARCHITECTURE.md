@@ -7,7 +7,7 @@
 - **Routing**: TanStack Router (file-based)
 - **Styling**: Tailwind CSS v4 with CSS custom properties
 - **UI Primitives**: shadcn/ui (Radix-based) in `src/shared/ui/`
-- **State**: Zustand (UI state), React Query (server state)
+- **State**: React Query (server state)
 - **Deploy**: Netlify (auto-deploy from `production` branch)
 - **CI**: GitHub Actions (lint + typecheck + build on push/PR)
 
@@ -62,11 +62,11 @@ src/
 | Route | Page | Status |
 |-------|------|--------|
 | `/` | Home (bento grid) | Complete |
-| `/about` | About | Scaffold |
-| `/projects` | Projects listing | Scaffold |
-| `/projects/$slug` | Project detail | Scaffold |
-| `/blog` | Blog listing | Scaffold |
-| `/blog/$slug` | Blog post | Scaffold |
+| `/about` | About | Built |
+| `/projects` | Projects listing | Built |
+| `/projects/$slug` | Project detail | Built |
+| `/blog` | Blog listing | Built |
+| `/blog/$slug` | Blog post | Built |
 | `/demos` | Demos listing | Scaffold |
 | `/demos/$slug` | Demo detail | Scaffold |
-| `/contact` | Contact | Scaffold |
+| `/contact` | Contact | Built |

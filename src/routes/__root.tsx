@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react"
 import { createRootRoute, Outlet } from "@tanstack/react-router"
 import { Header } from "@/widgets/header"
 import { Footer } from "@/widgets/footer"
+import { ErrorBoundary } from "@/shared/ui"
 
 const TanStackRouterDevtools =
   import.meta.env.PROD
@@ -21,7 +22,9 @@ function RootLayout() {
     <div className="flex min-h-screen flex-col bg-bg">
       <Header />
       <main className="flex-1">
-        <Outlet />
+        <ErrorBoundary>
+          <Outlet />
+        </ErrorBoundary>
       </main>
       <Footer />
       <Suspense>
