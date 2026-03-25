@@ -1,0 +1,8 @@
+node_modules
+dist
+.worktrees
+.claude
+.agents
+src/routeTree.gen.ts
+package-lock.json
+*.json
