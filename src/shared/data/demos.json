@@ -1,0 +1,46 @@
+[
+  {
+    "slug": "neural-canvas",
+    "title": "Neural Canvas",
+    "description": "Real-time image generation using diffusion models directly in the browser via WebGPU.",
+    "tags": ["WebGPU", "Diffusion Models", "ONNX Runtime", "Canvas API"],
+    "featured": true,
+    "demoUrl": "https://parkermanning.dev/demos/neural-canvas",
+    "githubUrl": "https://github.com/parkermanning/neural-canvas",
+    "imageUrl": "/images/demos/neural-canvas.png",
+    "category": "AI/ML"
+  },
+  {
+    "slug": "code-diff-visualizer",
+    "title": "Code Diff Visualizer",
+    "description": "Side-by-side code diff tool with syntax highlighting, line-level comments, and inline suggestions powered by an LLM.",
+    "tags": ["Monaco Editor", "OpenAI API", "Diff Algorithm", "TypeScript"],
+    "featured": true,
+    "demoUrl": "https://parkermanning.dev/demos/code-diff-visualizer",
+    "githubUrl": "https://github.com/parkermanning/code-diff-visualizer",
+    "imageUrl": "/images/demos/code-diff-visualizer.png",
+    "category": "Developer Tools"
+  },
+  {
+    "slug": "motion-primitives",
+    "title": "Motion Primitives",
+    "description": "A playground of reusable animated UI components built with Framer Motion and Tailwind CSS.",
+    "tags": ["Framer Motion", "Tailwind CSS", "React", "Animation"],
+    "featured": false,
+    "demoUrl": "https://parkermanning.dev/demos/motion-primitives",
+    "githubUrl": "https://github.com/parkermanning/motion-primitives",
+    "imageUrl": "/images/demos/motion-primitives.png",
+    "category": "UI Components"
+  },
+  {
+    "slug": "query-lens",
+    "title": "Query Lens",
+    "description": "Interactive SQL query explorer that visualizes execution plans and query performance metrics in real time.",
+    "tags": ["D3.js", "PostgreSQL", "WebSockets", "Vite"],
+    "featured": false,
+    "demoUrl": "https://parkermanning.dev/demos/query-lens",
+    "githubUrl": "https://github.com/parkermanning/query-lens",
+    "imageUrl": "/images/demos/query-lens.png",
+    "category": "Data Visualization"
+  }
+]
