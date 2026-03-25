@@ -67,3 +67,6 @@ export * from "./alert"
 export * from "./progress"
 export * from "./toast"
 export * from "./error-boundary"
+
+// Accessibility
+export * from "./skip-nav"
