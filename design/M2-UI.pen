@@ -1,0 +1,74 @@
+{
+  "version": "2.8",
+  "children": [],
+  "variables": {
+    "--accent": {
+      "type": "color",
+      "value": "#BFFF00"
+    },
+    "--accent-glow": {
+      "type": "color",
+      "value": "#BFFF0033"
+    },
+    "--accent-secondary": {
+      "type": "color",
+      "value": "#7C3AED"
+    },
+    "--bg": {
+      "type": "color",
+      "value": "#0A0A0A"
+    },
+    "--bg-elevated": {
+      "type": "color",
+      "value": "#1A1A1A"
+    },
+    "--bg-surface": {
+      "type": "color",
+      "value": "#141414"
+    },
+    "--border": {
+      "type": "color",
+      "value": "#1F1F1F"
+    },
+    "--border-accent": {
+      "type": "color",
+      "value": "#BFFF0044"
+    },
+    "--error": {
+      "type": "color",
+      "value": "#FF4444"
+    },
+    "--fg": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "--fg-muted": {
+      "type": "color",
+      "value": "#555555"
+    },
+    "--fg-secondary": {
+      "type": "color",
+      "value": "#A0A0A0"
+    },
+    "--font-display": {
+      "type": "string",
+      "value": "Inter"
+    },
+    "--font-mono": {
+      "type": "string",
+      "value": "JetBrains Mono"
+    },
+    "--info": {
+      "type": "color",
+      "value": "#3B82F6"
+    },
+    "--success": {
+      "type": "color",
+      "value": "#00FF88"
+    },
+    "--warning": {
+      "type": "color",
+      "value": "#FFB800"
+    }
+  }
+}

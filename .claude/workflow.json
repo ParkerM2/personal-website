@@ -1,0 +1,22 @@
+{
+  "projectRulesFile": "CLAUDE.md",
+  "architectureFile": ".claude/docs/ARCHITECTURE.md",
+  "progressDir": ".claude/progress",
+  "branching": {
+    "baseBranch": "master",
+    "featurePrefix": "feature",
+    "workPrefix": "work",
+    "enforce": "warn",
+    "protectedBranches": [
+      "master",
+      "production"
+    ],
+    "useWorktrees": true,
+    "worktreeDir": ".worktrees"
+  },
+  "guards": {
+    "branchGuard": true,
+    "destructiveGuard": true,
+    "configGuard": true
+  }
+}

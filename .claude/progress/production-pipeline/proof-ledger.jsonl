@@ -1,0 +1,12 @@
+{"ts":"2026-03-25T01:47:36.444Z","type":"agent.spawned","agent":"research-structure","team":null,"model":null,"subagentType":"Explore"}
+{"ts":"2026-03-25T01:47:43.027Z","type":"agent.spawned","agent":"research-components","team":null,"model":null,"subagentType":"Explore"}
+{"ts":"2026-03-25T01:47:48.446Z","type":"agent.spawned","agent":"research-design-system","team":null,"model":null,"subagentType":"Explore"}
+{"ts":"2026-03-25T01:47:53.847Z","type":"agent.spawned","agent":"research-deployment","team":null,"model":null,"subagentType":"Explore"}
+{"ts":"2026-03-25T01:47:59.060Z","type":"agent.spawned","agent":"research-quality","team":null,"model":null,"subagentType":"Explore"}
+{"ts":"2026-03-25T01:48:04.825Z","type":"agent.spawned","agent":"research-git-history","team":null,"model":null,"subagentType":null}
+{"ts":"2026-03-25T01:55:03.551Z","type":"agent.spawned","agent":"github-profile","team":null,"model":null,"subagentType":null}
+{"ts":"2026-03-25T01:55:08.508Z","type":"agent.spawned","agent":"research-claude-workflow","team":null,"model":null,"subagentType":null}
+{"ts":"2026-03-25T01:55:11.954Z","type":"agent.spawned","agent":"research-adc","team":null,"model":null,"subagentType":null}
+{"ts":"2026-03-25T01:55:15.296Z","type":"agent.spawned","agent":"research-syrnia","team":null,"model":null,"subagentType":null}
+{"ts":"2026-03-25T01:55:20.644Z","type":"agent.spawned","agent":"research-other-projects","team":null,"model":null,"subagentType":null}
+{"ts":"2026-03-25T12:31:26.262Z","type":"agent.spawned","agent":"analyze-stubs","team":null,"model":null,"subagentType":"Explore"}

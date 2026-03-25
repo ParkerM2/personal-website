@@ -1,0 +1,1 @@
+{"v":1,"ts":"2026-03-03T20:01:00.000Z","sid":null,"seq":2,"type":"session.start","feature":"production-pipeline","agent":"team-leader","pane_id":null,"data":{"command":"track","feature":"production-pipeline","branch":"feature/production-pipeline","mode":"standard"}}
