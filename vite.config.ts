@@ -15,6 +15,18 @@ export default defineConfig({
     tailwindcss(),
     react(),
   ],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/react-dom') || id.includes('node_modules/react/')) return 'vendor-react'
+          if (id.includes('@tanstack/react-router')) return 'vendor-router'
+          if (id.includes('@tanstack/react-query')) return 'vendor-query'
+          if (id.includes('@radix-ui')) return 'vendor-radix'
+        }
+      }
+    }
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
