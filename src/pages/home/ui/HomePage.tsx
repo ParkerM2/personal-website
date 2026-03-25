@@ -247,7 +247,11 @@ function GitHubActivityCardComponent({
       </div>
 
       {/* Heatmap sections */}
-      <div className="flex flex-col gap-4 px-6 pb-5">
+      <div
+        className="flex flex-col gap-4 px-6 pb-5"
+        role="img"
+        aria-label="GitHub contribution activity"
+      >
         {card.sections.map((section) => (
           <div key={section.label} className="flex flex-col gap-1.5">
             <span className="font-mono text-[11px] text-fg-muted">
@@ -288,6 +292,7 @@ function HeatmapGrid({ columns }: { columns: number }) {
               <div
                 key={row}
                 className="heatmap-cell"
+                aria-hidden="true"
                 style={{
                   backgroundColor: `color-mix(in srgb, var(--accent) ${String(opacity * 100)}%, transparent)`,
                 }}
