@@ -1,0 +1,117 @@
+[
+  {
+    "slug": "neural-canvas",
+    "title": "Neural Canvas",
+    "description": "Real-time image generation using diffusion models directly in the browser via WebGPU.",
+    "tags": ["WebGPU", "Diffusion Models", "ONNX Runtime", "Canvas API"],
+    "featured": true,
+    "demoUrl": "https://parkermanning.dev/demos/neural-canvas",
+    "githubUrl": "https://github.com/parkermanning/neural-canvas",
+    "imageUrl": "/images/demos/neural-canvas.png",
+    "category": "AI/ML",
+    "longDescription": "Neural Canvas pushes the boundaries of what is possible in the browser by running a full Stable Diffusion pipeline client-side using WebGPU acceleration and ONNX Runtime Web. Users can enter a text prompt and watch an image materialize in real time — no server round-trips, no API keys, and complete privacy. The project demonstrates that browser-native ML inference is no longer a prototype curiosity but a viable production technique for interactive creative tools.",
+    "features": [
+      "Client-side diffusion inference with WebGPU acceleration",
+      "ONNX Runtime Web integration for cross-platform model execution",
+      "Adjustable sampling steps and guidance scale sliders",
+      "Prompt history saved to IndexedDB",
+      "One-click PNG download of generated images",
+      "Progressive rendering with denoising step previews"
+    ],
+    "techStack": ["WebGPU", "ONNX Runtime Web", "Stable Diffusion 1.5", "Canvas API", "React 19", "TypeScript", "Vite"],
+    "screenshots": [
+      "/images/demos/neural-canvas-prompt.png",
+      "/images/demos/neural-canvas-generating.png",
+      "/images/demos/neural-canvas-result.png"
+    ],
+    "createdAt": "2024-11-01",
+    "status": "beta"
+  },
+  {
+    "slug": "code-diff-visualizer",
+    "title": "Code Diff Visualizer",
+    "description": "Side-by-side code diff tool with syntax highlighting, line-level comments, and inline suggestions powered by an LLM.",
+    "tags": ["Monaco Editor", "OpenAI API", "Diff Algorithm", "TypeScript"],
+    "featured": true,
+    "demoUrl": "https://parkermanning.dev/demos/code-diff-visualizer",
+    "githubUrl": "https://github.com/parkermanning/code-diff-visualizer",
+    "imageUrl": "/images/demos/code-diff-visualizer.png",
+    "category": "Developer Tools",
+    "longDescription": "Code Diff Visualizer is a developer productivity tool that makes reviewing code changes intuitive and AI-assisted. It embeds two Monaco Editor instances side by side, runs a Myers diff algorithm to compute the changeset, and then sends the diff context to an LLM to generate inline review suggestions. Engineers can annotate individual diff hunks, accept or reject AI suggestions, and export an annotated report — turning what is usually a passive reading experience into an interactive review session.",
+    "features": [
+      "Side-by-side Monaco Editor with full syntax highlighting",
+      "Myers diff algorithm with hunk-level granularity",
+      "LLM-powered inline review suggestions per changed hunk",
+      "Inline commenting and annotation on any diff line",
+      "Accept / reject workflow for AI suggestions",
+      "Export annotated diff as Markdown or HTML report",
+      "Language auto-detection from file extension"
+    ],
+    "techStack": ["Monaco Editor", "OpenAI API", "Myers Diff", "React 19", "TypeScript", "TanStack Query", "Tailwind CSS"],
+    "screenshots": [
+      "/images/demos/code-diff-side-by-side.png",
+      "/images/demos/code-diff-suggestions.png",
+      "/images/demos/code-diff-export.png"
+    ],
+    "createdAt": "2024-09-15",
+    "status": "live"
+  },
+  {
+    "slug": "motion-primitives",
+    "title": "Motion Primitives",
+    "description": "A playground of reusable animated UI components built with Framer Motion and Tailwind CSS.",
+    "tags": ["Framer Motion", "Tailwind CSS", "React", "Animation"],
+    "featured": false,
+    "demoUrl": "https://parkermanning.dev/demos/motion-primitives",
+    "githubUrl": "https://github.com/parkermanning/motion-primitives",
+    "imageUrl": "/images/demos/motion-primitives.png",
+    "category": "UI Components",
+    "longDescription": "Motion Primitives is a curated library of copy-paste animated React components designed to drop into any Tailwind CSS project. Each component ships with sensible spring physics defaults, accessible reduced-motion support, and a live configuration panel so designers and developers can tweak easing, duration, and stagger values in real time before copying the final code snippet. The goal is to lower the barrier to polished, high-quality motion design without requiring deep Framer Motion expertise.",
+    "features": [
+      "20+ production-ready animated components",
+      "Live configuration panel with real-time preview",
+      "Reduced-motion aware — respects prefers-reduced-motion",
+      "Copy-to-clipboard code snippets with one click",
+      "Category filter: entrances, exits, loaders, transitions, micro-interactions",
+      "Tailwind CSS v4 compatible utility classes",
+      "Accessible focus management and ARIA labels"
+    ],
+    "techStack": ["Framer Motion", "Tailwind CSS v4", "React 19", "TypeScript", "Radix UI", "class-variance-authority"],
+    "screenshots": [
+      "/images/demos/motion-primitives-grid.png",
+      "/images/demos/motion-primitives-config.png",
+      "/images/demos/motion-primitives-code.png"
+    ],
+    "createdAt": "2024-07-20",
+    "status": "live"
+  },
+  {
+    "slug": "query-lens",
+    "title": "Query Lens",
+    "description": "Interactive SQL query explorer that visualizes execution plans and query performance metrics in real time.",
+    "tags": ["D3.js", "PostgreSQL", "WebSockets", "Vite"],
+    "featured": false,
+    "demoUrl": "https://parkermanning.dev/demos/query-lens",
+    "githubUrl": "https://github.com/parkermanning/query-lens",
+    "imageUrl": "/images/demos/query-lens.png",
+    "category": "Data Visualization",
+    "longDescription": "Query Lens is a browser-based SQL workbench that goes beyond simple query execution by rendering the PostgreSQL EXPLAIN ANALYZE output as an interactive D3.js node graph. Each node in the execution plan tree is colour-coded by cost, sized by row estimate accuracy, and annotated with timing breakdowns. A WebSocket connection streams live metrics from a connected Postgres instance so developers can observe index usage, sequential scan warnings, and buffer hits without leaving the browser. Built for engineers who want to understand — not just run — their queries.",
+    "features": [
+      "EXPLAIN ANALYZE output rendered as interactive D3 node graph",
+      "Cost-based colour coding and row estimate accuracy indicators",
+      "Live metrics streaming over WebSocket from a Postgres instance",
+      "Sequential scan and missing index warnings with suggested fixes",
+      "Query history with performance comparison across runs",
+      "Dark mode optimized for long debugging sessions",
+      "Export execution plan as SVG or JSON"
+    ],
+    "techStack": ["D3.js", "PostgreSQL", "WebSockets", "Node.js", "React 19", "TypeScript", "Vite", "Tailwind CSS"],
+    "screenshots": [
+      "/images/demos/query-lens-editor.png",
+      "/images/demos/query-lens-graph.png",
+      "/images/demos/query-lens-metrics.png"
+    ],
+    "createdAt": "2025-01-10",
+    "status": "live"
+  }
+]
