@@ -18,11 +18,19 @@ export function DemoCard({
   category,
   tags,
   slug,
+  imageUrl,
   className,
 }: DemoCardProps) {
   return (
     <Card className={cn("overflow-hidden", className)}>
       <div className="relative h-48 bg-bg-elevated">
+        {imageUrl ? (
+          <img
+            src={imageUrl}
+            alt={title}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        ) : null}
         <div className="absolute inset-0 bg-gradient-to-br from-accent/10 to-bg-elevated" />
         <div className="absolute left-3 top-3">
           <Badge variant="accent">{category}</Badge>
