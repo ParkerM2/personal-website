@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router"
 import { Badge, Card, CardContent } from "@/shared/ui"
 import { cn } from "@/lib/utils"
 
@@ -30,12 +31,13 @@ export function ArticleCard({
       </div>
       <CardContent className="pt-4">
         <p className="font-mono text-xs text-fg-muted">{date}</p>
-        <a
-          href={`/blog/${slug}`}
+        <Link
+          to="/blog/$postSlug"
+          params={{ postSlug: slug }}
           className="mt-1 block text-lg font-semibold text-fg transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           {title}
-        </a>
+        </Link>
         <p className="mt-1 line-clamp-2 text-sm text-fg-secondary">
           {description}
         </p>

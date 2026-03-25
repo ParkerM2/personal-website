@@ -102,8 +102,8 @@ const hero: HeroData = {
   ],
   stats: [
     { value: "5+", label: "Years Exp." },
-    { value: "55+", label: "Repos" },
-    { value: "14", label: "Slash Cmds" },
+    { value: "56+", label: "Repos" },
+    { value: "8", label: "Slash Cmds" },
   ],
   avatarUrl: "/avatar.jpg",
 }
@@ -181,7 +181,7 @@ const projects: ProjectCard[] = [
     labelColor: "accent",
     title: "claude-workflow",
     description:
-      "Multi-agent workflow orchestration plugin for Claude Code with 14 slash commands",
+      "Multi-agent workflow orchestration plugin for Claude Code with 8 slash commands",
     tags: ["TypeScript", "Claude Code", "Plugin"],
     slug: "create-claude-workflow",
     imageUrl: "/projects/claude-workflow-screenshot.png",

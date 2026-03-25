@@ -24,8 +24,28 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Parker Manning | Software Developer" />
     <meta name="twitter:description" content="Software Developer, Tech Enthusiast, AI Tooling Hobbyist. Portfolio showcasing projects, writing, and demos." />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Parker Manning",
+      "url": "https://parkermanning.dev",
+      "jobTitle": "Full-Stack Developer",
+      "worksFor": { "@type": "Organization", "name": "EstateSpace" },
+      "sameAs": ["https://github.com/ParkerM2", "https://linkedin.com/in/parkerm2"]
+    }
+    </script>
   </head>
   <body>
+    <!-- Netlify Forms detection anchor for SPA -->
+    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+      <input name="name" />
+      <input name="email" />
+      <input name="subject" />
+      <textarea name="message"></textarea>
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
