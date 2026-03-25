@@ -1,0 +1,194 @@
+[
+  {
+    "slug": "redux-to-zustand",
+    "title": "Why I Switched from Redux to Zustand",
+    "description": "After six months of Redux boilerplate, I discovered Zustand could do the same job in a tenth of the code.",
+    "excerpt": "After six months of Redux boilerplate, I discovered Zustand could do the same job in a tenth of...",
+    "date": "2025-09-01",
+    "category": "React",
+    "readTime": "7 min read",
+    "content": [
+      "Six months into a mid-size React project, our Redux setup had grown into something that required three files to add a single boolean flag. Actions, reducers, selectors — each in their own file, each requiring updates in lockstep. The pattern was familiar but the overhead had become untenable.",
+      "Zustand entered my radar through a colleague's throwaway comment in a code review. The pitch was simple: a minimal, hook-based store with no boilerplate. I was skeptical — Redux had structure, middleware, devtools, an ecosystem. What could a tiny library really offer?",
+      "The migration started with a single slice. The Redux version was 80 lines across three files. The Zustand equivalent was 15 lines in one. It handled async actions, selectors via derived state, and devtools integration out of the box. The API surface was so small I had it memorized in an afternoon.",
+      "Performance was comparable. The mental overhead was not — it dropped dramatically. New team members understood store files on first read. Adding a feature no longer required a ritual of updating four locations. The codebase felt lighter in a way that showed up in review time and onboarding speed.",
+      "Redux still has a place for very large teams who need strict conventions enforced by tooling. But for most applications, Zustand offers 90% of the value at 10% of the complexity. If you're building a new React project today, I'd start there."
+    ]
+  },
+  {
+    "slug": "zero-to-electron",
+    "title": "From Zero to Electron: Desktop App",
+    "description": "The web-to-desktop pipeline is not as straightforward as the tutorials suggest. Here is every hard lesson learned.",
+    "excerpt": "The web-to-desktop pipeline is not as straightforward as the tutorials suggest. Here is every hard...",
+    "date": "2025-11-01",
+    "category": "Electron",
+    "readTime": "12 min read",
+    "content": [
+      "Every Electron tutorial makes it look easy: wrap your React app, call a few Node APIs, ship a .exe. Reality involves security policies, IPC channel design, code signing, auto-update infrastructure, and a build pipeline that behaves differently on every OS. I learned most of this the hard way building Agentic Desktop Command.",
+      "The first real challenge is the renderer/main process boundary. All Node.js work happens in main — the renderer is a sandboxed browser context. Communication goes through IPC channels via the preload script. Getting this architecture right early matters enormously; retrofitting it after the fact is painful. I settled on a typed channel registry that validates messages at runtime.",
+      "Native module compatibility is where things get truly humbling. Modules compiled against one Node version fail silently against another. Electron ships its own Node runtime, so your native dependencies must be rebuilt against it with electron-rebuild. This step is easy to miss and produces cryptic errors when you do.",
+      "Code signing is non-negotiable for distribution on macOS and increasingly on Windows. The Apple notarization process alone took me two days to get working in CI. Windows SmartScreen will flag unsigned builds with a warning that stops most users cold. Budget time for this before your first real release.",
+      "After all of it, I still think Electron is the right choice for a certain class of apps — ones that need deep OS integration, offline capability, and a premium desktop feel. The DX has improved significantly with electron-vite and modern tooling. Just go in with eyes open about the surface area you're taking on."
+    ]
+  },
+  {
+    "slug": "monolith-to-micro-frontends",
+    "title": "Monolith to Micro-Frontends",
+    "description": "When our CI pipeline hit 45 minutes, we knew something had to change. Module Federation gave us the answer.",
+    "excerpt": "When our CI pipeline hit 45 minutes, we knew something had to change. Module Federation gave us the...",
+    "date": "2025-12-01",
+    "category": "Architecture",
+    "readTime": "10 min read",
+    "content": [
+      "A 45-minute CI pipeline is a productivity tax that compounds daily. Every PR sat in a queue. Developers context-switched while waiting for feedback. The monolith had grown to the point where a change to the checkout widget rebuilt and retested the entire application. Something had to give.",
+      "Module Federation, introduced in Webpack 5, allows separately deployed JavaScript bundles to share modules at runtime. Each team could own their chunk of the UI, deploy independently, and share common dependencies without duplicating them in the bundle. On paper it was exactly what we needed.",
+      "The migration was not a weekend project. We spent the first month defining boundaries — which parts of the app belonged together, what the shared component library interface looked like, how routing would work across remotes. Getting the contracts right before splitting was the most valuable time we spent.",
+      "Runtime integration introduces a new class of failures. Version mismatches between shared dependencies, network failures loading remote chunks, and hydration issues across independently deployed fragments all required explicit handling. We built a fallback system and circuit breakers before going to production.",
+      "Six months later, CI for any individual team runs under eight minutes. Deploys are independent. Teams move at their own pace without stepping on each other. The complexity moved from the build system into the architecture — which is a trade worth making if your team and product have the scale to justify it."
+    ]
+  },
+  {
+    "slug": "typescript-strict-mode",
+    "title": "TypeScript Strict Mode Deep Dive",
+    "description": "Most teams enable strict gradually. We went all-in from day one and the type system caught entire classes of bugs before they shipped.",
+    "excerpt": "Most teams enable strict gradually. We went all-in from day one and the type system caught entire...",
+    "date": "2026-01-10",
+    "category": "TypeScript",
+    "readTime": "9 min read",
+    "content": [
+      "TypeScript's strict mode is a collection of checks that together constitute what the language designers consider sound typing. Most guides recommend enabling them incrementally to avoid an overwhelming flood of errors. Starting a new project gave us the rare opportunity to go all-in from commit one.",
+      "The most impactful flags are strictNullChecks and noUncheckedIndexedAccess. The first eliminates the billion-dollar mistake from your codebase — null and undefined must be handled explicitly everywhere. The second ensures array access returns T | undefined instead of T, forcing you to handle missing elements.",
+      "The initial friction is real. Early on, half our type errors came from optional chaining we'd forgotten to add, or return paths we'd assumed were unreachable. The compiler was right every time. Each error it surfaced was a latent bug that would have eventually manifested in production under the right conditions.",
+      "noImplicitAny deserves special mention. It prevents the gradual type erosion that plagues migrated codebases, where any spreads through call chains like a virus. With this flag, every value must have an explicit type at its origin point. The discipline this enforces pays dividends when reading unfamiliar code months later.",
+      "My recommendation: enable strict in tsconfig.json before writing a single line of application code. The upfront cost is a few hours of learning where the guardrails are. The ongoing benefit is a codebase where the types tell an accurate story, and the compiler catches regressions before reviewers do."
+    ]
+  },
+  {
+    "slug": "design-system-deep-dive",
+    "title": "118-Component Design System",
+    "description": "Every component strict-typed, accessible by default, and themed with CSS custom properties. A deep look at the architecture.",
+    "excerpt": "Every component strict-typed, accessible by default, and themed with CSS custom properties. A deep...",
+    "date": "2026-01-20",
+    "category": "Design",
+    "readTime": "11 min read",
+    "content": [
+      "Building a design system from scratch gives you uncomfortable clarity about how little consistency most codebases have. When you have to formalize every spacing value, color token, and interaction pattern, the informal assumptions that accumulated over years become visible all at once.",
+      "The foundation was a token system built on CSS custom properties. Every color, spacing unit, radius, and shadow is a named variable. Components reference tokens, never raw values. This means theming is a runtime operation — swap the token values and every component in the system updates without touching JavaScript.",
+      "Radix UI Primitives became the backbone for interactive components. They handle the hard parts: keyboard navigation, ARIA attributes, focus management, screen reader announcements. Building on primitives meant our 118 components were accessible by default, not as an afterthought. Accessibility debt is expensive to pay later.",
+      "TypeScript strict mode shaped the component API design significantly. Every prop is explicitly typed, every variant is a union, every callback has its signature defined. The component files are documentation — you can understand the full API surface without reading a README.",
+      "The lesson I'd pass on: don't build a design system to solve a problem you don't have yet. Build it when the inconsistency tax is measurable — when designers and engineers are constantly negotiating what 'medium' spacing means, or when dark mode requires touching 200 files. At that point, the investment pays for itself quickly."
+    ]
+  },
+  {
+    "slug": "ai-first-workflows",
+    "title": "Designing for AI-First Workflows",
+    "description": "Traditional UIs assume human operators. When your primary user is an AI agent, the entire interaction model needs rethinking.",
+    "excerpt": "Traditional UIs assume human operators. When your primary user is an AI agent, the entire interaction...",
+    "date": "2026-01-28",
+    "category": "AI",
+    "readTime": "8 min read",
+    "content": [
+      "User experience design has decades of research behind it, all of it built on the assumption that a human is on the other end of the interface. When you start building tools where the primary operator is an AI agent, those assumptions stop holding. The agent doesn't get confused by unclear labels — it gets confused by ambiguous state.",
+      "The most important design principle for AI-first interfaces is explicit state. A human can infer that a button is disabled because the form isn't complete. An agent needs to be told directly, in structured output, what conditions are unmet and what actions are currently available. Ambiguity that humans resolve through pattern recognition becomes a failure mode for agents.",
+      "Error messages need to be machine-parseable, not just human-readable. A friendly 'Something went wrong' is useless to an agent. A structured error with a code, context, and suggested recovery action lets the agent respond intelligently without human escalation. I started treating every error surface as an API contract.",
+      "Feedback latency matters differently for agents. Humans tolerate a two-second response and read it. An agent waiting for a response may time out, retry, or take a compensating action. Streaming responses, progress events, and explicit acknowledgment messages become load-bearing parts of the system rather than nice-to-have UX polish.",
+      "The shift is ultimately from designing for comprehension to designing for machine legibility. The best AI-first interfaces I've built feel almost over-engineered when used by a human — too much metadata, too many explicit states. But that precision is exactly what makes agents reliable."
+    ]
+  },
+  {
+    "slug": "multi-agent-workflows",
+    "title": "Multi-Agent Workflow System",
+    "description": "Six Claude agents, six git worktrees, one feature branch. Here is how we orchestrate truly parallel AI development.",
+    "excerpt": "Six Claude agents, six git worktrees, one feature branch. Here is how we orchestrate truly parallel...",
+    "date": "2026-03-10",
+    "category": "AI",
+    "readTime": "13 min read",
+    "content": [
+      "The premise sounds chaotic: six AI coding agents working in parallel on the same feature branch. In practice, the system works because each agent operates in total isolation — a dedicated git worktree, a scoped task, and no shared mutable state with its siblings. Parallelism without coordination overhead.",
+      "Worktrees are the key primitive. Git allows multiple working directories to point at different branches of the same repository. Each agent gets its own directory, its own branch, and its own context. They can't accidentally overwrite each other's files because they're never looking at the same filesystem path.",
+      "The team leader agent is the only one with cross-agent visibility. It decomposes the feature into independent tasks, spawns worker agents with scoped instructions, monitors completion via JSONL progress events, and handles merge sequencing when work lands. Workers just execute their task and report results.",
+      "The hardest problem is dependency ordering. Some tasks genuinely depend on others — a page component can't be built before the data layer it consumes. The team leader maintains a dependency graph and gates task dispatch accordingly. Workers that would be blocked wait rather than proceeding on stale assumptions.",
+      "The speedup on parallelizable features is substantial. A task that would take four sequential hours of agent work completes in ninety minutes with four parallel agents. The coordination overhead is real but bounded — the team leader spends a predictable fraction of the total time on orchestration regardless of team size."
+    ]
+  },
+  {
+    "slug": "prompt-engineering-agents",
+    "title": "Prompt Engineering for Code Agents",
+    "description": "The difference between a good coding agent and a great one often comes down to thirty carefully chosen words.",
+    "excerpt": "The difference between a good coding agent and a great one often comes down to thirty carefully...",
+    "date": "2026-03-20",
+    "category": "AI",
+    "readTime": "9 min read",
+    "content": [
+      "Prompt engineering has a reputation problem — it sounds like magic words, like incantations that appease an inscrutable oracle. The reality is more mundane and more interesting: it's interface design for a probabilistic system. The principles that make good UX also make good prompts.",
+      "The most effective change I made to my agent prompts was adding explicit phase boundaries. Instead of a long list of instructions, I structured prompts as phases: research, plan, implement, verify. Each phase has a defined output and a gate before the next begins. The agent stops being a continuous process and becomes a state machine.",
+      "Negative instructions are remarkably effective for constraining behavior. 'Do not write code until you have stated your plan' prevents a failure mode where the agent jumps to implementation with an incomplete understanding. 'Do not use any library not already in package.json' prevents dependency sprawl. Telling the model what not to do often outperforms telling it what to do.",
+      "Context management is underappreciated. A prompt that works well at the start of a conversation degrades as the context window fills with intermediate steps. I learned to include a 'working memory' section in long tasks — a structured place for the agent to record its current state that it actively maintains and I can audit.",
+      "The compounding effect is real. A 20% improvement in task completion rate across a team of six agents running twelve tasks a day is a very different number than a 20% improvement on a single task. Prompt quality has leverage that's easy to underestimate when you're optimizing one interaction at a time."
+    ]
+  },
+  {
+    "slug": "building-design-system",
+    "title": "Building a Design System from Scratch",
+    "description": "How I approached creating a cohesive design system for my portfolio using Radix UI, Tailwind CSS, and custom tokens.",
+    "excerpt": "How I approached creating a cohesive design system for my portfolio using Radix UI, Tailwind CSS, and custom tokens.",
+    "date": "2024-03-01",
+    "category": "Design",
+    "readTime": "8 min read",
+    "content": [
+      "A personal portfolio is a useful forcing function for design system thinking. The stakes are low enough to experiment freely but high enough that you actually ship something. This is the story of building the system behind this site — from token decisions to component architecture.",
+      "The first decision was the token system. I chose CSS custom properties over JavaScript-in-CSS solutions because they're inspectable, work without a build step, and compose naturally with Tailwind. Every color is a semantic token — not '#1a1a2e' but '--color-surface-base'. The hex value lives in exactly one place.",
+      "Radix UI primitives handle behavior; Tailwind handles visual style. This separation keeps components lean. A Dialog component is a thin wrapper around Radix Dialog with Tailwind classes for appearance. The accessibility contract comes from Radix for free — focus trapping, ARIA roles, keyboard navigation all work on day one.",
+      "Component variants are defined as TypeScript discriminated unions. A Button can be 'primary' | 'secondary' | 'ghost', and the type system enforces that only valid combinations of props are possible. This makes the component API self-documenting in a way that prose documentation never quite is.",
+      "The investment paid off faster than expected. Adding dark mode was a token swap, not a component audit. New pages reuse existing components without style drift. The system has its own momentum — once the patterns are established, following them is the path of least resistance."
+    ]
+  },
+  {
+    "slug": "ai-dev-workflows",
+    "title": "AI-Powered Development Workflows",
+    "description": "Exploring how AI coding assistants are changing the way we build software, from prototyping to production.",
+    "excerpt": "Exploring how AI coding assistants are changing the way we build software, from prototyping to production.",
+    "date": "2024-02-15",
+    "category": "AI",
+    "readTime": "6 min read",
+    "content": [
+      "The first time I used an AI coding assistant for a real task — not a toy demo, but a production bug — I finished in twenty minutes what would have taken me two hours. It wasn't magic; the assistant got things wrong twice. But the iteration loop was so compressed that the mistakes barely registered.",
+      "The productivity gain is unevenly distributed. Boilerplate generation, test writing, and documentation are dramatically faster. Novel algorithmic work and debugging subtle race conditions are barely affected. Understanding which tasks benefit helps set realistic expectations and avoid the frustration of trying to use AI for problems it's not suited for.",
+      "The bigger shift is architectural. When generating a component takes seconds instead of minutes, you start designing differently. You're more willing to create the right abstraction instead of the expedient one, because the implementation cost is lower. AI assistants change not just the speed of coding but the economics of design decisions.",
+      "Trust calibration is the skill that matters most. An AI suggestion is a starting point, not an answer. Reading AI-generated code with the same skepticism you'd apply to a junior developer's PR — checking edge cases, questioning assumptions, verifying dependencies — is the habit that separates productive AI use from technical debt accumulation.",
+      "We're in the early phase of a tooling transition that will look obvious in retrospect. The developers who invest in learning these workflows now — not just as productivity tricks but as a genuine craft — will have a meaningful advantage as the tools mature."
+    ]
+  },
+  {
+    "slug": "typescript-react-patterns",
+    "title": "TypeScript Patterns for React Apps",
+    "description": "Advanced TypeScript patterns that make React applications more type-safe and maintainable.",
+    "excerpt": "Advanced TypeScript patterns that make React applications more type-safe and maintainable.",
+    "date": "2024-02-01",
+    "category": "TypeScript",
+    "readTime": "10 min read",
+    "content": [
+      "TypeScript and React have a productive but occasionally awkward relationship. The library predates TypeScript's widespread adoption, and some React patterns require type gymnastics that can obscure rather than clarify intent. These are the patterns I've found that work with the type system rather than against it.",
+      "Discriminated unions for component props are underused. Instead of a boolean 'isLoading' plus an optional 'data' prop, model the three distinct states explicitly: a loading state type, an error state type, and a success state type. The component implementation becomes a pattern match over known shapes, and TypeScript catches unhandled states at compile time.",
+      "The 'as' keyword in React's generic component APIs is powerful but dangerous. Polymorphic components — a Button that renders as an anchor or a div depending on props — are a common need. Getting the prop types right requires conditional types and the 'as' prop pattern. The standard implementation is about fifteen lines but once it works, it composes cleanly across your component library.",
+      "React.forwardRef loses its generic type parameter in many common patterns. The workaround is to type the component as a function and use a type assertion, or to use a wrapper approach. This is one of the places where TypeScript and React's runtime model diverge enough to require explicit guidance for new team members.",
+      "The best TypeScript in a React codebase is invisible. It's not clever inference tricks or complex mapped types — it's interfaces that match your domain, props that encode valid states, and return types that the compiler can verify. The goal is a codebase where reading the types teaches you what the code does."
+    ]
+  },
+  {
+    "slug": "future-web-components",
+    "title": "The Future of Web Components",
+    "description": "Why web components matter and how they complement modern frameworks like React and Vue.",
+    "excerpt": "Why web components matter and how they complement modern frameworks like React and Vue.",
+    "date": "2024-01-20",
+    "category": "Web",
+    "readTime": "5 min read",
+    "content": [
+      "Web components have been 'almost there' for a decade. The native browser APIs — Custom Elements, Shadow DOM, HTML Templates — have been in steady-state spec since 2019, yet adoption outside of a few notable cases remains sparse. Understanding why requires separating the technology from its ecosystem.",
+      "The core value proposition is framework-agnostic reusability. A web component works in React, Vue, Angular, Svelte, or vanilla HTML without modification. For teams building component libraries consumed across multiple tech stacks — design systems, analytics widgets, embeddable UI — this is a genuine superpower that no framework-specific solution matches.",
+      "Shadow DOM is both the killer feature and the adoption barrier. Style encapsulation means your component's internal styles never leak out and page styles never leak in. This is excellent for component isolation. It also means that design tokens and CSS custom properties need explicit forwarding, and that styling from outside requires the ::part selector. The mental model is unfamiliar.",
+      "The React interoperability story has been rocky but is improving. React 19 finally ships with first-class custom element support, eliminating the event-handling adapter layer that made React + web components painful. This is a meaningful inflection point for teams that want to use both.",
+      "My read: web components won't replace React or Vue for application development. But they're the right primitive for the specific problem of distributing UI across ecosystem boundaries. As design systems mature and cross-framework reuse becomes a more common requirement, the native platform's answer to that problem looks increasingly well-suited."
+    ]
+  }
+]

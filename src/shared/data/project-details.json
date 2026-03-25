@@ -1,0 +1,133 @@
+[
+  {
+    "slug": "create-claude-workflow",
+    "title": "claude-workflow",
+    "description": "Multi-agent workflow orchestration plugin for Claude Code. Branch-per-task development with 3 specialist agents (Team Leader, QA Reviewer, Codebase Guardian), 8 slash commands, git worktree isolation, and crash-safe JSONL progress tracking.",
+    "tags": ["TypeScript", "Claude Code", "Multi-Agent", "Plugin"],
+    "featured": true,
+    "demoUrl": "",
+    "githubUrl": "https://github.com/ParkerM2/create-claude-workflow",
+    "imageUrl": "",
+    "tagline": "Multi-agent workflow orchestration for Claude Code",
+    "stars": 4,
+    "commits": 156,
+    "license": "MIT",
+    "language": "JavaScript",
+    "createdAt": "2026-02-13",
+    "lastUpdated": "2026-03-01",
+    "latestRelease": "v3.0.0",
+    "status": "Active",
+    "features": [
+      "8 slash commands for full workflow control",
+      "3 specialist agents: Team Leader, QA Reviewer, Codebase Guardian",
+      "3 workflow modes: Strict, Standard, and Fast",
+      "Git worktree isolation — one branch per task",
+      "Crash-safe JSONL progress tracking with recovery",
+      "Proof-of-work enforcement on every task",
+      "50% code reduction from v2 via hook-based architecture",
+      "Hook-based enforcement via PreToolUse/PostToolUse"
+    ],
+    "techStack": [
+      "TypeScript",
+      "Node.js",
+      "Claude Code Plugin API",
+      "Git Worktrees",
+      "JSONL"
+    ],
+    "architecture": "Hook-based enforcement via PreToolUse/PostToolUse Claude Code hooks. State machine workflow with defined phases (Load Rules → Plan → Code → Verify → Commit). Event-driven JSONL tracking for crash-safe progress persistence across sessions.",
+    "screenshots": []
+  },
+  {
+    "slug": "agentic-desktop-command",
+    "title": "Agentic Desktop Command",
+    "description": "Full-stack multi-device workspace and project management platform. Electron 39 + React 19 with 29 services, 27 agent definitions, integrated terminals, and a Fastify + SQLite hub server for multi-device sync. Uses Claude Agent Teams to automate tasks from bullet-point tickets to merged PRs.",
+    "tags": ["Electron", "React", "TypeScript", "Zustand", "Tailwind"],
+    "featured": true,
+    "demoUrl": "",
+    "githubUrl": "https://github.com/ParkerM2/Agentic-Desktop-Command",
+    "imageUrl": "",
+    "tagline": "Full-stack multi-device workspace with AI agent teams",
+    "stars": 5,
+    "commits": 337,
+    "license": "AGPL-3.0",
+    "language": "TypeScript",
+    "createdAt": "2026-02-12",
+    "lastUpdated": "2026-02-28",
+    "latestRelease": null,
+    "status": "Active",
+    "features": [
+      "29 services and 27 agent definitions",
+      "25 feature modules across a 4-layer architecture",
+      "67 merged PRs in active development",
+      "Integrated terminals powered by xterm.js",
+      "Daily planner with task and goal tracking",
+      "Spotify, Calendar, Discord, and GitHub integrations",
+      "Hub server for multi-device sync over local network",
+      "Claude Agent Teams for end-to-end task automation"
+    ],
+    "techStack": [
+      "Electron 39",
+      "React 19",
+      "TypeScript",
+      "Zustand",
+      "Tailwind CSS",
+      "Fastify 5",
+      "SQLite",
+      "xterm.js",
+      "CodeMirror 6"
+    ],
+    "architecture": "4-layer architecture: Renderer (React UI) → Preload (context bridge) → Main (Electron + services) → External (hub server, third-party APIs). Hub server pattern enables multi-device sync with a persistent Fastify + SQLite backend running alongside the desktop app.",
+    "screenshots": [
+      "/projects/adc-social-preview.png"
+    ]
+  },
+  {
+    "slug": "syrnia-tracker",
+    "title": "Syrnia Tracker",
+    "description": "Chrome extension for storing, formatting, analyzing, and exporting gameplay data for Syrnia. Fully local in-browser processing with React dashboards, historical tracking, combat analytics, and CSV export. Zero external dependencies.",
+    "tags": ["TypeScript", "Chrome Extension", "React", "TanStack Query", "Recharts"],
+    "featured": true,
+    "demoUrl": "",
+    "githubUrl": "https://github.com/ParkerM2/Syrnia-Tracker",
+    "imageUrl": "",
+    "tagline": "Chrome extension for gameplay analytics and historical tracking",
+    "stars": 0,
+    "commits": 56,
+    "license": "MIT",
+    "language": "TypeScript",
+    "createdAt": "2025-06-13",
+    "lastUpdated": "2026-02-15",
+    "latestRelease": null,
+    "status": "Maintained",
+    "features": [
+      "XP tracking across all skills with historical charts",
+      "Combat stats and kill tracking per session",
+      "Loot drop logging with value estimates",
+      "Historical dashboards with calendar view",
+      "CSV export for all tracked data",
+      "Fully local processing — zero external API calls",
+      "React side panel with tabbed navigation",
+      "Player stats aggregation across sessions"
+    ],
+    "techStack": [
+      "TypeScript",
+      "React",
+      "TanStack Query",
+      "Recharts",
+      "Chrome Extension API",
+      "IndexedDB"
+    ],
+    "architecture": "Content Script parses game DOM and emits events → Background Worker handles persistence logic → Cache + Storage layer manages IndexedDB reads/writes → React Side Panel renders dashboards via TanStack Query with stale-while-revalidate caching.",
+    "screenshots": [
+      "https://github.com/user-attachments/assets/a26d083b-c502-4af7-a1ba-f736ed707f92",
+      "https://github.com/user-attachments/assets/251a739c-c3d4-4b08-94ec-f4a155004ed9",
+      "https://github.com/user-attachments/assets/e5ccf6a2-e4db-4cf6-8297-e49c34464509",
+      "https://github.com/user-attachments/assets/ee876226-4665-422d-ac26-692d8d7e0a83",
+      "https://github.com/user-attachments/assets/7226bb35-21d2-46b7-8039-912a9bcff76f",
+      "https://github.com/user-attachments/assets/b9fe8cc6-731a-48d6-b9bc-ecbe3d27e20b",
+      "https://github.com/user-attachments/assets/43bb2d42-b1bd-437f-899c-f9d4113f4875",
+      "https://github.com/user-attachments/assets/223c7fdb-ee8f-4219-bab1-c497301937f3",
+      "https://github.com/user-attachments/assets/27e3ee96-d885-4260-8a1c-41212bb0dcc0"
+    ]
+  }
+]
