@@ -20,3 +20,7 @@
   Cache-Control: public, max-age=86400
 /*.ico
   Cache-Control: public, max-age=86400
+
+# Syrnia demo media (videos, posters, stills): cache for 1 day
+/syrnia/*
+  Cache-Control: public, max-age=86400

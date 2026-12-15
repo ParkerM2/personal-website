@@ -23,15 +23,15 @@ export const Route = createFileRoute("/demos/$demoSlug")({
       : `${siteConfig.url}/demos`
     return {
       meta: [
-        { tag: "title", children: title },
-        { tag: "meta", attrs: { name: "description", content: description } },
-        { tag: "meta", attrs: { property: "og:title", content: title } },
-        { tag: "meta", attrs: { property: "og:description", content: description } },
-        { tag: "meta", attrs: { property: "og:url", content: url } },
-        { tag: "meta", attrs: { property: "og:type", content: "website" } },
-        { tag: "meta", attrs: { name: "twitter:card", content: "summary_large_image" } },
-        { tag: "meta", attrs: { name: "twitter:title", content: title } },
-        { tag: "meta", attrs: { name: "twitter:description", content: description } },
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:url", content: url },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
       ],
     }
   },

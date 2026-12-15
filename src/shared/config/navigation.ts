@@ -4,5 +4,6 @@ export const navigationItems = [
   { label: "Projects", href: "/projects" },
   { label: "Blog", href: "/blog" },
   { label: "Demos", href: "/demos" },
+  { label: "Syrnia", href: "/syrnia" },
   { label: "Contact", href: "/contact" },
 ]

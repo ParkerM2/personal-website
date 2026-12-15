@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SyrniaRouteImport } from './routes/syrnia'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
@@ -19,6 +20,11 @@ import { Route as ProjectsProjectSlugRouteImport } from './routes/projects/$proj
 import { Route as DemosDemoSlugRouteImport } from './routes/demos/$demoSlug'
 import { Route as BlogPostSlugRouteImport } from './routes/blog/$postSlug'
 
+const SyrniaRoute = SyrniaRouteImport.update({
+  id: '/syrnia',
+  path: '/syrnia',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -69,6 +75,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/syrnia': typeof SyrniaRoute
   '/blog/$postSlug': typeof BlogPostSlugRoute
   '/demos/$demoSlug': typeof DemosDemoSlugRoute
   '/projects/$projectSlug': typeof ProjectsProjectSlugRoute
@@ -80,6 +87,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/syrnia': typeof SyrniaRoute
   '/blog/$postSlug': typeof BlogPostSlugRoute
   '/demos/$demoSlug': typeof DemosDemoSlugRoute
   '/projects/$projectSlug': typeof ProjectsProjectSlugRoute
@@ -92,6 +100,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/syrnia': typeof SyrniaRoute
   '/blog/$postSlug': typeof BlogPostSlugRoute
   '/demos/$demoSlug': typeof DemosDemoSlugRoute
   '/projects/$projectSlug': typeof ProjectsProjectSlugRoute
@@ -105,6 +114,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/syrnia'
     | '/blog/$postSlug'
     | '/demos/$demoSlug'
     | '/projects/$projectSlug'
@@ -116,6 +126,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/syrnia'
     | '/blog/$postSlug'
     | '/demos/$demoSlug'
     | '/projects/$projectSlug'
@@ -127,6 +138,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/syrnia'
     | '/blog/$postSlug'
     | '/demos/$demoSlug'
     | '/projects/$projectSlug'
@@ -139,6 +151,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
+  SyrniaRoute: typeof SyrniaRoute
   BlogPostSlugRoute: typeof BlogPostSlugRoute
   DemosDemoSlugRoute: typeof DemosDemoSlugRoute
   ProjectsProjectSlugRoute: typeof ProjectsProjectSlugRoute
@@ -149,6 +162,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/syrnia': {
+      id: '/syrnia'
+      path: '/syrnia'
+      fullPath: '/syrnia'
+      preLoaderRoute: typeof SyrniaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -219,6 +239,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
+  SyrniaRoute: SyrniaRoute,
   BlogPostSlugRoute: BlogPostSlugRoute,
   DemosDemoSlugRoute: DemosDemoSlugRoute,
   ProjectsProjectSlugRoute: ProjectsProjectSlugRoute,
