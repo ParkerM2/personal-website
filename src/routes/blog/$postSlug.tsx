@@ -45,19 +45,19 @@ export const Route = createFileRoute("/blog/$postSlug")({
 
     return {
       meta: [
-        { tag: "title", children: title },
-        { tag: "meta", attrs: { name: "description", content: description } },
-        { tag: "meta", attrs: { property: "og:title", content: title } },
-        { tag: "meta", attrs: { property: "og:description", content: description } },
-        { tag: "meta", attrs: { property: "og:url", content: url } },
-        { tag: "meta", attrs: { property: "og:type", content: "article" } },
-        { tag: "meta", attrs: { name: "twitter:card", content: "summary_large_image" } },
-        { tag: "meta", attrs: { name: "twitter:title", content: title } },
-        { tag: "meta", attrs: { name: "twitter:description", content: description } },
-        ...(articleJsonLd
-          ? [{ tag: "script" as const, attrs: { type: "application/ld+json" }, children: articleJsonLd }]
-          : []),
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:url", content: url },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
       ],
+      scripts: articleJsonLd
+        ? [{ type: "application/ld+json", children: articleJsonLd }]
+        : [],
     }
   },
 })
