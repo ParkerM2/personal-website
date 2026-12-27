@@ -40,14 +40,16 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
       return (
         <Container size="sm">
           <div className="flex min-h-[40vh] flex-col items-center justify-center py-12 text-center">
-            <h2 className="font-display text-xl font-semibold text-fg">
-              Something went wrong
-            </h2>
+            <h2 className="font-display text-xl font-semibold text-fg">Something went wrong</h2>
             <p className="mt-2 text-sm text-fg-secondary max-w-sm">
               An unexpected error occurred. You can try again or refresh the page.
             </p>
             <div className="mt-6">
-              <Button variant="primary" size="md" onClick={this.handleReset}>
+              <Button
+                variant="primary"
+                size="md"
+                onClick={this.handleReset}
+              >
                 Try Again
               </Button>
             </div>

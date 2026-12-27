@@ -28,9 +28,18 @@ export function DemoVideo({ video, className }: DemoVideoProps) {
           aria-label={video.title}
           className="block aspect-video h-auto w-full"
         >
-          <source src={video.webm} type="video/webm" />
-          <source src={video.mp4} type="video/mp4" />
-          <a href={video.mp4} className="text-accent hover:underline">
+          <source
+            src={video.webm}
+            type="video/webm"
+          />
+          <source
+            src={video.mp4}
+            type="video/mp4"
+          />
+          <a
+            href={video.mp4}
+            className="text-accent hover:underline"
+          >
             Download the walkthrough (MP4)
           </a>
         </video>

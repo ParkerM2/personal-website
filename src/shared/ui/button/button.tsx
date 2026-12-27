@@ -24,12 +24,11 @@ const buttonVariants = cva(
       variant: "primary",
       size: "md",
     },
-  }
+  },
 )
 
 interface ButtonProps
-  extends ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+  extends ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   asChild?: boolean
 }
 
@@ -49,7 +48,7 @@ function IconButton({ className, ...props }: ButtonHTMLAttributes<HTMLButtonElem
     <button
       className={cn(
         "inline-flex h-11 w-11 items-center justify-center rounded-md bg-bg-surface border border-border text-fg-secondary transition-colors hover:text-fg hover:bg-bg-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
-        className
+        className,
       )}
       {...props}
     />

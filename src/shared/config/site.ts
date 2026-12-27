@@ -1,13 +1,11 @@
 export const siteConfig = {
   name: "Parker Manning",
-  title: "Full-Stack Developer",
+  title: "Software Engineer",
   description:
-    "Full-stack developer building AI-powered developer tooling. Currently focused on multi-agent workflow orchestration for Claude Code.",
-  url: "https://parkermanning.dev",
+    "Software engineer owning full-stack features from design handoff to production, and the tools that let AI agents work in large codebases.",
+  url: "https://parkermanning.com",
   github: "https://github.com/ParkerM2",
   linkedin: "https://linkedin.com/in/parkerm2",
-  twitter: "#",
-  email: "contact@parkermanning.dev",
   company: "EstateSpace",
-  location: "Jax Beach, FL",
+  location: "Jacksonville, Florida",
 }

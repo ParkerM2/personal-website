@@ -15,12 +15,15 @@ const Checkbox = forwardRef<
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
         "disabled:cursor-not-allowed disabled:opacity-50",
         "data-[state=checked]:bg-accent data-[state=checked]:border-accent",
-        className
+        className,
       )}
       {...props}
     >
       <CheckboxPrimitive.Indicator className="flex items-center justify-center text-[#0A0A0A]">
-        <Check className="h-3.5 w-3.5" strokeWidth={3} />
+        <Check
+          className="h-3.5 w-3.5"
+          strokeWidth={3}
+        />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   )

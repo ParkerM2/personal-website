@@ -1,5 +1,4 @@
 import { useState } from "react"
-import { siteConfig } from "@/shared/config"
 
 type FormStatus = "idle" | "submitting" | "success" | "error"
 
@@ -39,9 +38,7 @@ export function useContactPage() {
   const [errors, setErrors] = useState<FormErrors>({})
   const [status, setStatus] = useState<FormStatus>("idle")
 
-  function handleChange(
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) {
+  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     const { name, value } = e.target
     setFormFields((prev) => ({ ...prev, [name]: value }))
     if (errors[name as keyof FormErrors]) {
@@ -56,11 +53,13 @@ export function useContactPage() {
       setErrors(validationErrors)
       return
     }
+    const honeypot = String(new FormData(e.currentTarget).get("bot-field") ?? "")
     setErrors({})
     setStatus("submitting")
     try {
       const body = new URLSearchParams({
         "form-name": "contact",
+        "bot-field": honeypot,
         name: formFields.name,
         email: formFields.email,
         subject: formFields.subject,
@@ -85,7 +84,6 @@ export function useContactPage() {
   }
 
   return {
-    email: siteConfig.email,
     formFields,
     errors,
     status,

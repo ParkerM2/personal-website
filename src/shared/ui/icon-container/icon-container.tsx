@@ -4,12 +4,14 @@ import type { HTMLAttributes } from "react"
 import { iconContainerVariants } from "./icon-container-variants"
 
 interface IconContainerProps
-  extends HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof iconContainerVariants> {}
+  extends HTMLAttributes<HTMLDivElement>, VariantProps<typeof iconContainerVariants> {}
 
 function IconContainer({ className, size, ...props }: IconContainerProps) {
   return (
-    <div className={cn(iconContainerVariants({ size, className }))} {...props} />
+    <div
+      className={cn(iconContainerVariants({ size, className }))}
+      {...props}
+    />
   )
 }
 

@@ -7,7 +7,7 @@ const categoryLabels: Record<string, string> = {
   frontend: "Frontend",
   backend: "Backend",
   tools: "Tools",
-  ai: "AI/ML",
+  ai: "AI engineering",
 }
 
 const categoryOrder = ["language", "frontend", "backend", "tools", "ai"]
@@ -40,7 +40,10 @@ export function SkillsGrid() {
           </p>
           <div className="flex flex-wrap gap-2">
             {group.skills.map((skill) => (
-              <Badge key={skill} variant="muted">
+              <Badge
+                key={skill}
+                variant="muted"
+              >
                 {skill}
               </Badge>
             ))}

@@ -16,7 +16,7 @@ const ContextMenuContent = forwardRef<
         className={cn(
           "z-50 min-w-[240px] overflow-hidden rounded-md border border-border bg-bg-surface p-1 shadow-lg",
           "animate-in fade-in-0 zoom-in-95",
-          className
+          className,
         )}
         {...props}
       />
@@ -34,7 +34,7 @@ const ContextMenuItem = forwardRef<
       className={cn(
         "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm text-fg outline-none transition-colors focus:bg-bg-elevated",
         "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-        className
+        className,
       )}
       {...props}
     />
@@ -45,7 +45,19 @@ const ContextMenuSeparator = forwardRef<
   React.ComponentRef<typeof ContextMenuPrimitive.Separator>,
   React.ComponentPropsWithoutRef<typeof ContextMenuPrimitive.Separator>
 >(function ContextMenuSeparator({ className, ...props }, ref) {
-  return <ContextMenuPrimitive.Separator ref={ref} className={cn("-mx-1 my-1 h-px bg-border", className)} {...props} />
+  return (
+    <ContextMenuPrimitive.Separator
+      ref={ref}
+      className={cn("-mx-1 my-1 h-px bg-border", className)}
+      {...props}
+    />
+  )
 })
 
-export { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuSeparator }
+export {
+  ContextMenu,
+  ContextMenuTrigger,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuSeparator,
+}

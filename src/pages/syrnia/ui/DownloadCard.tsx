@@ -39,12 +39,13 @@ export function DownloadCard({
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center border border-border bg-bg-elevated">
-            <PlatformIcon className="h-5 w-5 text-fg" aria-hidden="true" />
+            <PlatformIcon
+              className="h-5 w-5 text-fg"
+              aria-hidden="true"
+            />
           </span>
           <div>
-            <h3 className="font-display text-lg font-bold text-fg">
-              {download.label}
-            </h3>
+            <h3 className="font-display text-lg font-bold text-fg">{download.label}</h3>
             <p className="font-mono text-xs text-fg-muted">{download.arch}</p>
           </div>
         </div>
@@ -60,7 +61,10 @@ export function DownloadCard({
       <dl className="flex flex-col gap-2 font-mono text-xs">
         <div className="flex justify-between gap-4">
           <dt className="text-fg-muted">File</dt>
-          <dd className="truncate text-fg-secondary" title={download.fileName}>
+          <dd
+            className="truncate text-fg-secondary"
+            title={download.fileName}
+          >
             {download.fileName}
           </dd>
         </div>
@@ -79,16 +83,18 @@ export function DownloadCard({
                 type="button"
                 onClick={() => onCopyChecksum(download)}
                 className="flex h-8 w-8 shrink-0 items-center justify-center border border-border text-fg-secondary transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                aria-label={
-                  isCopied
-                    ? "Checksum copied"
-                    : `Copy SHA-256 for ${download.fileName}`
-                }
+                aria-label={isCopied ? "Checksum copied" : `Copy SHA-256 for ${download.fileName}`}
               >
                 {isCopied ? (
-                  <Check className="h-4 w-4" aria-hidden="true" />
+                  <Check
+                    className="h-4 w-4"
+                    aria-hidden="true"
+                  />
                 ) : (
-                  <Copy className="h-4 w-4" aria-hidden="true" />
+                  <Copy
+                    className="h-4 w-4"
+                    aria-hidden="true"
+                  />
                 )}
               </button>
             ) : null}
@@ -103,13 +109,23 @@ export function DownloadCard({
             className="w-full gap-2"
             asChild
           >
-            <a href={download.url} download>
-              <Download className="h-4 w-4" aria-hidden="true" />
+            <a
+              href={download.url}
+              download
+            >
+              <Download
+                className="h-4 w-4"
+                aria-hidden="true"
+              />
               Download
             </a>
           </Button>
         ) : (
-          <Button variant="secondary" className="w-full" disabled>
+          <Button
+            variant="secondary"
+            className="w-full"
+            disabled
+          >
             Not yet available
           </Button>
         )}

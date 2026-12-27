@@ -3,20 +3,14 @@ import projectsData from "@/shared/data/projects.json"
 import projectDetailsData from "@/shared/data/project-details.json"
 import type { Project, ProjectDetail } from "../model/types"
 
-const projects = projectsData as Project[]
-const projectDetails = projectDetailsData as ProjectDetail[]
+const projects = projectsData satisfies Project[]
+const projectDetails = projectDetailsData satisfies ProjectDetail[]
 
 export const projectQueryOptions = {
   all: () =>
     queryOptions({
       queryKey: ["projects"],
       queryFn: () => projects,
-      staleTime: Infinity,
-    }),
-  featured: () =>
-    queryOptions({
-      queryKey: ["projects", "featured"],
-      queryFn: () => projects.filter((p) => p.featured),
       staleTime: Infinity,
     }),
   bySlug: (slug: string) =>

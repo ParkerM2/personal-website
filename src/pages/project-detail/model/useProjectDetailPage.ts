@@ -6,8 +6,6 @@ const routeApi = getRouteApi("/projects/$projectSlug")
 
 export function useProjectDetailPage() {
   const { projectSlug } = routeApi.useParams()
-  const { data: project, isLoading } = useQuery(
-    projectQueryOptions.bySlugDetail(projectSlug)
-  )
+  const { data: project, isLoading } = useQuery(projectQueryOptions.bySlugDetail(projectSlug))
   return { project, isLoading }
 }

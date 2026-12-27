@@ -11,7 +11,7 @@ function ButtonGroup({ className, ...props }: ButtonGroupProps) {
         "inline-flex rounded-md",
         "[&>button]:rounded-none [&>button:first-child]:rounded-l-md [&>button:last-child]:rounded-r-md",
         "[&>button+button]:border-l-0",
-        className
+        className,
       )}
       {...props}
     />

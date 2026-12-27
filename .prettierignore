@@ -5,4 +5,3 @@ dist
 .agents
 src/routeTree.gen.ts
 package-lock.json
-*.json

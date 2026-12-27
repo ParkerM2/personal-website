@@ -11,15 +11,20 @@ const Progress = forwardRef<React.ComponentRef<typeof ProgressPrimitive.Root>, P
   function Progress({ className, value, label, showValue, ...props }, ref) {
     return (
       <div className="space-y-1">
-        {(label != null || showValue === true) ? (
+        {label != null || showValue === true ? (
           <div className="flex items-center justify-between">
             {label ? <span className="font-mono text-xs text-fg-secondary">{label}</span> : null}
-            {showValue === true ? <span className="font-mono text-xs text-fg-muted">{value ?? 0}%</span> : null}
+            {showValue === true ? (
+              <span className="font-mono text-xs text-fg-muted">{value ?? 0}%</span>
+            ) : null}
           </div>
         ) : null}
         <ProgressPrimitive.Root
           ref={ref}
-          className={cn("relative h-2 w-full overflow-hidden rounded-full bg-bg-elevated", className)}
+          className={cn(
+            "relative h-2 w-full overflow-hidden rounded-full bg-bg-elevated",
+            className,
+          )}
           {...props}
         >
           <ProgressPrimitive.Indicator
@@ -29,7 +34,7 @@ const Progress = forwardRef<React.ComponentRef<typeof ProgressPrimitive.Root>, P
         </ProgressPrimitive.Root>
       </div>
     )
-  }
+  },
 )
 
 export { Progress }

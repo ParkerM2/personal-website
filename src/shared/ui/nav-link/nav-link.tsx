@@ -9,7 +9,7 @@ function NavLink({ className, ...props }: NavLinkProps) {
     <Link
       className={cn(
         "text-sm font-medium text-fg-secondary transition-colors hover:text-fg",
-        className
+        className,
       )}
       activeProps={{
         className: "text-accent",

@@ -23,19 +23,15 @@ import { InstallGuide } from "./InstallGuide"
 const PRINCIPLE_ICONS = [ShieldCheck, Lock, MessageSquare]
 
 export function SyrniaPage() {
-  const {
-    info,
-    isLoading,
-    platform,
-    primaryDownload,
-    hasAnyDownload,
-    copiedId,
-    copyChecksum,
-  } = useSyrniaPage()
+  const { info, isLoading, platform, primaryDownload, hasAnyDownload, copiedId, copyChecksum } =
+    useSyrniaPage()
 
   if (isLoading || info === undefined) {
     return (
-      <Container size="lg" className="py-16">
+      <Container
+        size="lg"
+        className="py-16"
+      >
         <Skeleton className="h-12 w-2/3" />
         <Skeleton className="mt-4 h-6 w-1/2" />
         <Skeleton className="mt-10 h-72 w-full" />
@@ -58,9 +54,7 @@ export function SyrniaPage() {
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="accent">{release.channel}</Badge>
               <Badge variant="muted">v{release.version}</Badge>
-              {releaseDate !== null ? (
-                <Badge variant="muted">{releaseDate}</Badge>
-              ) : null}
+              {releaseDate !== null ? <Badge variant="muted">{releaseDate}</Badge> : null}
             </div>
 
             <div className="flex items-center gap-4">
@@ -74,27 +68,46 @@ export function SyrniaPage() {
               </h1>
             </div>
 
-            <p className="max-w-xl text-lg leading-relaxed text-fg-secondary">
-              {info.tagline}
-            </p>
+            <p className="max-w-xl text-lg leading-relaxed text-fg-secondary">{info.tagline}</p>
 
             <div className="flex flex-wrap gap-4">
               {primaryDownload !== null && primaryDownload.url !== null ? (
-                <Button size="lg" className="gap-2" asChild>
-                  <a href={primaryDownload.url} download>
-                    <Download className="h-5 w-5" aria-hidden="true" />
+                <Button
+                  size="lg"
+                  className="gap-2"
+                  asChild
+                >
+                  <a
+                    href={primaryDownload.url}
+                    download
+                  >
+                    <Download
+                      className="h-5 w-5"
+                      aria-hidden="true"
+                    />
                     Download for {primaryDownload.label}
                   </a>
                 </Button>
               ) : (
-                <Button size="lg" className="gap-2" asChild>
+                <Button
+                  size="lg"
+                  className="gap-2"
+                  asChild
+                >
                   <a href="#downloads">
-                    <ArrowDown className="h-5 w-5" aria-hidden="true" />
+                    <ArrowDown
+                      className="h-5 w-5"
+                      aria-hidden="true"
+                    />
                     Tester builds
                   </a>
                 </Button>
               )}
-              <Button variant="secondary" size="lg" asChild>
+              <Button
+                variant="secondary"
+                size="lg"
+                asChild
+              >
                 <a href="#features">What it tracks</a>
               </Button>
             </div>
@@ -117,13 +130,17 @@ export function SyrniaPage() {
         </Container>
       </section>
 
-      <Container size="lg" className="flex flex-col gap-24 py-20">
+      <Container
+        size="lg"
+        className="flex flex-col gap-24 py-20"
+      >
         {/* ── About ── */}
         <section className="grid gap-10 lg:grid-cols-[1fr_1.2fr]">
-          <SectionLabel label="ABOUT" title="Like RuneLite, but for Syrnia" />
-          <p className="text-lg leading-relaxed text-fg-secondary lg:pt-8">
-            {info.description}
-          </p>
+          <SectionLabel
+            label="ABOUT"
+            title="Like RuneLite, but for Syrnia"
+          />
+          <p className="text-lg leading-relaxed text-fg-secondary lg:pt-8">{info.description}</p>
         </section>
 
         {/* ── Principles ── */}
@@ -135,21 +152,26 @@ export function SyrniaPage() {
                 key={item.title}
                 className="flex flex-col gap-3 border-2 border-border bg-bg-surface p-6"
               >
-                <Icon className="h-6 w-6 text-accent" aria-hidden="true" />
-                <h3 className="font-display text-lg font-bold text-fg">
-                  {item.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-fg-secondary">
-                  {item.description}
-                </p>
+                <Icon
+                  className="h-6 w-6 text-accent"
+                  aria-hidden="true"
+                />
+                <h3 className="font-display text-lg font-bold text-fg">{item.title}</h3>
+                <p className="text-sm leading-relaxed text-fg-secondary">{item.description}</p>
               </div>
             )
           })}
         </section>
 
         {/* ── Features ── */}
-        <section id="features" className="scroll-mt-24">
-          <SectionLabel label="FEATURES" title="What it tracks" />
+        <section
+          id="features"
+          className="scroll-mt-24"
+        >
+          <SectionLabel
+            label="FEATURES"
+            title="What it tracks"
+          />
           <div className="mt-8 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
             {info.features.map((feature, i) => (
               <div
@@ -159,12 +181,8 @@ export function SyrniaPage() {
                 <span className="font-mono text-xs text-fg-muted group-hover:text-accent">
                   {(i + 1).toString().padStart(2, "0")}
                 </span>
-                <h3 className="font-display font-bold text-fg">
-                  {feature.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-fg-secondary">
-                  {feature.description}
-                </p>
+                <h3 className="font-display font-bold text-fg">{feature.title}</h3>
+                <p className="text-sm leading-relaxed text-fg-secondary">{feature.description}</p>
               </div>
             ))}
           </div>
@@ -172,21 +190,39 @@ export function SyrniaPage() {
 
         {/* ── Demo ── */}
         {info.video !== null ? (
-          <section id="demo" className="scroll-mt-24">
-            <SectionLabel label="DEMO" title="See it running" />
-            <DemoVideo video={info.video} className="mt-8" />
+          <section
+            id="demo"
+            className="scroll-mt-24"
+          >
+            <SectionLabel
+              label="DEMO"
+              title="See it running"
+            />
+            <DemoVideo
+              video={info.video}
+              className="mt-8"
+            />
           </section>
         ) : null}
 
         {/* ── Screenshots ── */}
         {info.screenshots.length > 0 ? (
           <section>
-            <SectionLabel label="SCREENSHOTS" title="In action" />
+            <SectionLabel
+              label="SCREENSHOTS"
+              title="In action"
+            />
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
               {info.screenshots.map((shot) => (
-                <figure key={shot.src} className="flex flex-col gap-2">
+                <figure
+                  key={shot.src}
+                  className="flex flex-col gap-2"
+                >
                   <picture>
-                    <source srcSet={shot.src} type="image/webp" />
+                    <source
+                      srcSet={shot.src}
+                      type="image/webp"
+                    />
                     <img
                       src={shot.fallbackSrc}
                       alt={shot.alt}
@@ -197,9 +233,7 @@ export function SyrniaPage() {
                       className="block aspect-video h-auto w-full border-2 border-border object-cover"
                     />
                   </picture>
-                  <figcaption className="text-sm text-fg-secondary">
-                    {shot.caption}
-                  </figcaption>
+                  <figcaption className="text-sm text-fg-secondary">{shot.caption}</figcaption>
                 </figure>
               ))}
             </div>
@@ -207,20 +241,24 @@ export function SyrniaPage() {
         ) : null}
 
         {/* ── Downloads ── */}
-        <section id="downloads" className="scroll-mt-24">
+        <section
+          id="downloads"
+          className="scroll-mt-24"
+        >
           <SectionLabel
             label="DOWNLOAD"
             title={`${release.channel} — v${release.version}`}
           />
           {hasAnyDownload ? null : (
             <div className="mt-8 border-l-4 border-warning bg-warning/5 px-5 py-4">
-              <p className="font-semibold text-fg">
-                The first tester build is on its way.
-              </p>
+              <p className="font-semibold text-fg">The first tester build is on its way.</p>
               <p className="mt-1 text-sm text-fg-secondary">
-                Installers go up here once they have been built and tested by
-                hand on a clean machine. Want to be told when it's ready?{" "}
-                <Link to="/contact" className="text-accent hover:underline">
+                Installers go up here once they have been built and tested by hand on a clean
+                machine. Want to be told when it's ready?{" "}
+                <Link
+                  to="/contact"
+                  className="text-accent hover:underline"
+                >
                   Get in touch
                 </Link>
                 .
@@ -245,10 +283,16 @@ export function SyrniaPage() {
         {/* ── What's new + Install ── */}
         <section className="grid gap-16 lg:grid-cols-2">
           <div>
-            <SectionLabel label="CHANGELOG" title={`What's in v${release.version}`} />
+            <SectionLabel
+              label="CHANGELOG"
+              title={`What's in v${release.version}`}
+            />
             <ul className="mt-8 flex flex-col gap-4">
               {release.highlights.map((item) => (
-                <li key={item} className="flex gap-3 text-fg-secondary">
+                <li
+                  key={item}
+                  className="flex gap-3 text-fg-secondary"
+                >
                   <span className="mt-2 h-2 w-2 shrink-0 bg-accent" />
                   <span className="leading-relaxed">{item}</span>
                 </li>
@@ -256,22 +300,36 @@ export function SyrniaPage() {
             </ul>
           </div>
           <div>
-            <SectionLabel label="INSTALL" title="Getting set up" />
+            <SectionLabel
+              label="INSTALL"
+              title="Getting set up"
+            />
             <div className="mt-8">
-              <InstallGuide steps={info.installSteps} defaultPlatform={platform} />
+              <InstallGuide
+                steps={info.installSteps}
+                defaultPlatform={platform}
+              />
             </div>
           </div>
         </section>
 
         {/* ── FAQ ── */}
         <section className="grid gap-10 lg:grid-cols-[1fr_1.5fr]">
-          <SectionLabel label="FAQ" title="Tester questions" />
-          <Accordion type="single" collapsible className="w-full lg:pt-6">
+          <SectionLabel
+            label="FAQ"
+            title="Tester questions"
+          />
+          <Accordion
+            type="single"
+            collapsible
+            className="w-full lg:pt-6"
+          >
             {info.faq.map((item) => (
-              <AccordionItem key={item.question} value={item.question}>
-                <AccordionTrigger className="text-left text-base">
-                  {item.question}
-                </AccordionTrigger>
+              <AccordionItem
+                key={item.question}
+                value={item.question}
+              >
+                <AccordionTrigger className="text-left text-base">{item.question}</AccordionTrigger>
                 <AccordionContent className="text-base leading-relaxed">
                   {item.answer}
                 </AccordionContent>
@@ -289,11 +347,15 @@ export function SyrniaPage() {
                 Found a bug? Have an idea?
               </h2>
               <p className="mt-2 text-fg-secondary">
-                Tester feedback shapes what gets built next. Include the
-                diagnostics from Settings → About so it can be reproduced.
+                Tester feedback shapes what gets built next. Include the diagnostics from Settings →
+                About so it can be reproduced.
               </p>
             </div>
-            <Button size="lg" className="shrink-0 whitespace-nowrap" asChild>
+            <Button
+              size="lg"
+              className="shrink-0 whitespace-nowrap"
+              asChild
+            >
               <Link to="/contact">Send feedback</Link>
             </Button>
           </div>

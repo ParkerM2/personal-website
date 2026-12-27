@@ -10,7 +10,7 @@ function Avatar({ className, size = 40, style, ...props }: AvatarProps) {
     <div
       className={cn(
         "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-bg-elevated border border-border",
-        className
+        className,
       )}
       style={{ width: size, height: size, ...style }}
       {...props}
@@ -37,7 +37,7 @@ function AvatarFallback({ className, ...props }: AvatarFallbackProps) {
     <span
       className={cn(
         "flex h-full w-full items-center justify-center font-display text-sm font-medium text-fg-secondary",
-        className
+        className,
       )}
       {...props}
     />

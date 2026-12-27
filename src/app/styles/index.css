@@ -5,21 +5,21 @@
 
 /* Dark mode (default) */
 :root {
-  --bg: #0A0A0A;
+  --bg: #0a0a0a;
   --bg-surface: #141414;
-  --bg-elevated: #1A1A1A;
-  --fg: #FFFFFF;
-  --fg-secondary: #A0A0A0;
+  --bg-elevated: #1a1a1a;
+  --fg: #ffffff;
+  --fg-secondary: #a0a0a0;
   --fg-muted: #555555;
-  --border: #1F1F1F;
-  --accent: #BFFF00;
-  --accent-glow: #BFFF0033;
-  --accent-secondary: #7C3AED;
-  --border-accent: #BFFF0044;
-  --error: #FF4444;
-  --success: #00FF88;
-  --warning: #FFB800;
-  --info: #3B82F6;
+  --border: #1f1f1f;
+  --accent: #bfff00;
+  --accent-glow: #bfff0033;
+  --accent-secondary: #7c3aed;
+  --border-accent: #bfff0044;
+  --error: #ff4444;
+  --success: #00ff88;
+  --warning: #ffb800;
+  --info: #3b82f6;
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 16px;
@@ -34,15 +34,15 @@
 
 /* Light mode override */
 .light {
-  --bg: #FAFAFA;
-  --bg-surface: #FFFFFF;
-  --bg-elevated: #F0F0F0;
-  --fg: #0A0A0A;
+  --bg: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f0f0f0;
+  --fg: #0a0a0a;
   --fg-secondary: #525252;
-  --fg-muted: #A3A3A3;
-  --border: #E5E5E5;
-  --accent-glow: #BFFF0044;
-  --border-accent: #BFFF0066;
+  --fg-muted: #a3a3a3;
+  --border: #e5e5e5;
+  --accent-glow: #bfff0044;
+  --border-accent: #bfff0066;
 }
 
 @theme inline {
@@ -69,8 +69,8 @@
   --radius-lg: var(--radius-lg);
 
   /* Fonts */
-  --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 @layer base {
@@ -90,17 +90,35 @@
    ═══════════════════════════════════════════════════ */
 
 @keyframes circle-float {
-  0%, 100% { transform: translate(-50%, -50%) translate(0, 0); }
-  25%      { transform: translate(-50%, -50%) translate(6px, -8px); }
-  50%      { transform: translate(-50%, -50%) translate(-4px, 5px); }
-  75%      { transform: translate(-50%, -50%) translate(3px, 7px); }
+  0%,
+  100% {
+    transform: translate(-50%, -50%) translate(0, 0);
+  }
+  25% {
+    transform: translate(-50%, -50%) translate(6px, -8px);
+  }
+  50% {
+    transform: translate(-50%, -50%) translate(-4px, 5px);
+  }
+  75% {
+    transform: translate(-50%, -50%) translate(3px, 7px);
+  }
 }
 
 @keyframes circle-float-reverse {
-  0%, 100% { transform: translate(-50%, -50%) translate(0, 0); }
-  25%      { transform: translate(-50%, -50%) translate(-5px, 6px); }
-  50%      { transform: translate(-50%, -50%) translate(7px, -4px); }
-  75%      { transform: translate(-50%, -50%) translate(-3px, -7px); }
+  0%,
+  100% {
+    transform: translate(-50%, -50%) translate(0, 0);
+  }
+  25% {
+    transform: translate(-50%, -50%) translate(-5px, 6px);
+  }
+  50% {
+    transform: translate(-50%, -50%) translate(7px, -4px);
+  }
+  75% {
+    transform: translate(-50%, -50%) translate(-3px, -7px);
+  }
 }
 
 .bg-circle {
@@ -116,8 +134,12 @@
    ═══════════════════════════════════════════════════ */
 
 @keyframes marquee {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .animate-marquee {
@@ -126,54 +148,6 @@
 
 .animate-marquee:hover {
   animation-play-state: paused;
-}
-
-/* ═══════════════════════════════════════════════════
-   Neo-brutalist card scanline pattern
-   ═══════════════════════════════════════════════════ */
-
-.neo-scanlines {
-  background-image: repeating-linear-gradient(
-    0deg,
-    var(--accent) 0px,
-    var(--accent) 1px,
-    transparent 1px,
-    transparent 8px
-  );
-}
-
-/* GitHub heatmap cell */
-.heatmap-cell {
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-}
-
-/* ═══════════════════════════════════════════════════
-   Timeline hover card effect (#2 + #3)
-   - Shadow animates in from offset (not just opacity)
-   - Corner ticks removed (caused extra border artifacts)
-   ═══════════════════════════════════════════════════ */
-
-.timeline-card {
-  position: relative;
-  isolation: isolate;
-}
-
-.timeline-card .neo-shadow {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border: 3px solid var(--accent);
-  pointer-events: none;
-  opacity: 0;
-  transform: translate(12px, 14px) scale(0.98);
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.timeline-card:hover .neo-shadow {
-  opacity: 1;
-  transform: translate(8px, 10px) scale(1);
 }
 
 /* Accessibility: Respect reduced motion preferences */

@@ -22,9 +22,15 @@ export function Header() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-6" aria-label="Main navigation">
+        <nav
+          className="hidden md:flex items-center gap-6"
+          aria-label="Main navigation"
+        >
           {navigationItems.map((item) => (
-            <NavLink key={item.href} to={item.href}>
+            <NavLink
+              key={item.href}
+              to={item.href}
+            >
               {item.label}
             </NavLink>
           ))}
@@ -38,7 +44,9 @@ export function Header() {
             aria-label="Open navigation menu"
             aria-expanded={isMenuOpen}
             aria-controls="mobile-nav"
-            onClick={() => { setIsMenuOpen(true) }}
+            onClick={() => {
+              setIsMenuOpen(true)
+            }}
           >
             <Menu className="h-5 w-5" />
           </IconButton>

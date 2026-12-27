@@ -28,7 +28,10 @@ export function HeroLoop({ video, className }: HeroLoopProps) {
   const showLoop = pageLoaded && !prefersReducedMotion && !loopFailed
 
   return (
-    <div className={cn("relative isolate", className)} aria-hidden="true">
+    <div
+      className={cn("relative isolate", className)}
+      aria-hidden="true"
+    >
       {/* Offset neo-brutalist shadow */}
       <div className="absolute inset-0 -z-10 translate-x-3 translate-y-3 border-2 border-accent" />
 
@@ -59,7 +62,10 @@ export function HeroLoop({ video, className }: HeroLoopProps) {
             // poster stays the page's largest contentful paint and the loop never replaces it.
             className="absolute inset-px block h-[calc(100%-2px)] w-[calc(100%-2px)] object-cover"
           >
-            <source src={video.loopWebm} type="video/webm" />
+            <source
+              src={video.loopWebm}
+              type="video/webm"
+            />
             {/* A source that cannot load reports on itself; the last one failing means none can play. */}
             <source
               src={video.loopMp4}

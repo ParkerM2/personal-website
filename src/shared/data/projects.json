@@ -2,31 +2,22 @@
   {
     "slug": "create-claude-workflow",
     "title": "claude-workflow",
-    "description": "Multi-agent workflow orchestration plugin for Claude Code. Branch-per-task development with 3 specialist agents (Team Leader, QA Reviewer, Codebase Guardian), 8 slash commands, git worktree isolation, and crash-safe JSONL progress tracking.",
-    "tags": ["TypeScript", "Claude Code", "Multi-Agent", "Plugin"],
-    "featured": true,
-    "demoUrl": "",
-    "githubUrl": "https://github.com/ParkerM2/create-claude-workflow",
-    "imageUrl": ""
+    "description": "A Claude Code plugin for building features with several agents: one branch per task, a review gate on each, and recovery after a crash.",
+    "tags": ["Claude Code", "Multi-agent", "Plugin"],
+    "githubUrl": "https://github.com/ParkerM2/create-claude-workflow"
   },
   {
     "slug": "agentic-desktop-command",
     "title": "Agentic Desktop Command",
-    "description": "Full-stack multi-device workspace and project management platform. Electron 39 + React 19 with 29 services, 27 agent definitions, integrated terminals, and a Fastify + SQLite hub server for multi-device sync. Uses Claude Agent Teams to automate tasks from bullet-point tickets to merged PRs.",
-    "tags": ["Electron", "React", "TypeScript", "Zustand", "Tailwind"],
-    "featured": true,
-    "demoUrl": "",
-    "githubUrl": "https://github.com/ParkerM2/Agentic-Desktop-Command",
-    "imageUrl": ""
+    "description": "A desktop app for managing many software projects and the AI agent teams that work on them. It runs Claude CLI sessions, shows their output live, and takes tasks through review to done.",
+    "tags": ["Electron", "React", "TypeScript", "Claude Code"],
+    "githubUrl": "https://github.com/ParkerM2/Agentic-Desktop-Command"
   },
   {
     "slug": "syrnia-tracker",
     "title": "Syrnia Tracker",
-    "description": "Chrome extension for storing, formatting, analyzing, and exporting gameplay data for Syrnia. Fully local in-browser processing with React dashboards, historical tracking, combat analytics, and CSV export. Zero external dependencies.",
+    "description": "A Chrome extension that records and charts play in Syrnia, a browser game. All processing stays in the browser.",
     "tags": ["TypeScript", "Chrome Extension", "React", "TanStack Query", "Recharts"],
-    "featured": true,
-    "demoUrl": "",
-    "githubUrl": "https://github.com/ParkerM2/Syrnia-Tracker",
-    "imageUrl": ""
+    "githubUrl": "https://github.com/ParkerM2/Syrnia-Tracker"
   }
 ]

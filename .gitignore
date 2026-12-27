@@ -1,27 +1,38 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
+# Dependencies and builds
 node_modules
 dist
-dist-ssr
 *.local
+*.log
+coverage
 
-# Editor directories and files
+# Hosting tools
+.netlify
+.wrangler
+
+# Agents: this repo keeps only CLAUDE.md, .claude/settings.json and .claude/launch.json.
+# Refs, rules, plans and tickets live in the Brain.
+.claude/*
+!.claude/settings.json
+!.claude/launch.json
+.agents/
+.factory/
+.kiro/
+.trae/
+.windsurf/
+.remember/
+.adc/
+.worktrees/
+ai-docs/
+skills-lock.json
+
+# Test output
+.playwright-reports/
+test-results/
+test-suite/
+
+# Editors and OS
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
 *.sw?
-
-# Netlify
-.netlify
