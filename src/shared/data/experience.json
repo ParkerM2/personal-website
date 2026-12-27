@@ -4,7 +4,14 @@
       "role": "Software Engineer",
       "org": "EstateSpace",
       "period": "April 2022 to present",
-      "description": "Owns full-stack features from product and design handoff through to production. Joined as Junior Software Engineer. Remote."
+      "description": "Owns full-stack features from product and design handoff through to production. Joined as Junior Software Engineer. Remote.",
+      "highlights": [
+        "Designed and built the team's internal AI agent platform: specialist agents, automation skills and architecture references that agents can read. It runs on Claude Code, OpenAI Codex and GitHub Copilot.",
+        "Built a quality gate that checks agents' code before it is pushed, and a way to run several tickets at once in separate git worktrees, each waiting for a person's approval.",
+        "Led frontend development of the notifications system and the app's modal infrastructure, and made the backend API changes they needed.",
+        "Replaced per-component API calls with shared React Query hooks and caching, and added unit and Playwright end-to-end tests.",
+        "Started on the company's React Native app for iOS and Android."
+      ]
     },
     {
       "role": "Software Engineer Intern",

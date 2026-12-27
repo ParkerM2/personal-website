@@ -8,6 +8,7 @@ interface Entry {
   org: string
   period: string
   description?: string
+  highlights?: string[]
 }
 
 export function AboutPage() {
@@ -60,6 +61,13 @@ function EntryList({ entries }: { entries: Entry[] }) {
               <p className="font-mono text-xs text-fg-secondary">{entry.period}</p>
               {entry.description === undefined ? null : (
                 <p className="mt-2 text-sm text-fg-secondary">{entry.description}</p>
+              )}
+              {entry.highlights === undefined ? null : (
+                <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 text-sm text-fg-secondary">
+                  {entry.highlights.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
               )}
             </CardContent>
           </Card>
