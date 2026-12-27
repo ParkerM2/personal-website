@@ -13,6 +13,7 @@ export function ContactPage() {
       className="py-16"
     >
       <SectionLabel
+        as="h1"
         label="CONTACT"
         title="Get In Touch"
       />

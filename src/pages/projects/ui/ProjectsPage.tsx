@@ -9,6 +9,7 @@ export function ProjectsPage() {
   return (
     <Container size="lg">
       <SectionLabel
+        as="h1"
         label="WORK"
         title="All Projects"
         className="py-16"
