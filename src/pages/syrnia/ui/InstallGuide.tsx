@@ -23,23 +23,31 @@ export function InstallGuide({ steps, defaultPlatform }: InstallGuideProps) {
     <Tabs defaultValue={defaultPlatform}>
       <TabsList>
         {platforms.map((p) => (
-          <TabsTrigger key={p} value={p}>
+          <TabsTrigger
+            key={p}
+            value={p}
+          >
             {PLATFORM_LABELS[p]}
           </TabsTrigger>
         ))}
       </TabsList>
 
       {platforms.map((p) => (
-        <TabsContent key={p} value={p} className="mt-6">
+        <TabsContent
+          key={p}
+          value={p}
+          className="mt-6"
+        >
           <ol className="flex flex-col gap-4">
             {steps[p].map((step, i) => (
-              <li key={step} className="flex gap-4">
+              <li
+                key={step}
+                className="flex gap-4"
+              >
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center bg-accent font-mono text-xs font-bold text-[#0A0A0A]">
                   {(i + 1).toString().padStart(2, "0")}
                 </span>
-                <p className="pt-0.5 text-fg-secondary leading-relaxed">
-                  {step}
-                </p>
+                <p className="pt-0.5 text-fg-secondary leading-relaxed">{step}</p>
               </li>
             ))}
           </ol>

@@ -40,7 +40,10 @@ export function SkillsGrid() {
           </p>
           <div className="flex flex-wrap gap-2">
             {group.skills.map((skill) => (
-              <Badge key={skill} variant="muted">
+              <Badge
+                key={skill}
+                variant="muted"
+              >
                 {skill}
               </Badge>
             ))}

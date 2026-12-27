@@ -11,7 +11,7 @@ function InputGroup({ className, ...props }: InputGroupProps) {
       className={cn(
         "flex items-center rounded-md border border-border bg-bg-surface overflow-hidden",
         "[&>input]:border-0 [&>input]:rounded-none [&>input]:focus:ring-0",
-        className
+        className,
       )}
       {...props}
     />
@@ -25,7 +25,7 @@ function InputAddon({ className, ...props }: InputAddonProps) {
     <div
       className={cn(
         "flex h-11 items-center px-3 bg-bg-elevated text-fg-muted text-sm border-r border-border",
-        className
+        className,
       )}
       {...props}
     />

@@ -15,7 +15,10 @@ export function AboutPage() {
   const { name, title, bio, experiences } = useAboutPage()
 
   return (
-    <Container size="lg" className="py-16">
+    <Container
+      size="lg"
+      className="py-16"
+    >
       <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-start sm:text-left">
         <Avatar size={120}>
           <AvatarFallback className="text-2xl">P</AvatarFallback>
@@ -31,14 +34,20 @@ export function AboutPage() {
 
       <Separator className="my-10" />
 
-      <SectionLabel label="SKILLS" title="Technologies & Tools" />
+      <SectionLabel
+        label="SKILLS"
+        title="Technologies & Tools"
+      />
       <div className="mt-8">
         <SkillsGrid />
       </div>
 
       <Separator className="my-10" />
 
-      <SectionLabel label="EXPERIENCE" title="Work History" />
+      <SectionLabel
+        label="EXPERIENCE"
+        title="Work History"
+      />
       <div className="mt-8 flex flex-col gap-4">
         {experiences.map((exp) => (
           <Card key={exp.role + exp.company}>

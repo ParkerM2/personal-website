@@ -9,9 +9,13 @@ interface SectionLabelProps extends HTMLAttributes<HTMLDivElement> {
 
 function SectionLabel({ label, title, className, ...props }: SectionLabelProps) {
   return (
-    <div className={cn("space-y-3", className)} {...props}>
+    <div
+      className={cn("space-y-3", className)}
+      {...props}
+    >
       <span className="font-mono text-xs font-medium uppercase tracking-widest text-accent">
-        {"// "}{label}
+        {"// "}
+        {label}
       </span>
       <h2 className="font-display text-2xl font-bold text-fg">{title}</h2>
       <Separator />

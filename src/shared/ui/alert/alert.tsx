@@ -3,22 +3,19 @@ import { Info, CheckCircle, AlertTriangle, XCircle } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { HTMLAttributes, ReactNode } from "react"
 
-const alertVariants = cva(
-  "relative rounded-md border border-border bg-bg-surface p-4 pl-12",
-  {
-    variants: {
-      variant: {
-        info: "border-l-4 border-l-info",
-        success: "border-l-4 border-l-success",
-        warning: "border-l-4 border-l-warning",
-        error: "border-l-4 border-l-error",
-      },
+const alertVariants = cva("relative rounded-md border border-border bg-bg-surface p-4 pl-12", {
+  variants: {
+    variant: {
+      info: "border-l-4 border-l-info",
+      success: "border-l-4 border-l-success",
+      warning: "border-l-4 border-l-warning",
+      error: "border-l-4 border-l-error",
     },
-    defaultVariants: {
-      variant: "info",
-    },
-  }
-)
+  },
+  defaultVariants: {
+    variant: "info",
+  },
+})
 
 const iconMap = {
   info: Info,
@@ -44,7 +41,10 @@ function Alert({ title, children, variant = "info", className, ...props }: Alert
   const Icon = iconMap[variantKey]
 
   return (
-    <div className={cn(alertVariants({ variant, className }))} {...props}>
+    <div
+      className={cn(alertVariants({ variant, className }))}
+      {...props}
+    >
       <Icon className={cn("absolute left-4 top-4 h-5 w-5", iconColorMap[variantKey])} />
       <h5 className="font-display text-sm font-semibold text-fg">{title}</h5>
       {children ? <p className="mt-1 text-sm text-fg-secondary">{children}</p> : null}

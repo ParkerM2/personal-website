@@ -22,7 +22,7 @@ function Grid({ className, cols = 3, gap = "md", ...props }: GridProps) {
           md: "gap-4",
           lg: "gap-6",
         }[gap],
-        className
+        className,
       )}
       {...props}
     />

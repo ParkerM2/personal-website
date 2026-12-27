@@ -9,7 +9,13 @@ const AccordionItem = forwardRef<
   React.ComponentRef<typeof AccordionPrimitive.Item>,
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Item>
 >(function AccordionItem({ className, ...props }, ref) {
-  return <AccordionPrimitive.Item ref={ref} className={cn("border-b border-border", className)} {...props} />
+  return (
+    <AccordionPrimitive.Item
+      ref={ref}
+      className={cn("border-b border-border", className)}
+      {...props}
+    />
+  )
 })
 
 const AccordionTrigger = forwardRef<
@@ -22,7 +28,7 @@ const AccordionTrigger = forwardRef<
         ref={ref}
         className={cn(
           "flex flex-1 items-center justify-between py-4 text-sm font-medium text-fg transition-all hover:text-accent [&[data-state=open]>svg]:rotate-180",
-          className
+          className,
         )}
         {...props}
       >

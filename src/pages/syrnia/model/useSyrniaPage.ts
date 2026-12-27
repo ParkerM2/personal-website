@@ -41,10 +41,7 @@ export function useSyrniaPage() {
   const downloads = info?.downloads ?? []
   const platformDownloads = downloads.filter((d) => d.platform === platform)
   const primaryDownload: SyrniaDownload | null =
-    platformDownloads.find((d) => d.url !== null) ??
-    platformDownloads[0] ??
-    downloads[0] ??
-    null
+    platformDownloads.find((d) => d.url !== null) ?? platformDownloads[0] ?? downloads[0] ?? null
   const hasAnyDownload = downloads.some((d) => d.url !== null)
 
   async function copyChecksum(download: SyrniaDownload) {

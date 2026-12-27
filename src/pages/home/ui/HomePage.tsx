@@ -58,15 +58,12 @@ export function HomePage() {
               {/* About Row */}
               <div className="flex flex-wrap items-center gap-3">
                 {hero.aboutItems.map((item, i) => (
-                  <span key={item} className="flex items-center gap-3">
-                    {i > 0 && (
-                      <span className="font-mono text-xs text-fg-muted">
-                        ·
-                      </span>
-                    )}
-                    <span className="font-mono text-xs leading-relaxed text-fg-muted">
-                      {item}
-                    </span>
+                  <span
+                    key={item}
+                    className="flex items-center gap-3"
+                  >
+                    {i > 0 && <span className="font-mono text-xs text-fg-muted">·</span>}
+                    <span className="font-mono text-xs leading-relaxed text-fg-muted">{item}</span>
                   </span>
                 ))}
               </div>
@@ -95,7 +92,10 @@ export function HomePage() {
               {/* Stats Row */}
               <div className="flex items-center gap-8 sm:gap-12">
                 {hero.stats.map((stat) => (
-                  <div key={stat.label} className="flex items-center gap-1.5">
+                  <div
+                    key={stat.label}
+                    className="flex items-center gap-1.5"
+                  >
                     <span className="font-display text-2xl font-extrabold text-accent sm:text-[28px]">
                       {stat.value}
                     </span>
@@ -110,9 +110,15 @@ export function HomePage() {
 
           {/* Right Bento Cards — stacks on mobile, horizontal scroll on tablet, inline on wide */}
           <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap min-[1700px]:shrink-0 min-[1700px]:flex-nowrap">
-            <BentoCardComponent card={currentlyCard} width="w-full sm:w-[300px] min-[1700px]:w-[320px]" />
+            <BentoCardComponent
+              card={currentlyCard}
+              width="w-full sm:w-[300px] min-[1700px]:w-[320px]"
+            />
             <GitHubActivityCardComponent card={githubActivity} />
-            <BentoCardComponent card={interestsCard} width="w-full sm:w-[300px] min-[1700px]:w-[320px]" />
+            <BentoCardComponent
+              card={interestsCard}
+              width="w-full sm:w-[300px] min-[1700px]:w-[320px]"
+            />
           </div>
         </section>
 
@@ -125,7 +131,10 @@ export function HomePage() {
         {/* ── Projects Row ── */}
         <section className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
-            <ProjectCardComponent key={project.slug} project={project} />
+            <ProjectCardComponent
+              key={project.slug}
+              project={project}
+            />
           ))}
         </section>
 
@@ -178,8 +187,7 @@ function CircleBackground({ circles }: { circles: BgCircle[] }) {
               top: `${String(topPercent)}%`,
               borderWidth: c.strokeWidth,
               borderStyle: "solid",
-              borderColor:
-                c.color === "accent" ? "var(--accent)" : "#555555",
+              borderColor: c.color === "accent" ? "var(--accent)" : "#555555",
               opacity: c.opacity,
               transform: "translate(-50%, -50%)",
               animationDelay: `${String(-delay)}s`,
@@ -193,31 +201,24 @@ function CircleBackground({ circles }: { circles: BgCircle[] }) {
 
 /* ── Bento Card (CURRENTLY / INTERESTS) ── */
 
-function BentoCardComponent({
-  card,
-  width,
-}: {
-  card: BentoCard
-  width: string
-}) {
+function BentoCardComponent({ card, width }: { card: BentoCard; width: string }) {
   return (
     <div
       className={`${width} shrink-0 overflow-hidden rounded-lg border border-border bg-bg-surface`}
     >
       {/* Header */}
       <div className="px-6 pb-2 pt-5">
-        <span className="font-mono text-xs font-bold tracking-[3px] text-accent">
-          {card.label}
-        </span>
+        <span className="font-mono text-xs font-bold tracking-[3px] text-accent">{card.label}</span>
       </div>
 
       {/* Content */}
       <div className="flex flex-col gap-2.5 px-6 pb-2">
         {card.items.map((item) => (
-          <div key={item.text} className="flex flex-col gap-1">
-            <span className="font-display text-[15px] leading-relaxed text-fg">
-              {item.text}
-            </span>
+          <div
+            key={item.text}
+            className="flex flex-col gap-1"
+          >
+            <span className="font-display text-[15px] leading-relaxed text-fg">{item.text}</span>
             <div className="overflow-hidden rounded-md border border-border px-2.5 py-1">
               <span className="font-display text-xs leading-relaxed text-fg-muted">
                 {item.description}
@@ -232,18 +233,12 @@ function BentoCardComponent({
 
 /* ── GitHub Activity Card ── */
 
-function GitHubActivityCardComponent({
-  card,
-}: {
-  card: GitHubActivityCard
-}) {
+function GitHubActivityCardComponent({ card }: { card: GitHubActivityCard }) {
   return (
     <div className="w-full shrink-0 overflow-hidden rounded-lg border border-border bg-bg-surface sm:w-[340px] min-[1700px]:w-[360px]">
       {/* Header */}
       <div className="px-6 pb-2 pt-5">
-        <span className="font-mono text-xs font-bold tracking-[3px] text-accent">
-          {card.label}
-        </span>
+        <span className="font-mono text-xs font-bold tracking-[3px] text-accent">{card.label}</span>
       </div>
 
       {/* Heatmap sections */}
@@ -253,10 +248,11 @@ function GitHubActivityCardComponent({
         aria-label="GitHub contribution activity"
       >
         {card.sections.map((section) => (
-          <div key={section.label} className="flex flex-col gap-1.5">
-            <span className="font-mono text-[11px] text-fg-muted">
-              {section.label}
-            </span>
+          <div
+            key={section.label}
+            className="flex flex-col gap-1.5"
+          >
+            <span className="font-mono text-[11px] text-fg-muted">{section.label}</span>
             <HeatmapGrid columns={section.columns} />
           </div>
         ))}
@@ -275,19 +271,14 @@ function HeatmapGrid({ columns }: { columns: number }) {
       style={{ height: 56 }}
     >
       {Array.from({ length: columns }).map((_, col) => (
-        <div key={col} className="flex flex-col gap-0.5">
+        <div
+          key={col}
+          className="flex flex-col gap-0.5"
+        >
           {Array.from({ length: rows }).map((_, row) => {
             const seed = (col * 7 + row * 13 + col * row) % 5
             const opacity =
-              seed === 0
-                ? 0.1
-                : seed === 1
-                  ? 0.25
-                  : seed === 2
-                    ? 0.5
-                    : seed === 3
-                      ? 0.75
-                      : 1
+              seed === 0 ? 0.1 : seed === 1 ? 0.25 : seed === 2 ? 0.5 : seed === 3 ? 0.75 : 1
             return (
               <div
                 key={row}
@@ -310,7 +301,10 @@ function HeatmapGrid({ columns }: { columns: number }) {
 function TechStackMarquee({ badges }: { badges: TechBadge[] }) {
   const allBadges = [...badges, ...badges]
   return (
-    <section className="overflow-hidden py-3" style={{ height: 72 }}>
+    <section
+      className="overflow-hidden py-3"
+      style={{ height: 72 }}
+    >
       <div className="animate-marquee flex w-max items-center gap-6">
         {allBadges.map((badge, i) => (
           <div
@@ -359,16 +353,12 @@ function ProjectCardComponent({ project }: { project: ProjectCard }) {
       <div className="flex flex-col gap-1.5 px-5 py-4">
         <span
           className={`font-mono text-[11px] font-bold tracking-[3px] ${
-            project.labelColor === "accent"
-              ? "text-accent"
-              : "text-fg-muted"
+            project.labelColor === "accent" ? "text-accent" : "text-fg-muted"
           }`}
         >
           {project.label}
         </span>
-        <h3 className="font-display text-base font-semibold text-fg">
-          {project.title}
-        </h3>
+        <h3 className="font-display text-base font-semibold text-fg">{project.title}</h3>
         <p className="font-display text-[15px] leading-relaxed text-fg-secondary">
           {project.description}
         </p>
@@ -398,10 +388,16 @@ function TimelineComponent({ articles }: { articles: TimelineArticle[] }) {
           {/* Vertical connecting line */}
           <div className="absolute bottom-0 left-[5px] top-0 w-0.5 bg-accent" />
           {articles.map((article) => (
-            <div key={article.slug} className="relative flex items-start">
+            <div
+              key={article.slug}
+              className="relative flex items-start"
+            >
               {/* Dot on the line */}
               <div className="absolute -left-6 top-4 h-2.5 w-2.5 rounded-full border-2 border-accent bg-bg" />
-              <TimelineCard article={article} isMobile />
+              <TimelineCard
+                article={article}
+                isMobile
+              />
             </div>
           ))}
           {/* View All at the end */}
@@ -415,7 +411,10 @@ function TimelineComponent({ articles }: { articles: TimelineArticle[] }) {
       {/* ── Tablet + Desktop: responsive grid (md+) ── */}
       <div className="hidden md:grid md:grid-cols-2 md:gap-4 xl:grid-cols-3 2xl:grid-cols-4">
         {articles.map((article) => (
-          <TimelineCard key={article.slug} article={article} />
+          <TimelineCard
+            key={article.slug}
+            article={article}
+          />
         ))}
         <ViewAllButton />
       </div>
@@ -425,13 +424,7 @@ function TimelineComponent({ articles }: { articles: TimelineArticle[] }) {
 
 /* ── Timeline Card (Neo-Brutalist) — #3 corner ticks removed ── */
 
-function TimelineCard({
-  article,
-  isMobile,
-}: {
-  article: TimelineArticle
-  isMobile?: boolean
-}) {
+function TimelineCard({ article, isMobile }: { article: TimelineArticle; isMobile?: boolean }) {
   return (
     <Link
       to="/blog/$postSlug"
@@ -449,9 +442,7 @@ function TimelineCard({
             {article.date}
           </span>
           {/* Title */}
-          <h4 className="font-display text-[13px] font-semibold text-fg">
-            {article.title}
-          </h4>
+          <h4 className="font-display text-[13px] font-semibold text-fg">{article.title}</h4>
           {/* Preview */}
           <div className="flex gap-2 overflow-hidden rounded bg-bg-elevated p-2">
             <div className="w-0.5 shrink-0 self-stretch bg-accent" />
@@ -481,9 +472,7 @@ function ViewAllButton({ isMobile }: { isMobile?: boolean }) {
 
       {/* Button */}
       <div className="relative flex h-[44px] items-center justify-center border-[3px] border-accent bg-bg-surface transition-colors group-hover:bg-accent/10">
-        <span className="font-display text-sm font-semibold text-fg">
-          View all
-        </span>
+        <span className="font-display text-sm font-semibold text-fg">View all</span>
       </div>
     </Link>
   )
@@ -507,9 +496,7 @@ function ContactCardComponent({ contact }: { contact: ContactData }) {
         href={`mailto:${contact.email}`}
         className="flex items-center gap-2 self-start rounded-lg bg-accent px-5 py-2.5 transition-opacity hover:opacity-90"
       >
-        <span className="font-mono text-[15px] text-[#0A0A0A]">
-          {contact.email}
-        </span>
+        <span className="font-mono text-[15px] text-[#0A0A0A]">{contact.email}</span>
         <span className="font-mono text-[15px] text-[#0A0A0A]">→</span>
       </a>
 

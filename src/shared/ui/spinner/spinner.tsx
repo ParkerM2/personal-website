@@ -13,7 +13,7 @@ function Spinner({ className, size = "default", ...props }: SpinnerProps) {
       className={cn(
         "animate-spin rounded-full border-2 border-border border-t-accent",
         size === "sm" ? "h-4 w-4" : "h-6 w-6",
-        className
+        className,
       )}
       {...props}
     />

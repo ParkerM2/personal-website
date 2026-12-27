@@ -14,7 +14,7 @@ const Switch = forwardRef<
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
         "disabled:cursor-not-allowed disabled:opacity-50",
         "data-[state=unchecked]:bg-bg-elevated data-[state=checked]:bg-accent",
-        className
+        className,
       )}
       {...props}
     >
@@ -22,7 +22,7 @@ const Switch = forwardRef<
         className={cn(
           "pointer-events-none block h-5 w-5 rounded-full bg-fg shadow-lg ring-0 transition-transform",
           "data-[state=unchecked]:translate-x-0 data-[state=checked]:translate-x-5",
-          "data-[state=checked]:bg-[#0A0A0A]"
+          "data-[state=checked]:bg-[#0A0A0A]",
         )}
       />
     </SwitchPrimitive.Root>

@@ -9,7 +9,10 @@ interface SkillBadgeProps {
 
 export function SkillBadge({ skill, className }: SkillBadgeProps) {
   return (
-    <Badge variant="muted" className={cn(className)}>
+    <Badge
+      variant="muted"
+      className={cn(className)}
+    >
       {skill.name}
     </Badge>
   )

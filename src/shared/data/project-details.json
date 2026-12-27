@@ -27,13 +27,7 @@
       "50% code reduction from v2 via hook-based architecture",
       "Hook-based enforcement via PreToolUse/PostToolUse"
     ],
-    "techStack": [
-      "TypeScript",
-      "Node.js",
-      "Claude Code Plugin API",
-      "Git Worktrees",
-      "JSONL"
-    ],
+    "techStack": ["TypeScript", "Node.js", "Claude Code Plugin API", "Git Worktrees", "JSONL"],
     "architecture": "Hook-based enforcement via PreToolUse/PostToolUse Claude Code hooks. State machine workflow with defined phases (Load Rules → Plan → Code → Verify → Commit). Event-driven JSONL tracking for crash-safe progress persistence across sessions.",
     "screenshots": []
   },
@@ -77,9 +71,7 @@
       "CodeMirror 6"
     ],
     "architecture": "4-layer architecture: Renderer (React UI) → Preload (context bridge) → Main (Electron + services) → External (hub server, third-party APIs). Hub server pattern enables multi-device sync with a persistent Fastify + SQLite backend running alongside the desktop app.",
-    "screenshots": [
-      "/projects/adc-social-preview.png"
-    ]
+    "screenshots": ["/projects/adc-social-preview.png"]
   },
   {
     "slug": "syrnia-tracker",

@@ -4,12 +4,15 @@ import { FilterBar } from "@/widgets/filter-bar"
 import { useProjectsPage } from "../model/useProjectsPage"
 
 export function ProjectsPage() {
-  const { projects, filters, activeFilter, setActiveFilter, isLoading } =
-    useProjectsPage()
+  const { projects, filters, activeFilter, setActiveFilter, isLoading } = useProjectsPage()
 
   return (
     <Container size="lg">
-      <SectionLabel label="WORK" title="All Projects" className="py-16" />
+      <SectionLabel
+        label="WORK"
+        title="All Projects"
+        className="py-16"
+      />
       <FilterBar
         filters={filters}
         activeFilter={activeFilter}

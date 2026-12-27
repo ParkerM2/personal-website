@@ -14,9 +14,7 @@ export const Route = createFileRoute("/projects/$projectSlug")({
   },
   head: ({ loaderData }) => {
     const project = loaderData?.project
-    const title = project
-      ? `${project.title} | ${siteConfig.name}`
-      : `Project | ${siteConfig.name}`
+    const title = project ? `${project.title} | ${siteConfig.name}` : `Project | ${siteConfig.name}`
     const description = project?.description ?? `A project by ${siteConfig.name}.`
     const url = project
       ? `${siteConfig.url}/projects/${project.slug}`

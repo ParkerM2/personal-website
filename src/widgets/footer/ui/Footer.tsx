@@ -5,9 +5,7 @@ export function Footer() {
         <p className="font-mono text-[13px] text-fg-muted">
           © 2026 Parker Manning. Built with obsessive attention to detail.
         </p>
-        <p className="font-mono text-[13px] text-fg-muted">
-          Made with Pencil + Claude
-        </p>
+        <p className="font-mono text-[13px] text-fg-muted">Made with Pencil + Claude</p>
       </div>
     </footer>
   )

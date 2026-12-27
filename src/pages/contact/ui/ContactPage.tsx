@@ -18,8 +18,14 @@ export function ContactPage() {
   const isSubmitting = status === "submitting"
 
   return (
-    <Container size="md" className="py-16">
-      <SectionLabel label="CONTACT" title="Get In Touch" />
+    <Container
+      size="md"
+      className="py-16"
+    >
+      <SectionLabel
+        label="CONTACT"
+        title="Get In Touch"
+      />
       <p className="mt-4 text-fg-secondary">
         Have a project in mind or just want to say hi? Reach out at{" "}
         <a
@@ -33,13 +39,15 @@ export function ContactPage() {
       <div className="mt-8">
         {status === "success" ? (
           <div className="rounded-lg border border-green-500 bg-green-500/10 p-6 text-center space-y-4">
-            <p className="text-green-400 font-semibold text-lg">
-              Message sent successfully!
-            </p>
+            <p className="text-green-400 font-semibold text-lg">Message sent successfully!</p>
             <p className="text-fg-secondary text-sm">
               Thanks for reaching out — I'll get back to you soon.
             </p>
-            <Button variant="secondary" size="sm" onClick={resetForm}>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={resetForm}
+            >
               Send Another
             </Button>
           </div>
@@ -51,13 +59,20 @@ export function ContactPage() {
             onSubmit={handleSubmit}
             noValidate
           >
-            <input type="hidden" name="form-name" value="contact" />
+            <input
+              type="hidden"
+              name="form-name"
+              value="contact"
+            />
             {status === "error" && (
               <div className="rounded-md border border-red-500 bg-red-500/10 px-4 py-3 text-sm text-red-400">
                 Failed to send. Please try again.
               </div>
             )}
-            <Field label="Name" htmlFor="contact-name">
+            <Field
+              label="Name"
+              htmlFor="contact-name"
+            >
               <Input
                 id="contact-name"
                 name="name"
@@ -68,12 +83,18 @@ export function ContactPage() {
                 aria-invalid={!!errors.name}
               />
               {errors.name && (
-                <p id="contact-name-error" className="text-error text-sm mt-1">
+                <p
+                  id="contact-name-error"
+                  className="text-error text-sm mt-1"
+                >
                   {errors.name}
                 </p>
               )}
             </Field>
-            <Field label="Email" htmlFor="contact-email">
+            <Field
+              label="Email"
+              htmlFor="contact-email"
+            >
               <Input
                 id="contact-email"
                 name="email"
@@ -85,12 +106,18 @@ export function ContactPage() {
                 aria-invalid={!!errors.email}
               />
               {errors.email && (
-                <p id="contact-email-error" className="text-error text-sm mt-1">
+                <p
+                  id="contact-email-error"
+                  className="text-error text-sm mt-1"
+                >
                   {errors.email}
                 </p>
               )}
             </Field>
-            <Field label="Subject" htmlFor="contact-subject">
+            <Field
+              label="Subject"
+              htmlFor="contact-subject"
+            >
               <Input
                 id="contact-subject"
                 name="subject"
@@ -99,7 +126,10 @@ export function ContactPage() {
                 onChange={handleChange}
               />
             </Field>
-            <Field label="Message" htmlFor="contact-message">
+            <Field
+              label="Message"
+              htmlFor="contact-message"
+            >
               <Textarea
                 id="contact-message"
                 name="message"
@@ -111,7 +141,10 @@ export function ContactPage() {
                 aria-invalid={!!errors.message}
               />
               {errors.message && (
-                <p id="contact-message-error" className="text-error text-sm mt-1">
+                <p
+                  id="contact-message-error"
+                  className="text-error text-sm mt-1"
+                >
                   {errors.message}
                 </p>
               )}

@@ -39,9 +39,7 @@ export function useContactPage() {
   const [errors, setErrors] = useState<FormErrors>({})
   const [status, setStatus] = useState<FormStatus>("idle")
 
-  function handleChange(
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) {
+  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     const { name, value } = e.target
     setFormFields((prev) => ({ ...prev, [name]: value }))
     if (errors[name as keyof FormErrors]) {

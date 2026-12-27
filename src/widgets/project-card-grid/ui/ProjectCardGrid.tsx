@@ -11,9 +11,15 @@ export function ProjectCardGrid({ projects }: ProjectCardGridProps) {
   const { projects: displayProjects } = useProjectCardGrid(projects)
 
   return (
-    <Grid cols={3} gap="lg">
+    <Grid
+      cols={3}
+      gap="lg"
+    >
       {displayProjects.map((project) => (
-        <ProjectCard key={project.slug} project={project} />
+        <ProjectCard
+          key={project.slug}
+          project={project}
+        />
       ))}
     </Grid>
   )

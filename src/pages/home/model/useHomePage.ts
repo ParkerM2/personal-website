@@ -113,18 +113,15 @@ const currentlyCard: BentoCard = {
   items: [
     {
       text: "→  Extending claude-workflow plugin",
-      description:
-        "Official marketplace submission and deeper agent coordination",
+      description: "Official marketplace submission and deeper agent coordination",
     },
     {
       text: "→  Structured progress tracking",
-      description:
-        "JSONL event systems for terminal-based AI agents with crash recovery",
+      description: "JSONL event systems for terminal-based AI agents with crash recovery",
     },
     {
       text: "→  AI agent control tooling",
-      description:
-        "Planning gates, QA cycles, scope enforcement, and auditability",
+      description: "Planning gates, QA cycles, scope enforcement, and auditability",
     },
   ],
 }
@@ -142,18 +139,15 @@ const interestsCard: BentoCard = {
   items: [
     {
       text: "→  Multi-agent workflow orchestration",
-      description:
-        "Branch-per-task dev, specialist agents, automated QA cycles",
+      description: "Branch-per-task dev, specialist agents, automated QA cycles",
     },
     {
       text: "→  AI-powered developer tooling",
-      description:
-        "Claude Code plugins, MCP servers, and structured agent control",
+      description: "Claude Code plugins, MCP servers, and structured agent control",
     },
     {
       text: "→  Full-stack desktop apps",
-      description:
-        "Electron + React cross-platform apps with real-time integrations",
+      description: "Electron + React cross-platform apps with real-time integrations",
     },
   ],
 }
@@ -180,8 +174,7 @@ const projects: ProjectCard[] = [
     label: "FEATURED PROJECT",
     labelColor: "accent",
     title: "claude-workflow",
-    description:
-      "Multi-agent workflow orchestration plugin for Claude Code with 8 slash commands",
+    description: "Multi-agent workflow orchestration plugin for Claude Code with 8 slash commands",
     tags: ["TypeScript", "Claude Code", "Plugin"],
     slug: "create-claude-workflow",
     imageUrl: "/projects/claude-workflow-screenshot.png",
@@ -190,8 +183,7 @@ const projects: ProjectCard[] = [
     label: "FEATURED PROJECT",
     labelColor: "accent",
     title: "Agentic Desktop Command",
-    description:
-      "Full-stack multi-device workspace with Claude Agent Teams and project automation",
+    description: "Full-stack multi-device workspace with Claude Agent Teams and project automation",
     tags: ["Electron", "React", "TypeScript"],
     slug: "agentic-desktop-command",
     imageUrl: "/projects/adc-screenshot.png",
@@ -200,8 +192,7 @@ const projects: ProjectCard[] = [
     label: "SIDE PROJECT",
     labelColor: "muted",
     title: "Syrnia Tracker",
-    description:
-      "Chrome extension for gameplay analytics — fully local in-browser processing",
+    description: "Chrome extension for gameplay analytics — fully local in-browser processing",
     tags: ["TypeScript", "Chrome Extension"],
     slug: "syrnia-tracker",
     imageUrl: "/projects/syrnia-tracker-screenshot.png",
@@ -355,12 +346,7 @@ const xlargeCircles: BgCircle[] = [
   { size: 1300, x: 150, y: -250, color: "accent", opacity: 0.02, strokeWidth: 1 },
 ]
 
-const bgCircles: BgCircle[] = [
-  ...smallCircles,
-  ...mediumCircles,
-  ...largeCircles,
-  ...xlargeCircles,
-]
+const bgCircles: BgCircle[] = [...smallCircles, ...mediumCircles, ...largeCircles, ...xlargeCircles]
 
 // Medium-layer b circles
 const bLayerCircles: BgCircle[] = [

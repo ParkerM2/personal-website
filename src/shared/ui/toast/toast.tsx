@@ -21,14 +21,21 @@ const toastIconColors = {
   error: "text-error",
 }
 
-function Toast({ variant = "default", title, description, onClose, className, ...props }: ToastProps) {
+function Toast({
+  variant = "default",
+  title,
+  description,
+  onClose,
+  className,
+  ...props
+}: ToastProps) {
   const Icon = toastIcons[variant]
 
   return (
     <div
       className={cn(
         "flex items-start gap-3 w-[360px] rounded-md border border-border bg-bg-surface p-4 shadow-lg",
-        className
+        className,
       )}
       role="alert"
       {...props}

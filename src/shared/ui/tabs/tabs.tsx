@@ -11,10 +11,7 @@ const TabsList = forwardRef<
   return (
     <TabsPrimitive.List
       ref={ref}
-      className={cn(
-        "inline-flex items-center gap-1 rounded-md bg-bg-elevated p-1",
-        className
-      )}
+      className={cn("inline-flex items-center gap-1 rounded-md bg-bg-elevated p-1", className)}
       {...props}
     />
   )
@@ -32,7 +29,7 @@ const TabsTrigger = forwardRef<
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
         "disabled:pointer-events-none disabled:opacity-50",
         "data-[state=active]:bg-bg-surface data-[state=active]:text-fg data-[state=active]:shadow-sm",
-        className
+        className,
       )}
       {...props}
     />
@@ -48,7 +45,7 @@ const TabsContent = forwardRef<
       ref={ref}
       className={cn(
         "mt-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
-        className
+        className,
       )}
       {...props}
     />

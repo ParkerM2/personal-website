@@ -13,7 +13,7 @@ const iconContainerVariants = cva(
     defaultVariants: {
       size: "md",
     },
-  }
+  },
 )
 
 export { iconContainerVariants }

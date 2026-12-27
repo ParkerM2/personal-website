@@ -12,22 +12,19 @@ const experiences: Experience[] = [
     role: "Senior Software Developer",
     company: "Tech Startup",
     period: "2022 — Present",
-    description:
-      "Leading frontend architecture and building AI-powered developer tools.",
+    description: "Leading frontend architecture and building AI-powered developer tools.",
   },
   {
     role: "Full Stack Developer",
     company: "Digital Agency",
     period: "2020 — 2022",
-    description:
-      "Built responsive web applications and APIs for enterprise clients.",
+    description: "Built responsive web applications and APIs for enterprise clients.",
   },
   {
     role: "Junior Developer",
     company: "Software House",
     period: "2019 — 2020",
-    description:
-      "Developed features for e-commerce platforms using React and Node.js.",
+    description: "Developed features for e-commerce platforms using React and Node.js.",
   },
 ]
 
