@@ -1,0 +1,93 @@
+[
+  {
+    "slug": "create-claude-workflow",
+    "title": "claude-workflow",
+    "description": "A Claude Code plugin for building features with several agents: one branch per task, a review gate on each, and recovery after a crash.",
+    "tags": ["Claude Code", "Multi-agent", "Plugin"],
+    "githubUrl": "https://github.com/ParkerM2/create-claude-workflow",
+    "tagline": "Multi-agent feature work for Claude Code",
+    "license": "MIT",
+    "language": "JavaScript",
+    "createdAt": "2026",
+    "features": [
+      "Plans a feature, then splits it into tasks agents can take",
+      "Runs coder and reviewer agents in pairs, in parallel waves",
+      "Gives every task its own branch",
+      "Picks up where a run stopped after a crash",
+      "Ships three agents, and runs any you define",
+      "Connects to Jira and Confluence"
+    ],
+    "techStack": ["JavaScript", "Node.js", "Claude Code plugins", "Git worktrees"],
+    "screenshots": []
+  },
+  {
+    "slug": "agentic-desktop-command",
+    "title": "Agentic Desktop Command",
+    "description": "A desktop app for managing many software projects and the AI agent teams that work on them. It runs Claude CLI sessions, shows their output live, and takes tasks through review to done.",
+    "tags": ["Electron", "React", "TypeScript", "Claude Code"],
+    "githubUrl": "https://github.com/ParkerM2/Agentic-Desktop-Command",
+    "tagline": "A desktop command center for teams of coding agents",
+    "license": "AGPL-3.0",
+    "language": "TypeScript",
+    "createdAt": "2026",
+    "features": [
+      "Starts, pauses, resumes and stops several Claude agents",
+      "Moves tasks from backlog through AI and human review",
+      "Git, terminals, tasks and planning in tabs for each project",
+      "Syncs paired devices directly, with no central server",
+      "Records browser actions and turns them into Playwright tests",
+      "Keeps everything in SQLite on your own computer"
+    ],
+    "techStack": [
+      "Electron",
+      "React 19",
+      "TypeScript",
+      "TanStack Router and Query",
+      "Zustand",
+      "Tailwind CSS",
+      "SQLite",
+      "Zod"
+    ],
+    "screenshots": []
+  },
+  {
+    "slug": "syrnia-tracker",
+    "title": "Syrnia Tracker",
+    "description": "A Chrome extension that records and charts play in Syrnia, a browser game. All processing stays in the browser.",
+    "tags": ["TypeScript", "Chrome Extension", "React", "TanStack Query", "Recharts"],
+    "githubUrl": "https://github.com/ParkerM2/Syrnia-Tracker",
+    "tagline": "Gameplay history and charts for Syrnia",
+    "license": "MIT",
+    "language": "TypeScript",
+    "createdAt": "2025",
+    "features": [
+      "XP tracking across all skills with historical charts",
+      "Combat stats and kill tracking per session",
+      "Loot drop logging with value estimates",
+      "Historical dashboards with calendar view",
+      "CSV export for all tracked data",
+      "Fully local processing — zero external API calls",
+      "React side panel with tabbed navigation",
+      "Player stats aggregation across sessions"
+    ],
+    "techStack": [
+      "TypeScript",
+      "React",
+      "TanStack Query",
+      "Recharts",
+      "Chrome Extension API",
+      "IndexedDB"
+    ],
+    "screenshots": [
+      "https://github.com/user-attachments/assets/a26d083b-c502-4af7-a1ba-f736ed707f92",
+      "https://github.com/user-attachments/assets/251a739c-c3d4-4b08-94ec-f4a155004ed9",
+      "https://github.com/user-attachments/assets/e5ccf6a2-e4db-4cf6-8297-e49c34464509",
+      "https://github.com/user-attachments/assets/ee876226-4665-422d-ac26-692d8d7e0a83",
+      "https://github.com/user-attachments/assets/7226bb35-21d2-46b7-8039-912a9bcff76f",
+      "https://github.com/user-attachments/assets/b9fe8cc6-731a-48d6-b9bc-ecbe3d27e20b",
+      "https://github.com/user-attachments/assets/43bb2d42-b1bd-437f-899c-f9d4113f4875",
+      "https://github.com/user-attachments/assets/223c7fdb-ee8f-4219-bab1-c497301937f3",
+      "https://github.com/user-attachments/assets/27e3ee96-d885-4260-8a1c-41212bb0dcc0"
+    ]
+  }
+]

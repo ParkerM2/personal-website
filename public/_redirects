@@ -1,3 +1,4 @@
-# SPA Fallback — serve index.html for all routes
-# TanStack Router handles client-side routing
-/*    /index.html   200
+# Every page is its own HTML file, and an unknown address gets 404.html with a 404 status.
+# These sections were taken down.
+/blog/*    /    302
+/demos/*   /    302

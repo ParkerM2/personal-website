@@ -3,8 +3,15 @@ export interface Project {
   title: string
   description: string
   tags: string[]
-  featured: boolean
-  demoUrl: string
   githubUrl: string
-  imageUrl: string
+}
+
+export interface ProjectDetail extends Project {
+  tagline: string
+  license: string
+  language: string
+  createdAt: string
+  features: string[]
+  techStack: string[]
+  screenshots: string[]
 }

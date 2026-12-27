@@ -11,13 +11,16 @@ interface FieldProps extends HTMLAttributes<HTMLDivElement> {
 
 function Field({ label, htmlFor, error, helper, children, className, ...props }: FieldProps) {
   return (
-    <div className={cn("space-y-1", className)} {...props}>
+    <div
+      className={cn("space-y-1", className)}
+      {...props}
+    >
       {label ? (
         <label
           htmlFor={htmlFor}
           className={cn(
             "block font-mono text-xs font-medium uppercase tracking-wider",
-            error ? "text-error" : "text-fg-secondary"
+            error ? "text-error" : "text-fg-secondary",
           )}
         >
           {label}

@@ -20,7 +20,7 @@ const DropdownMenuContent = forwardRef<
         className={cn(
           "z-50 min-w-[220px] overflow-hidden rounded-md border border-border bg-bg-surface p-1 shadow-lg",
           "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
-          className
+          className,
         )}
         {...props}
       />
@@ -39,7 +39,7 @@ const DropdownMenuItem = forwardRef<
         "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm text-fg outline-none transition-colors",
         "focus:bg-bg-elevated focus:text-fg",
         "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-        className
+        className,
       )}
       {...props}
     />
@@ -55,7 +55,7 @@ const DropdownMenuCheckboxItem = forwardRef<
       ref={ref}
       className={cn(
         "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm text-fg outline-none transition-colors focus:bg-bg-elevated",
-        className
+        className,
       )}
       checked={checked}
       {...props}
@@ -74,14 +74,26 @@ const DropdownMenuSeparator = forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.Separator>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Separator>
 >(function DropdownMenuSeparator({ className, ...props }, ref) {
-  return <DropdownMenuPrimitive.Separator ref={ref} className={cn("-mx-1 my-1 h-px bg-border", className)} {...props} />
+  return (
+    <DropdownMenuPrimitive.Separator
+      ref={ref}
+      className={cn("-mx-1 my-1 h-px bg-border", className)}
+      {...props}
+    />
+  )
 })
 
 const DropdownMenuLabel = forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.Label>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Label>
 >(function DropdownMenuLabel({ className, ...props }, ref) {
-  return <DropdownMenuPrimitive.Label ref={ref} className={cn("px-2 py-1.5 font-mono text-xs text-fg-muted", className)} {...props} />
+  return (
+    <DropdownMenuPrimitive.Label
+      ref={ref}
+      className={cn("px-2 py-1.5 font-mono text-xs text-fg-muted", className)}
+      {...props}
+    />
+  )
 })
 
 const DropdownMenuSubTrigger = forwardRef<
@@ -91,7 +103,10 @@ const DropdownMenuSubTrigger = forwardRef<
   return (
     <DropdownMenuPrimitive.SubTrigger
       ref={ref}
-      className={cn("flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm text-fg outline-none focus:bg-bg-elevated", className)}
+      className={cn(
+        "flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm text-fg outline-none focus:bg-bg-elevated",
+        className,
+      )}
       {...props}
     >
       {children}
@@ -107,10 +122,25 @@ const DropdownMenuSubContent = forwardRef<
   return (
     <DropdownMenuPrimitive.SubContent
       ref={ref}
-      className={cn("z-50 min-w-[180px] overflow-hidden rounded-md border border-border bg-bg-surface p-1 shadow-lg", className)}
+      className={cn(
+        "z-50 min-w-[180px] overflow-hidden rounded-md border border-border bg-bg-surface p-1 shadow-lg",
+        className,
+      )}
       {...props}
     />
   )
 })
 
-export { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuSeparator, DropdownMenuLabel, DropdownMenuGroup, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent }
+export {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuCheckboxItem,
+  DropdownMenuSeparator,
+  DropdownMenuLabel,
+  DropdownMenuGroup,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuSubContent,
+}

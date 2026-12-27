@@ -1,8 +1,10 @@
 import { queryOptions } from "@tanstack/react-query"
 import projectsData from "@/shared/data/projects.json"
-import type { Project } from "../model/types"
+import projectDetailsData from "@/shared/data/project-details.json"
+import type { Project, ProjectDetail } from "../model/types"
 
-const projects = projectsData as Project[]
+const projects = projectsData satisfies Project[]
+const projectDetails = projectDetailsData satisfies ProjectDetail[]
 
 export const projectQueryOptions = {
   all: () =>
@@ -11,16 +13,16 @@ export const projectQueryOptions = {
       queryFn: () => projects,
       staleTime: Infinity,
     }),
-  featured: () =>
-    queryOptions({
-      queryKey: ["projects", "featured"],
-      queryFn: () => projects.filter((p) => p.featured),
-      staleTime: Infinity,
-    }),
   bySlug: (slug: string) =>
     queryOptions({
       queryKey: ["projects", slug],
       queryFn: () => projects.find((p) => p.slug === slug),
+      staleTime: Infinity,
+    }),
+  bySlugDetail: (slug: string) =>
+    queryOptions({
+      queryKey: ["projects", slug, "detail"],
+      queryFn: () => projectDetails.find((p) => p.slug === slug),
       staleTime: Infinity,
     }),
 }

@@ -9,19 +9,16 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as SyrniaRouteImport } from './routes/syrnia'
 import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
-import { Route as DemosIndexRouteImport } from './routes/demos/index'
-import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as ProjectsProjectSlugRouteImport } from './routes/projects/$projectSlug'
-import { Route as DemosDemoSlugRouteImport } from './routes/demos/$demoSlug'
-import { Route as BlogPostSlugRouteImport } from './routes/blog/$postSlug'
 
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -29,9 +26,14 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SyrniaRoute = SyrniaRouteImport.update({
+  id: '/syrnia',
+  path: '/syrnia',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
@@ -39,29 +41,9 @@ const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
   path: '/projects/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DemosIndexRoute = DemosIndexRouteImport.update({
-  id: '/demos/',
-  path: '/demos/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogIndexRoute = BlogIndexRouteImport.update({
-  id: '/blog/',
-  path: '/blog/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ProjectsProjectSlugRoute = ProjectsProjectSlugRouteImport.update({
   id: '/projects/$projectSlug',
   path: '/projects/$projectSlug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemosDemoSlugRoute = DemosDemoSlugRouteImport.update({
-  id: '/demos/$demoSlug',
-  path: '/demos/$demoSlug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogPostSlugRoute = BlogPostSlugRouteImport.update({
-  id: '/blog/$postSlug',
-  path: '/blog/$postSlug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -69,22 +51,16 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
-  '/blog/$postSlug': typeof BlogPostSlugRoute
-  '/demos/$demoSlug': typeof DemosDemoSlugRoute
+  '/syrnia': typeof SyrniaRoute
   '/projects/$projectSlug': typeof ProjectsProjectSlugRoute
-  '/blog/': typeof BlogIndexRoute
-  '/demos/': typeof DemosIndexRoute
   '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
-  '/blog/$postSlug': typeof BlogPostSlugRoute
-  '/demos/$demoSlug': typeof DemosDemoSlugRoute
+  '/syrnia': typeof SyrniaRoute
   '/projects/$projectSlug': typeof ProjectsProjectSlugRoute
-  '/blog': typeof BlogIndexRoute
-  '/demos': typeof DemosIndexRoute
   '/projects': typeof ProjectsIndexRoute
 }
 export interface FileRoutesById {
@@ -92,11 +68,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
-  '/blog/$postSlug': typeof BlogPostSlugRoute
-  '/demos/$demoSlug': typeof DemosDemoSlugRoute
+  '/syrnia': typeof SyrniaRoute
   '/projects/$projectSlug': typeof ProjectsProjectSlugRoute
-  '/blog/': typeof BlogIndexRoute
-  '/demos/': typeof DemosIndexRoute
   '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRouteTypes {
@@ -105,33 +78,24 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
-    | '/blog/$postSlug'
-    | '/demos/$demoSlug'
+    | '/syrnia'
     | '/projects/$projectSlug'
-    | '/blog/'
-    | '/demos/'
     | '/projects/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/contact'
-    | '/blog/$postSlug'
-    | '/demos/$demoSlug'
+    | '/syrnia'
     | '/projects/$projectSlug'
-    | '/blog'
-    | '/demos'
     | '/projects'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/contact'
-    | '/blog/$postSlug'
-    | '/demos/$demoSlug'
+    | '/syrnia'
     | '/projects/$projectSlug'
-    | '/blog/'
-    | '/demos/'
     | '/projects/'
   fileRoutesById: FileRoutesById
 }
@@ -139,21 +103,18 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
-  BlogPostSlugRoute: typeof BlogPostSlugRoute
-  DemosDemoSlugRoute: typeof DemosDemoSlugRoute
+  SyrniaRoute: typeof SyrniaRoute
   ProjectsProjectSlugRoute: typeof ProjectsProjectSlugRoute
-  BlogIndexRoute: typeof BlogIndexRoute
-  DemosIndexRoute: typeof DemosIndexRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -163,11 +124,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/syrnia': {
+      id: '/syrnia'
+      path: '/syrnia'
+      fullPath: '/syrnia'
+      preLoaderRoute: typeof SyrniaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/': {
@@ -177,39 +145,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/demos/': {
-      id: '/demos/'
-      path: '/demos'
-      fullPath: '/demos/'
-      preLoaderRoute: typeof DemosIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/': {
-      id: '/blog/'
-      path: '/blog'
-      fullPath: '/blog/'
-      preLoaderRoute: typeof BlogIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/projects/$projectSlug': {
       id: '/projects/$projectSlug'
       path: '/projects/$projectSlug'
       fullPath: '/projects/$projectSlug'
       preLoaderRoute: typeof ProjectsProjectSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demos/$demoSlug': {
-      id: '/demos/$demoSlug'
-      path: '/demos/$demoSlug'
-      fullPath: '/demos/$demoSlug'
-      preLoaderRoute: typeof DemosDemoSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/$postSlug': {
-      id: '/blog/$postSlug'
-      path: '/blog/$postSlug'
-      fullPath: '/blog/$postSlug'
-      preLoaderRoute: typeof BlogPostSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -219,11 +159,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
-  BlogPostSlugRoute: BlogPostSlugRoute,
-  DemosDemoSlugRoute: DemosDemoSlugRoute,
+  SyrniaRoute: SyrniaRoute,
   ProjectsProjectSlugRoute: ProjectsProjectSlugRoute,
-  BlogIndexRoute: BlogIndexRoute,
-  DemosIndexRoute: DemosIndexRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
 }
 export const routeTree = rootRouteImport

@@ -1,0 +1,204 @@
+{
+  "name": "Syrnia Client",
+  "tagline": "A desktop companion for Syrnia that tracks everything you do, and stays on your machine.",
+  "description": "An unofficial desktop client for Syrnia, the browser-based text MMORPG. The game runs inside the app exactly as it does in your browser. Around it, the client reads what the game shows you, stores it in a local database and turns it into dashboards: experience per hour, loot, fights, a calendar of your play, and more.",
+  "disclaimer": "Not affiliated with, endorsed by, or supported by Syrnia or its owners.",
+  "iconUrl": "/syrnia/icon.png",
+  "release": {
+    "version": "0.1.0",
+    "channel": "Tester preview",
+    "status": "upcoming",
+    "date": null,
+    "highlights": [
+      "Only one copy runs at a time. Launching it again brings the open window forward.",
+      "Your databases are backed up automatically before an update changes their layout.",
+      "Settings → About & diagnostics: version info, log and data folders, and a one-click diagnostics copy for bug reports.",
+      "A Windows installer, plus a first macOS build for Apple silicon and Intel Macs."
+    ]
+  },
+  "downloads": [
+    {
+      "id": "windows-x64",
+      "platform": "windows",
+      "label": "Windows",
+      "arch": "x64 installer",
+      "fileName": "SyrniaClient-Setup-0.1.0.exe",
+      "url": null,
+      "sizeBytes": null,
+      "sha256": null,
+      "requirements": "Windows 10 or 11, 64-bit"
+    },
+    {
+      "id": "macos-arm64",
+      "platform": "macos",
+      "label": "macOS",
+      "arch": "Apple silicon",
+      "fileName": "Syrnia Client-0.1.0-arm64.dmg",
+      "url": null,
+      "sizeBytes": null,
+      "sha256": null,
+      "requirements": "macOS 13 Ventura or later, M1 or newer"
+    },
+    {
+      "id": "macos-x64",
+      "platform": "macos",
+      "label": "macOS",
+      "arch": "Intel",
+      "fileName": "Syrnia Client-0.1.0-x64.dmg",
+      "url": null,
+      "sizeBytes": null,
+      "sha256": null,
+      "requirements": "macOS 13 Ventura or later, Intel Mac"
+    }
+  ],
+  "features": [
+    {
+      "title": "Dashboard",
+      "description": "See what each hour of your day was spent on, broken down by skill and activity."
+    },
+    {
+      "title": "Calendar",
+      "description": "Year, month, week and day views of your play, with a summary for any period."
+    },
+    {
+      "title": "Performance",
+      "description": "A combat explorer you can filter by weapon, armour and level, plus a session recorder."
+    },
+    {
+      "title": "Loot",
+      "description": "Drops, crafted items and gathered resources added up and priced."
+    },
+    {
+      "title": "History",
+      "description": "Experience and activity over everything you have ever recorded."
+    },
+    {
+      "title": "Tabs & pop-outs",
+      "description": "Keep other pages beside the game, side by side or in their own windows."
+    },
+    {
+      "title": "Clan stockhouse & manual",
+      "description": "Your clan's stockhouse and an offline copy of the game manual, each in its own window."
+    },
+    {
+      "title": "Stats sync",
+      "description": "Checks the game's own stats page on a timer so your skill totals stay accurate."
+    }
+  ],
+  "principles": [
+    {
+      "title": "It never plays for you",
+      "description": "The client sends the game no clicks and no keystrokes. It only reads the pages the game serves you."
+    },
+    {
+      "title": "Your data stays local",
+      "description": "Everything is stored in SQLite on your own computer. Nothing is uploaded anywhere."
+    },
+    {
+      "title": "Built for feedback",
+      "description": "Settings → About & diagnostics copies your version, system and recent log for a bug report, with your user folder hidden."
+    }
+  ],
+  "installSteps": {
+    "windows": [
+      "Download the installer and check its SHA-256 against the value on this page.",
+      "Run the installer. If SmartScreen appears, choose More info, check that the publisher is shown, then select Run anyway.",
+      "Launch Syrnia Client from the Start menu and log in to Syrnia as you normally would."
+    ],
+    "macos": [
+      "Download the disk image for your Mac (Apple silicon or Intel) and check its SHA-256.",
+      "Open the .dmg and drag Syrnia Client into Applications.",
+      "Launch it from Applications. The first time, macOS may ask you to confirm you want to open an app downloaded from the internet."
+    ]
+  },
+  "faq": [
+    {
+      "question": "Is this allowed by Syrnia?",
+      "answer": "The client does not automate anything. It shows the normal game and reads the pages you load, the same way your browser does. It is still an unofficial project, so follow the game's rules as you would in any browser."
+    },
+    {
+      "question": "Where is my data stored?",
+      "answer": "In a folder on your computer (%APPDATA%\\syrnia-client on Windows). Settings → About & diagnostics has a button that opens it."
+    },
+    {
+      "question": "How do I report a bug?",
+      "answer": "Open Settings → About & diagnostics, select Copy diagnostics, and paste it into a message along with what happened. Send it through the contact page or the tester channel."
+    },
+    {
+      "question": "Why do I need to check the SHA-256?",
+      "answer": "The checksum proves that the file you downloaded is exactly the one that was built and tested. If the two values don't match, don't run the file."
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/syrnia/shots/02-dashboard.webp",
+      "fallbackSrc": "/syrnia/shots/02-dashboard.jpg",
+      "alt": "The Dashboard showing one day hour by hour: experience gained per skill, levels and experience left, and net gold for each hour.",
+      "caption": "Dashboard: every hour of a day, by skill, with gold gained and spent.",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/syrnia/shots/03-calendar.webp",
+      "fallbackSrc": "/syrnia/shots/03-calendar.jpg",
+      "alt": "The Calendar in month view for November 2026, each day shaded by experience gained, beside a period summary listing the month's drops by value.",
+      "caption": "Calendar: a month of play at a glance, with the period's drops.",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/syrnia/shots/04-performance.webp",
+      "fallbackSrc": "/syrnia/shots/04-performance.jpg",
+      "alt": "The Performance explorer listing creatures fought with fights taken and experience per fight for each.",
+      "caption": "Performance: every creature fought, with experience per fight.",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/syrnia/shots/05-loot.webp",
+      "fallbackSrc": "/syrnia/shots/05-loot.jpg",
+      "alt": "The Loot panel for all recorded play: drops sorted by total value, each with quantity and price.",
+      "caption": "Loot: 18,458 fights of drops, priced and added up.",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/syrnia/shots/06-jobs.webp",
+      "fallbackSrc": "/syrnia/shots/06-jobs.jpg",
+      "alt": "The Koban jobs panel: completed and failed jobs, net gold, items used and items gained, and a list of recent jobs.",
+      "caption": "Jobs: completed jobs with what went in and what came out.",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/syrnia/shots/07-manual.webp",
+      "fallbackSrc": "/syrnia/shots/07-manual.jpg",
+      "alt": "The offline game manual open on the Ruby item: the recipes that use it, its category, prices and the creatures that drop it.",
+      "caption": "Manual: an offline copy of the game manual, searchable.",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/syrnia/shots/08-light.webp",
+      "fallbackSrc": "/syrnia/shots/08-light.jpg",
+      "alt": "The Dashboard and Loot panels side by side in the light theme.",
+      "caption": "Light theme, with panels side by side.",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "video": {
+    "mp4": "/syrnia/demo.mp4",
+    "webm": "/syrnia/demo.webm",
+    "loopMp4": "/syrnia/hero.mp4",
+    "loopWebm": "/syrnia/hero.webm",
+    "poster": "/syrnia/poster.webp",
+    "posterSmall": "/syrnia/poster-800.webp",
+    "posterSrcSet": "/syrnia/poster-480.webp 480w, /syrnia/poster-800.webp 800w, /syrnia/poster.webp 1600w",
+    "width": 1600,
+    "height": 900,
+    "durationSeconds": 80,
+    "title": "Syrnia Client walkthrough",
+    "description": "A walk through the client on real recorded play: the Dashboard, Calendar, Performance, Loot, Jobs and Manual panels, and the light theme."
+  }
+}

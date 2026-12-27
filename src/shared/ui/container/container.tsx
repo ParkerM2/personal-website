@@ -16,7 +16,7 @@ function Container({ className, size = "lg", ...props }: ContainerProps) {
           lg: "max-w-6xl",
           xl: "max-w-7xl",
         }[size],
-        className
+        className,
       )}
       {...props}
     />

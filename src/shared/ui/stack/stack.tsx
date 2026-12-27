@@ -8,7 +8,14 @@ interface StackProps extends HTMLAttributes<HTMLDivElement> {
   justify?: "start" | "center" | "end" | "between"
 }
 
-function Stack({ className, direction = "vertical", gap = "md", align, justify, ...props }: StackProps) {
+function Stack({
+  className,
+  direction = "vertical",
+  gap = "md",
+  align,
+  justify,
+  ...props
+}: StackProps) {
   return (
     <div
       className={cn(
@@ -21,9 +28,21 @@ function Stack({ className, direction = "vertical", gap = "md", align, justify, 
           lg: "gap-6",
           xl: "gap-8",
         }[gap],
-        align && { start: "items-start", center: "items-center", end: "items-end", stretch: "items-stretch" }[align],
-        justify && { start: "justify-start", center: "justify-center", end: "justify-end", between: "justify-between" }[justify],
-        className
+        align &&
+          {
+            start: "items-start",
+            center: "items-center",
+            end: "items-end",
+            stretch: "items-stretch",
+          }[align],
+        justify &&
+          {
+            start: "justify-start",
+            center: "justify-center",
+            end: "justify-end",
+            between: "justify-between",
+          }[justify],
+        className,
       )}
       {...props}
     />

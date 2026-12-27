@@ -8,7 +8,7 @@ function Tag({ className, ...props }: TagProps) {
     <span
       className={cn(
         "inline-flex items-center rounded-sm bg-bg-elevated px-2 py-0.5 text-xs text-fg-secondary",
-        className
+        className,
       )}
       {...props}
     />
