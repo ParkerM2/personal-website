@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router"
-import { Badge, Card, CardContent, Container, SectionLabel, Separator, Skeleton } from "@/shared/ui"
+import { Badge, Container, SectionLabel, Separator, Skeleton } from "@/shared/ui"
 import { useProjectDetailPage } from "../model/useProjectDetailPage"
 
 export function ProjectDetailPage() {
@@ -35,33 +35,8 @@ export function ProjectDetailPage() {
     )
   }
 
-  if (!project) {
-    return (
-      <Container
-        size="lg"
-        className="py-16"
-      >
-        <Link
-          to="/projects"
-          className="mb-8 inline-flex items-center gap-1 text-sm text-fg-secondary hover:text-fg"
-        >
-          ← Back to Projects
-        </Link>
-        <div className="mt-12 text-center">
-          <p className="text-lg font-semibold text-fg">Project not found</p>
-          <p className="mt-2 text-fg-secondary">
-            This project does not exist or may have been removed.
-          </p>
-          <Link
-            to="/projects"
-            className="mt-6 inline-flex items-center gap-1 text-sm text-accent hover:underline"
-          >
-            ← Back to Projects
-          </Link>
-        </div>
-      </Container>
-    )
-  }
+  // The route already answers an unknown project with the not-found page.
+  if (!project) return null
 
   return (
     <Container
@@ -81,7 +56,6 @@ export function ProjectDetailPage() {
         <h1 className="text-3xl font-bold tracking-tight text-fg sm:text-4xl">{project.title}</h1>
         <p className="mt-2 text-lg text-fg-secondary">{project.tagline}</p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <Badge variant="accent">{project.status}</Badge>
           <Badge variant="muted">{project.language}</Badge>
         </div>
       </div>
@@ -89,32 +63,16 @@ export function ProjectDetailPage() {
       <Separator className="my-10" />
 
       {/* Metadata row */}
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <Card>
-          <CardContent className="pt-4">
-            <p className="font-mono text-xs uppercase text-fg-muted">Stars</p>
-            <p className="mt-1 text-xl font-semibold text-fg">{project.stars}</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-4">
-            <p className="font-mono text-xs uppercase text-fg-muted">Commits</p>
-            <p className="mt-1 text-xl font-semibold text-fg">{project.commits}</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-4">
-            <p className="font-mono text-xs uppercase text-fg-muted">License</p>
-            <p className="mt-1 text-xl font-semibold text-fg">{project.license}</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-4">
-            <p className="font-mono text-xs uppercase text-fg-muted">Created</p>
-            <p className="mt-1 text-base font-semibold text-fg">{project.createdAt}</p>
-          </CardContent>
-        </Card>
-      </div>
+      <dl className="flex flex-wrap gap-x-12 gap-y-4">
+        <div>
+          <dt className="font-mono text-xs uppercase text-fg-secondary">License</dt>
+          <dd className="mt-1 font-semibold text-fg">{project.license}</dd>
+        </div>
+        <div>
+          <dt className="font-mono text-xs uppercase text-fg-secondary">Started</dt>
+          <dd className="mt-1 font-semibold text-fg">{project.createdAt}</dd>
+        </div>
+      </dl>
 
       <Separator className="my-10" />
 

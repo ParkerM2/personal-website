@@ -150,56 +150,6 @@
   animation-play-state: paused;
 }
 
-/* ═══════════════════════════════════════════════════
-   Neo-brutalist card scanline pattern
-   ═══════════════════════════════════════════════════ */
-
-.neo-scanlines {
-  background-image: repeating-linear-gradient(
-    0deg,
-    var(--accent) 0px,
-    var(--accent) 1px,
-    transparent 1px,
-    transparent 8px
-  );
-}
-
-/* GitHub heatmap cell */
-.heatmap-cell {
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-}
-
-/* ═══════════════════════════════════════════════════
-   Timeline hover card effect (#2 + #3)
-   - Shadow animates in from offset (not just opacity)
-   - Corner ticks removed (caused extra border artifacts)
-   ═══════════════════════════════════════════════════ */
-
-.timeline-card {
-  position: relative;
-  isolation: isolate;
-}
-
-.timeline-card .neo-shadow {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border: 3px solid var(--accent);
-  pointer-events: none;
-  opacity: 0;
-  transform: translate(12px, 14px) scale(0.98);
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s ease;
-}
-
-.timeline-card:hover .neo-shadow {
-  opacity: 1;
-  transform: translate(8px, 10px) scale(1);
-}
-
 /* Accessibility: Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *,

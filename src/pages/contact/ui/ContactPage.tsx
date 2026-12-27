@@ -1,19 +1,9 @@
-import {
-  Button,
-  Container,
-  Field,
-  Form,
-  Input,
-  SectionLabel,
-  Separator,
-  Textarea,
-} from "@/shared/ui"
-import { FAQSection } from "@/widgets/faq-section"
+import { Button, Container, Field, Form, Input, SectionLabel, Textarea } from "@/shared/ui"
+import { siteConfig } from "@/shared/config"
 import { useContactPage } from "../model/useContactPage"
 
 export function ContactPage() {
-  const { email, formFields, errors, status, handleChange, handleSubmit, resetForm } =
-    useContactPage()
+  const { formFields, errors, status, handleChange, handleSubmit, resetForm } = useContactPage()
 
   const isSubmitting = status === "submitting"
 
@@ -27,18 +17,28 @@ export function ContactPage() {
         title="Get In Touch"
       />
       <p className="mt-4 text-fg-secondary">
-        Have a project in mind or just want to say hi? Reach out at{" "}
+        Send a message with the form, or find me on{" "}
         <a
-          href={`mailto:${email}`}
-          className="text-accent underline underline-offset-4 transition-opacity hover:opacity-80"
+          href={siteConfig.linkedin}
+          className="text-accent underline underline-offset-4"
         >
-          {email}
+          LinkedIn
         </a>{" "}
-        or fill out the form below.
+        and{" "}
+        <a
+          href={siteConfig.github}
+          className="text-accent underline underline-offset-4"
+        >
+          GitHub
+        </a>
+        .
       </p>
       <div className="mt-8">
         {status === "success" ? (
-          <div className="rounded-lg border border-green-500 bg-green-500/10 p-6 text-center space-y-4">
+          <div
+            role="status"
+            className="rounded-lg border border-green-500 bg-green-500/10 p-6 text-center space-y-4"
+          >
             <p className="text-green-400 font-semibold text-lg">Message sent successfully!</p>
             <p className="text-fg-secondary text-sm">
               Thanks for reaching out — I'll get back to you soon.
@@ -54,8 +54,6 @@ export function ContactPage() {
         ) : (
           <Form
             name="contact"
-            data-netlify="true"
-            netlify-honeypot="bot-field"
             onSubmit={handleSubmit}
             noValidate
           >
@@ -64,8 +62,21 @@ export function ContactPage() {
               name="form-name"
               value="contact"
             />
+            <div hidden>
+              <label>
+                Leave this empty
+                <input
+                  name="bot-field"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </label>
+            </div>
             {status === "error" && (
-              <div className="rounded-md border border-red-500 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+              <div
+                role="alert"
+                className="rounded-md border border-red-500 bg-red-500/10 px-4 py-3 text-sm text-red-400"
+              >
                 Failed to send. Please try again.
               </div>
             )}
@@ -173,8 +184,6 @@ export function ContactPage() {
           </Form>
         )}
       </div>
-      <Separator className="my-12" />
-      <FAQSection />
     </Container>
   )
 }

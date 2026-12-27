@@ -7,7 +7,7 @@ const categoryLabels: Record<string, string> = {
   frontend: "Frontend",
   backend: "Backend",
   tools: "Tools",
-  ai: "AI/ML",
+  ai: "AI engineering",
 }
 
 const categoryOrder = ["language", "frontend", "backend", "tools", "ai"]

@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react"
 import { createRootRoute, HeadContent, Outlet } from "@tanstack/react-router"
+import { NotFoundPage } from "@/pages/not-found"
 import { Header } from "@/widgets/header"
 import { Footer } from "@/widgets/footer"
 import { ErrorBoundary, SkipNav } from "@/shared/ui"
@@ -14,6 +15,7 @@ const TanStackRouterDevtools = import.meta.env.PROD
 
 export const Route = createRootRoute({
   component: RootLayout,
+  notFoundComponent: NotFoundPage,
 })
 
 function RootLayout() {

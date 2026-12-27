@@ -1,0 +1,28 @@
+{
+  "work": [
+    {
+      "role": "Software Engineer",
+      "org": "EstateSpace",
+      "period": "April 2022 to present",
+      "description": "Owns full-stack features from product and design handoff through to production. Joined as Junior Software Engineer. Remote."
+    },
+    {
+      "role": "Software Engineer Intern",
+      "org": "Spotlist",
+      "period": "March to April 2022",
+      "description": "Built React Native screens to the design standard and added Redux state across components."
+    }
+  ],
+  "education": [
+    {
+      "role": "Certificate, MERN Stack Software Development",
+      "org": "The University of Texas at Austin",
+      "period": "2020 to 2021"
+    },
+    {
+      "role": "B.S. Exercise Physiology",
+      "org": "Mississippi State University",
+      "period": "2016 to 2018"
+    }
+  ]
+}

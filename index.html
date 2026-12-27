@@ -5,87 +5,27 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="/vite.svg"
+      href="/favicon.svg"
     />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0"
     />
-    <title>Parker Manning | Software Developer</title>
-    <meta
-      name="description"
-      content="Software Developer, Tech Enthusiast, AI Tooling Hobbyist. Portfolio showcasing projects, writing, and demos."
-    />
-
-    <!-- Canonical -->
-    <link
-      rel="canonical"
-      href="https://parkermanning.dev/"
-    />
-
-    <!-- Theme -->
     <meta
       name="theme-color"
       content="#0A0A0A"
     />
-
-    <!-- Open Graph -->
-    <meta
-      property="og:type"
-      content="website"
-    />
-    <meta
-      property="og:url"
-      content="https://parkermanning.dev/"
-    />
-    <meta
-      property="og:title"
-      content="Parker Manning | Software Developer"
-    />
-    <meta
-      property="og:description"
-      content="Software Developer, Tech Enthusiast, AI Tooling Hobbyist. Portfolio showcasing projects, writing, and demos."
-    />
-    <meta
-      property="og:site_name"
-      content="Parker Manning"
-    />
-
-    <!-- Twitter Card -->
-    <meta
-      name="twitter:card"
-      content="summary_large_image"
-    />
-    <meta
-      name="twitter:title"
-      content="Parker Manning | Software Developer"
-    />
-    <meta
-      name="twitter:description"
-      content="Software Developer, Tech Enthusiast, AI Tooling Hobbyist. Portfolio showcasing projects, writing, and demos."
-    />
-
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Parker Manning",
-        "url": "https://parkermanning.dev",
-        "jobTitle": "Full-Stack Developer",
-        "worksFor": { "@type": "Organization", "name": "EstateSpace" },
-        "sameAs": ["https://github.com/ParkerM2", "https://linkedin.com/in/parkerm2"]
-      }
-    </script>
+    <!-- page-head: scripts/static-pages.ts writes each page's title and tags here -->
   </head>
   <body>
-    <!-- Netlify Forms detection anchor for SPA -->
+    <!-- Netlify finds the contact form here at deploy time; ContactPage posts to it -->
     <form
       name="contact"
       netlify
       netlify-honeypot="bot-field"
       hidden
     >
+      <input name="bot-field" />
       <input name="name" />
       <input name="email" />
       <input name="subject" />
