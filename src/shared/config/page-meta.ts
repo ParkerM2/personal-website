@@ -1,5 +1,3 @@
-import projects from "../data/projects.json"
-
 import { siteConfig } from "./site"
 
 /**
@@ -22,18 +20,6 @@ export const homeMeta: PageMeta = {
   description: siteConfig.description,
 }
 
-export const aboutMeta: PageMeta = {
-  path: "/about",
-  title: titled("About"),
-  description: `${siteConfig.name} is a software engineer in ${siteConfig.location}. Work history, education and skills.`,
-}
-
-export const projectsMeta: PageMeta = {
-  path: "/projects",
-  title: titled("Projects"),
-  description: `Software projects by ${siteConfig.name}: AI agent tooling, desktop apps and a browser extension.`,
-}
-
 export const syrniaMeta: PageMeta = {
   path: "/syrnia",
   title: titled("Syrnia Client"),
@@ -42,10 +28,27 @@ export const syrniaMeta: PageMeta = {
   image: "/syrnia/icon.png",
 }
 
-export const contactMeta: PageMeta = {
-  path: "/contact",
-  title: titled("Contact"),
-  description: `Send ${siteConfig.name} a message, or find GitHub and LinkedIn links.`,
+export const estateSpaceMeta: PageMeta = {
+  path: "/estatespace",
+  title: titled("My work at EstateSpace"),
+  description:
+    "What I built at EstateSpace: a modal system, forms on TanStack Form, a form component library, notifications and responsive layouts.",
+}
+
+export const brainMeta: PageMeta = {
+  path: "/brain",
+  title: titled("The Brain"),
+  description:
+    "How I give AI agents the right knowledge as they work, watch every session live on a map, replay it and measure what it cost.",
+  image: "/brain/live.webp",
+}
+
+export const brainDemoMeta: PageMeta = {
+  path: "/brain-demo",
+  title: titled("Try the Brain"),
+  description:
+    "Replay two real AI coding sessions on a map, step by step, and see what each one cost. With a short guided tour.",
+  image: "/brain/replay.webp",
 }
 
 export const notFoundMeta: PageMeta = {
@@ -54,26 +57,13 @@ export const notFoundMeta: PageMeta = {
   description: "This page does not exist.",
 }
 
-export function projectMeta(project: {
-  slug: string
-  title: string
-  description: string
-}): PageMeta {
-  return {
-    path: `/projects/${project.slug}`,
-    title: titled(project.title),
-    description: project.description,
-  }
-}
-
 /** Every page that exists, in sitemap order. */
 export const allPages: PageMeta[] = [
   homeMeta,
-  aboutMeta,
-  projectsMeta,
-  ...projects.map(projectMeta),
+  estateSpaceMeta,
+  brainMeta,
+  brainDemoMeta,
   syrniaMeta,
-  contactMeta,
 ]
 
 export const pageUrl = (page: PageMeta) =>

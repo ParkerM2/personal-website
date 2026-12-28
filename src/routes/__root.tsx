@@ -2,7 +2,6 @@ import { lazy, Suspense } from "react"
 import { createRootRoute, HeadContent, Outlet } from "@tanstack/react-router"
 import { NotFoundPage } from "@/pages/not-found"
 import { Header } from "@/widgets/header"
-import { Footer } from "@/widgets/footer"
 import { ErrorBoundary, SkipNav } from "@/shared/ui"
 
 const TanStackRouterDevtools = import.meta.env.PROD
@@ -22,7 +21,7 @@ function RootLayout() {
   return (
     <>
       <HeadContent />
-      <div className="flex min-h-screen flex-col bg-bg">
+      <div className="relative flex min-h-screen flex-col bg-bg">
         <SkipNav />
         <Header />
         <main
@@ -34,7 +33,6 @@ function RootLayout() {
             <Outlet />
           </ErrorBoundary>
         </main>
-        <Footer />
         <Suspense>
           <TanStackRouterDevtools />
         </Suspense>

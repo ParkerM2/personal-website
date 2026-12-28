@@ -5,3 +5,4 @@ dist
 .agents
 src/routeTree.gen.ts
 package-lock.json
+src/features/brain-demo/vendor

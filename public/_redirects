@@ -2,3 +2,8 @@
 # These sections were taken down.
 /blog/*    /    302
 /demos/*   /    302
+# These pages became parts of the home page.
+/about        /#work       302
+/projects     /#projects   302
+/projects/*   /#projects   302
+/contact      /#contact    302

@@ -1,0 +1,88 @@
+{
+  "intro": "EstateSpace makes property management software. I joined in April 2022 as a junior engineer. Now I own full-stack features, from design handoff to production.",
+  "note": "The code is private, so this page describes the engineering and not the product.",
+  "work": [
+    {
+      "title": "One modal system",
+      "text": [
+        "I rebuilt how the app opens modals. One reducer holds what is open, one registry lists every modal, and one shared wrapper handles layering, closing and unsaved changes.",
+        "The hard part was the edges. A menu opened from inside a modal has to sit above it, while one on the page behind has to stay below. Moving the app onto the new system was also a cleanup: dead code and unused props went."
+      ],
+      "path": {
+        "label": "Opening a modal",
+        "steps": [
+          "Any component asks for a modal by name",
+          "The reducer stores its name and data",
+          "The registry finds the component",
+          "The shared wrapper draws it, and asks before losing changes"
+        ]
+      }
+    },
+    {
+      "title": "Contacts, on TanStack Form",
+      "text": [
+        "I refactored Contacts onto TanStack Form, with Zod schemas that check each change.",
+        "Saving a contact can mean several jobs, such as uploading a photo or adding tags. Each runs only if that part changed, and they run at the same time. If one fails, the rest of the contact is still saved."
+      ],
+      "path": {
+        "label": "Saving a contact",
+        "steps": [
+          "Zod checks the form",
+          "Find the parts that changed",
+          "Run their jobs at the same time",
+          "Save the contact once, with the results"
+        ]
+      }
+    },
+    {
+      "title": "A form component library",
+      "text": [
+        "Text, dates, addresses, dropdowns and email lists are shared fields that plug into any form. Each one reads its own value and errors from the form, so a new form is mostly a schema and a list of fields."
+      ],
+      "path": {
+        "label": "Building a form",
+        "steps": ["Write the schema", "List the shared fields", "Say what happens on save"]
+      }
+    },
+    {
+      "title": "Notifications that reminders slotted into",
+      "text": [
+        "I led the frontend and changed the backend API where it was needed. Notifications take one path, whatever part of the app they come from.",
+        "That paid off when reminders came. They joined as one more category, with the same settings, inbox and push, and not as a second system."
+      ],
+      "path": {
+        "label": "Sending a notification",
+        "steps": [
+          "Something happens, or a reminder is due",
+          "Check what the person has switched off",
+          "Save it to their inbox",
+          "Push it to their phone"
+        ]
+      }
+    },
+    {
+      "title": "Layouts from phone to desktop",
+      "text": [
+        "I rebuild fixed layouts to fit any screen. The latest is a calendar that was drawn as one SVG. I rebuilt it as a responsive CSS grid, made of shared components, that works from the keyboard."
+      ],
+      "path": {
+        "label": "Rebuilding the calendar",
+        "steps": ["One fixed SVG", "Shared components on a CSS grid", "Phone, tablet and desktop"]
+      }
+    },
+    {
+      "title": "One way to load data",
+      "text": [
+        "API calls used to be written into each component. I replaced them with shared React Query hooks and caching, and added unit tests and Playwright end-to-end tests."
+      ],
+      "path": {
+        "label": "Loading data",
+        "steps": [
+          "A component calls a shared hook",
+          "The cache answers if it can",
+          "If not, one request goes to the API"
+        ]
+      }
+    }
+  ]
+}

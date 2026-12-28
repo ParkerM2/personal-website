@@ -24,3 +24,7 @@
 # Syrnia demo media (videos, posters, stills): cache for 1 day
 /syrnia/*
   Cache-Control: public, max-age=86400
+
+# Brain page media: cache for 1 day
+/brain/*
+  Cache-Control: public, max-age=86400

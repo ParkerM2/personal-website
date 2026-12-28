@@ -36,7 +36,6 @@ export * from "./empty-state"
 export * from "./item"
 
 // Navigation
-export * from "./nav-link"
 export * from "./breadcrumb"
 export * from "./pagination"
 export * from "./tabs"
