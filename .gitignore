@@ -36,3 +36,6 @@ test-suite/
 .idea
 .DS_Store
 *.sw?
+
+# TanStack Router scratch files
+.tanstack/

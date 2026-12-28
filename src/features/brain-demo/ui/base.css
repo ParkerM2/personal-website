@@ -1,0 +1,146 @@
+/* What Obsidian gives the screens: its colours, sizes and plain controls. */
+.brain-demo {
+  --font-monospace: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  --font-ui-smaller: 12px;
+  --font-ui-small: 13px;
+  --font-ui-medium: 15px;
+  --font-ui-large: 20px;
+  --font-ui-larger: 24px;
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --icon-s: 16px;
+  --shadow-s: 0 2px 8px rgb(0 0 0 / 0.14);
+  --background-primary: #ffffff;
+  --background-primary-alt: #f7f7f9;
+  --background-secondary: #f3f3f6;
+  --background-modifier-border: #dcdce2;
+  --background-modifier-border-hover: #c4c4cc;
+  --background-modifier-border-focus: #9a9aa6;
+  --background-modifier-hover: rgb(0 0 0 / 0.06);
+  --background-modifier-active-hover: rgb(31 63 209 / 0.12);
+  --text-normal: #1f1f26;
+  --text-muted: #55555f;
+  --text-faint: #6d6d78;
+  --text-accent: #1f3fd1;
+  --text-on-accent: #ffffff;
+  --text-error: #b3123b;
+  --text-warning: #8a4b00;
+  --interactive-accent: #1f3fd1;
+  --interactive-accent-hover: #1733ad;
+  --color-red: #d1284b;
+  --color-orange: #c25a00;
+  --color-yellow: #a57a00;
+  --color-green: #0b7f4b;
+  --color-cyan: #00839a;
+  --color-blue: #1f5fd1;
+  --color-purple: #7440d6;
+  --color-pink: #c22d8f;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-size: var(--font-ui-small);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.brain-demo[data-theme="dark"] {
+  --shadow-s: 0 2px 8px rgb(0 0 0 / 0.5);
+  --background-primary: #1a1822;
+  --background-primary-alt: #211f2b;
+  --background-secondary: #24212f;
+  --background-modifier-border: #3b374a;
+  --background-modifier-border-hover: #514c64;
+  --background-modifier-border-focus: #6b6584;
+  --background-modifier-hover: rgb(255 255 255 / 0.07);
+  --background-modifier-active-hover: rgb(143 166 255 / 0.18);
+  --text-normal: #e6e3ee;
+  --text-muted: #b5b0c4;
+  --text-faint: #948ea6;
+  --text-accent: #a3b5ff;
+  --text-on-accent: #14111d;
+  --text-error: #ff8fa3;
+  --text-warning: #ffb95c;
+  --interactive-accent: #8fa6ff;
+  --interactive-accent-hover: #a9baff;
+  --color-red: #ff6d86;
+  --color-orange: #ff9b57;
+  --color-yellow: #f2c94c;
+  --color-green: #5fd39a;
+  --color-cyan: #58cbe0;
+  --color-blue: #7ea6ff;
+  --color-purple: #b594ff;
+  --color-pink: #ff8bd0;
+}
+
+:where(.brain-demo) * {
+  border-color: var(--background-modifier-border);
+}
+:where(.brain-demo) button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 3px 10px;
+  border-radius: var(--radius-s);
+  background: var(--background-primary);
+  box-shadow: inset 0 0 0 1px var(--background-modifier-border);
+  color: var(--text-normal);
+  cursor: pointer;
+}
+:where(.brain-demo) button:where(:hover) {
+  background: var(--background-modifier-hover);
+}
+:where(.brain-demo) button:where(:disabled) {
+  cursor: default;
+  opacity: 0.5;
+}
+:where(.brain-demo) :is(input:where([type="search"]), select) {
+  min-height: 28px;
+  padding: 3px 8px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background: var(--background-primary);
+  color: var(--text-normal);
+}
+:where(.brain-demo) :focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 1px;
+}
+:where(.brain-demo) .svg-icon {
+  width: var(--icon-s);
+  height: var(--icon-s);
+}
+
+.brain-demo-map,
+.brain-demo-runs {
+  height: 100%;
+}
+.brain-demo-map > .view-content {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+.brain-demo-runs {
+  overflow: auto;
+  padding: 12px 16px;
+}
+
+/* The page has its own switch between the screens and shows two finished sessions, so controls for running ones go. */
+.brain-demo .brain-map-modes,
+.brain-demo .brain-map-project,
+.brain-demo .brain-map-toolbar > .graph-insight-tool,
+.brain-demo .brain-sessions-bar,
+.brain-demo .brain-sessions-search,
+.brain-demo .brain-sessions-filter,
+.brain-demo .brain-rail-switch,
+.brain-demo .brain-runs-top,
+.brain-demo .brain-run-buttons,
+/* This project's data does not say which docs cover which files. */
+.brain-demo .brain-insights-tile.is-refs {
+  display: none;
+}

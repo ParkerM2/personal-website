@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs"
 
 import { describe, expect, it } from "vitest"
 
-import { aboutMeta, allPages, notFoundMeta, pageUrl } from "../src/shared/config/page-meta"
+import { allPages, homeMeta, notFoundMeta, pageUrl } from "../src/shared/config/page-meta"
 import { renderPage, renderSitemap } from "./static-pages"
 
 const template = readFileSync("index.html", "utf8")
@@ -23,7 +23,7 @@ describe("static pages", () => {
   })
 
   it("escapes text that would break the HTML", () => {
-    const html = renderPage(template, { ...aboutMeta, description: 'a "quote" & <tag>' })
+    const html = renderPage(template, { ...homeMeta, description: 'a "quote" & <tag>' })
     expect(html).toContain("a &quot;quote&quot; &amp; &lt;tag&gt;")
   })
 

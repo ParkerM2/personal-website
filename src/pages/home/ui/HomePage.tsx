@@ -1,151 +1,244 @@
 import type { ReactNode } from "react"
+import { useRef, useState } from "react"
 import { Link } from "@tanstack/react-router"
 
-import { useHomePage } from "../model/useHomePage"
-import { CircleBackground } from "./CircleBackground"
+import { ContactForm } from "@/features/contact-form"
+import { siteConfig } from "@/shared/config"
+import home from "@/shared/data/home.json"
+import type { Picture } from "@/widgets/swarm"
+import { Swarm } from "@/widgets/swarm"
 
-const linkClass = "font-mono text-[15px] font-medium text-accent hover:opacity-80"
-const projectCardClass =
-  "flex h-full flex-col gap-2 rounded-lg border border-border bg-bg-surface p-5 transition-colors hover:border-accent/50"
+const SECTIONS = [
+  { label: "Work", href: "#work" },
+  { label: "AI", href: "#ai" },
+  { label: "Projects", href: "#projects" },
+  { label: "Contact", href: "#contact" },
+]
+const linkClass = "font-bold underline decoration-2 underline-offset-4 hover:text-accent"
 
+/** The swarm reads `data-swarm`, `data-swarm-words`, `data-swarm-stage` and `data-swarm-quiet` from this page. */
 export function HomePage() {
-  const page = useHomePage()
+  const root = useRef<HTMLDivElement>(null)
+  const [isSent, setIsSent] = useState(false)
 
   return (
-    <div className="relative overflow-x-hidden">
-      <CircleBackground circles={page.backgroundCircles} />
-
-      <div className="relative z-10 mx-auto flex max-w-6xl flex-col gap-10 px-4 py-10 sm:px-6 md:px-10">
-        <section className="flex flex-col gap-4">
-          <h1 className="text-4xl font-bold leading-[1.1] text-fg sm:text-[44px]">{page.name}</h1>
-          <p className="text-lg text-fg-secondary sm:text-xl">{page.title}</p>
-          <p className="max-w-2xl text-fg-secondary">{page.summary}</p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-1 font-mono text-xs text-fg-secondary">
-            {page.facts.map((fact) => (
-              <li key={fact}>{fact}</li>
-            ))}
-          </ul>
-          <div className="flex items-center gap-6">
-            {page.links.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
+    <div
+      ref={root}
+      className="relative"
+    >
+      <Swarm root={root} />
+      <Opening />
+      <div className="relative lg:grid lg:grid-cols-2">
+        <div className="px-5 sm:px-10">
+          <Scene
+            id="work"
+            picture="house"
+          >
+            <h2 className="scene-title">{home.work.title}</h2>
+            <p className="mt-5 text-xl leading-snug">{home.work.intro}</p>
+            <Points points={home.work.points} />
+            <p className="mt-6">
+              <Link
+                to="/estatespace"
                 className={linkClass}
               >
-                {link.label}
-              </a>
-            ))}
-            <Link
-              to="/contact"
-              className={linkClass}
-            >
-              Contact
-            </Link>
-          </div>
-        </section>
-
-        <div className="grid gap-6 md:grid-cols-2">
-          <Panel title="Experience">
-            <ul className="flex flex-col gap-3">
-              {page.work.map((job) => (
-                <li key={job.org}>
-                  <p className="text-fg">
-                    {job.role}, {job.org}
-                  </p>
-                  <p className="font-mono text-xs text-fg-secondary">{job.period}</p>
-                </li>
-              ))}
-            </ul>
-            <Link
-              to="/about"
-              className={linkClass}
-            >
-              Full history
-            </Link>
-          </Panel>
-          <Panel title="Interests">
-            <ul className="flex flex-col gap-3 text-fg">
-              {page.interests.map((interest) => (
-                <li key={interest}>{interest}</li>
-              ))}
-            </ul>
-          </Panel>
-        </div>
-
-        <TechStackMarquee names={page.techStack} />
-
-        <section aria-labelledby="home-projects">
-          <h2
-            id="home-projects"
-            className="mb-4 font-mono text-xs font-bold uppercase tracking-[3px] text-accent"
-          >
-            Projects
-          </h2>
-          <ul className="grid gap-6 md:grid-cols-2">
-            <li>
-              <Link
-                to="/syrnia"
-                className={projectCardClass}
-              >
-                <h3 className="font-semibold text-fg">Syrnia Client</h3>
-                <p className="text-[15px] text-fg-secondary">
-                  A desktop client for a browser game that keeps and charts everything you do in it.
-                </p>
+                See the work in detail
               </Link>
-            </li>
-            {page.projects.map((project) => (
-              <li key={project.slug}>
-                <Link
-                  to="/projects/$projectSlug"
-                  params={{ projectSlug: project.slug }}
-                  className={projectCardClass}
-                >
-                  <h3 className="font-semibold text-fg">{project.title}</h3>
-                  <p className="text-[15px] text-fg-secondary">{project.description}</p>
-                </Link>
-              </li>
+            </p>
+            <p className="mt-8 text-fg-secondary">{home.work.before}</p>
+          </Scene>
+          <Scene
+            id="ai"
+            picture="robots"
+          >
+            <h2 className="scene-title">{home.ai.title}</h2>
+            <p className="mt-5 text-xl leading-snug">{home.ai.intro}</p>
+            <Points points={home.ai.points} />
+          </Scene>
+          <section
+            id="projects"
+            aria-label="Side projects"
+          >
+            {home.projects.map((project) => (
+              <Scene
+                key={project.title}
+                picture={project.picture as Picture}
+              >
+                <Project project={project} />
+              </Scene>
             ))}
-          </ul>
-        </section>
+          </section>
+          <Scene
+            id="contact"
+            picture="letter"
+            words={isSent ? "SENT" : undefined}
+          >
+            <h2 className="scene-title">Write to me</h2>
+            <p className="mt-5 text-xl leading-snug">
+              Or find me on{" "}
+              <a
+                href={siteConfig.linkedin}
+                className={linkClass}
+              >
+                LinkedIn
+              </a>{" "}
+              and{" "}
+              <a
+                href={siteConfig.github}
+                className={linkClass}
+              >
+                GitHub
+              </a>
+              .
+            </p>
+            <div className="mt-8">
+              <ContactForm onSentChange={setIsSent} />
+            </div>
+          </Scene>
+        </div>
+        <div
+          data-swarm-stage="shared"
+          className="sticky top-0 mr-10 hidden h-svh lg:block"
+        />
       </div>
     </div>
   )
 }
 
-function Panel({ title, children }: { title: string; children: ReactNode }) {
+function Opening() {
+  const [word, setWord] = useState("")
+  const words = word.trim().toUpperCase()
+
   return (
-    <section className="flex flex-col gap-4 rounded-lg border border-border bg-bg-surface p-6">
-      <h2 className="font-mono text-xs font-bold uppercase tracking-[3px] text-accent">{title}</h2>
-      {children}
+    <section
+      data-swarm-words={words === "" ? "PARKER|MANNING" : words}
+      className="relative flex min-h-svh flex-col px-5 pb-8 pt-16 sm:px-10"
+    >
+      <div
+        data-swarm-stage=""
+        className="min-h-56 flex-1"
+      />
+      <div
+        data-swarm-quiet=""
+        className="mt-6 max-w-2xl"
+      >
+        <h1 className="scene-title">
+          <span className="sr-only">{siteConfig.name}, </span>
+          {siteConfig.title}
+        </h1>
+        <p className="mt-3 text-xl leading-snug">{home.intro}</p>
+      </div>
+      <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-5">
+        <nav aria-label="Sections">
+          <ul className="flex flex-wrap gap-2 sm:gap-2.5">
+            {SECTIONS.map((section) => (
+              <li key={section.href}>
+                <a
+                  href={section.href}
+                  className="flex h-11 items-center border-[3px] border-fg bg-bg px-2.5 font-extrabold sm:px-4 hover:bg-fg hover:text-bg"
+                >
+                  {section.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <label
+          data-swarm-quiet=""
+          className="flex items-center gap-3 font-extrabold lg:ml-auto"
+        >
+          Give the swarm a word
+          <input
+            type="text"
+            maxLength={10}
+            value={word}
+            onChange={(e) => {
+              setWord(e.target.value)
+            }}
+            autoComplete="off"
+            className="h-11 w-36 border-[3px] border-fg bg-bg-surface px-3"
+          />
+        </label>
+      </div>
     </section>
   )
 }
 
-/** The list runs twice so the loop has no gap; the second run is hidden from screen readers. */
-function TechStackMarquee({ names }: { names: string[] }) {
+interface SceneProps {
+  id?: string
+  picture: Picture
+  words?: string
+  children: ReactNode
+}
+
+/** Small screens show the picture above the text; large ones share a stage beside it. */
+function Scene({ id, picture, words, children }: SceneProps) {
   return (
     <section
-      className="overflow-hidden py-3"
-      aria-label="Technologies"
+      id={id}
+      data-swarm={picture}
+      data-swarm-words={words}
+      className="flex max-w-xl flex-col justify-center pb-16 lg:min-h-svh lg:py-24"
     >
-      <div className="animate-marquee flex w-max gap-6">
-        {[false, true].map((isCopy) => (
-          <ul
-            key={String(isCopy)}
-            className="flex gap-6"
-            aria-hidden={isCopy}
-          >
-            {names.map((name) => (
-              <li
-                key={name}
-                className="shrink-0 border-2 border-accent bg-bg-elevated px-3.5 py-1.5 font-mono text-[15px] text-fg-secondary"
-              >
-                {name}
-              </li>
-            ))}
-          </ul>
-        ))}
-      </div>
+      <div
+        data-swarm-stage=""
+        className="h-[44svh] lg:hidden"
+      />
+      <div data-swarm-quiet="">{children}</div>
     </section>
+  )
+}
+
+function Points({ points }: { points: { title: string; text: string }[] }) {
+  return (
+    <ul className="mt-8 flex flex-col gap-5">
+      {points.map((point) => (
+        <li key={point.title}>
+          <h3 className="text-lg font-extrabold leading-tight">{point.title}</h3>
+          <p className="mt-1 text-pretty leading-normal">{point.text}</p>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function Project({ project }: { project: (typeof home.projects)[number] }) {
+  return (
+    <>
+      <h2 className="scene-title">{project.title}</h2>
+      <p className="mt-5 text-xl leading-snug">{project.text}</p>
+      <p className="mt-4 text-fg-secondary">{project.tech}</p>
+      <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+        {project.links.map((link) =>
+          link.href === "/syrnia" || link.href === "/brain" ? (
+            <Link
+              key={link.href}
+              to={link.href}
+              className={linkClass}
+            >
+              {link.label}
+            </Link>
+          ) : (
+            <a
+              key={link.href}
+              href={link.href}
+              className={linkClass}
+            >
+              {link.label}
+            </a>
+          ),
+        )}
+      </p>
+      {project.image === undefined ? null : (
+        <img
+          src={project.image.src}
+          alt={project.image.alt}
+          width={1600}
+          height={900}
+          loading="lazy"
+          className="mt-8 h-auto w-full border-[3px] border-fg"
+        />
+      )}
+    </>
   )
 }
