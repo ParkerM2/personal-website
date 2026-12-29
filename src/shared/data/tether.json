@@ -1,0 +1,170 @@
+{
+  "intro": "An operations platform for a small custom shop. It takes a job from quote to finished work, and it makes sure nobody forgets one.",
+  "description": "I'm building it to replace paper work orders. It has a Windows app, an iPhone app and one server behind both. The test for every feature is simple: a customer should never arrive to collect work that nobody remembered was due.",
+  "tech": "TypeScript, React, Electron, React Native, Fastify, PostgreSQL",
+  "status": "The first version is built and tested, and isn't in daily use yet. A redesign of its screens comes next, so these pictures will change.",
+  "exampleNote": "The pictures are the real Windows app running on seed data. Every customer, job and price is made up.",
+  "message": {
+    "title": "One message at 7:00 every morning",
+    "text": "It lists what is due and what is stuck. The wording says who has to act: a customer to call, a permit to wait for, or a job the shop can move itself. On a quiet day it still arrives and says all clear, so silence always means something is broken.",
+    "alt": "The morning message for a made-up shop: six jobs due or overdue, then nine that are waiting, each with who has to act and when they were last chased."
+  },
+  "quotes": {
+    "title": "Quotes",
+    "text": "Price any kind of job in one quote.",
+    "points": [
+      "Four kinds of line cover the work: material, labor, garments by size, and setup.",
+      "Prices are copied onto the quote when a line is added, so a later price change never alters it.",
+      "Old prices are flagged, and a material with no price can't be quoted.",
+      "Accepting a quote locks it and starts a job with its own copy, so what was agreed stays on record."
+    ],
+    "use": "The customer sees one total per group. Costs and markup stay in the shop.",
+    "shots": [
+      {
+        "id": "quote",
+        "label": "What the shop sees",
+        "alt": "A quote for 32 wrestling warm-ups, with its labor line and a garment line priced by size, cost and markup."
+      },
+      {
+        "id": "quote-customer",
+        "label": "What the customer sees",
+        "alt": "The same quote as the customer sees it: design, apparel, decoration and one total of $1,487.84."
+      }
+    ]
+  },
+  "jobs": {
+    "title": "Jobs",
+    "text": "Every job carries the checklist for its kind of work.",
+    "points": [
+      "Each step belongs to the shop, the customer or a third party.",
+      "The first unticked step is where the job is. Nobody has to set a status.",
+      "Staff can edit the checklists. Jobs already running keep the one they started with.",
+      "Deposits and payments are recorded on the job, with what is still owed.",
+      "Customers are only emailed when someone reads the message and presses send."
+    ],
+    "use": "Open a job and see whose move it is.",
+    "shots": [
+      {
+        "id": "job-steps",
+        "label": "Checklist",
+        "alt": "A van wrap's checklist, waiting on the customer to approve the proof for 13 days, with its deposit and balance below."
+      },
+      {
+        "id": "job",
+        "label": "One job",
+        "alt": "The same job from the top: its details, promised date, earlier shop date, vehicle and notes."
+      },
+      {
+        "id": "orders",
+        "label": "All jobs",
+        "alt": "The list of work orders, with each job's promised date, status and total."
+      }
+    ]
+  },
+  "board": {
+    "title": "Home and calendar",
+    "text": "See the next seven days without asking anyone.",
+    "points": [
+      "Home sorts the week's jobs into four lanes, worked out from their checklists.",
+      "The calendar shows promised dates by month, week or day.",
+      "Late jobs stay marked as late until they are finished.",
+      "Each job has two dates: the one the customer was promised, and an earlier one for the shop."
+    ],
+    "use": "Anyone can answer “is it ready?” while the customer is on the phone.",
+    "shots": [
+      {
+        "id": "home",
+        "label": "Home",
+        "alt": "Home: counts for today, then the next seven days' jobs in four lanes, with three late jobs outlined in orange."
+      },
+      {
+        "id": "month",
+        "label": "Month",
+        "alt": "The calendar by month, with late jobs marked and the coming week's jobs on their promised dates."
+      },
+      {
+        "id": "week",
+        "label": "Week",
+        "alt": "The calendar by week, each job showing its customer and the step it is on."
+      }
+    ]
+  },
+  "repeats": {
+    "title": "Repeat orders",
+    "text": "“Same as last time” is the main way to take a job.",
+    "points": [
+      "Pick the customer and the earlier job, change the quantity, and set a date.",
+      "It shows last time's total beside today's before you save.",
+      "The new job uses the same artwork file, so there is no second copy to keep track of."
+    ],
+    "use": "Regulars reorder in a few steps, at today's prices.",
+    "shots": [
+      {
+        "id": "repeat",
+        "label": "Check and take it",
+        "alt": "Repeating an order for 75 yard signs: $2,823.94 last time, $3,057.09 today, with the approved steps already ticked."
+      },
+      {
+        "id": "repeat-pick",
+        "label": "Pick the job",
+        "alt": "One customer's earlier jobs, each with its total, to pick which one to repeat."
+      }
+    ]
+  },
+  "offline": {
+    "title": "On the phone, and offline",
+    "text": "Tick steps and take photos where the work happens.",
+    "points": [
+      "A photo files itself under the right customer, job and step.",
+      "Prices and settings can only be changed on the desktop.",
+      "If the connection drops, both apps follow one shared list of what still works, and say why something doesn't."
+    ],
+    "use": "Quotes and payments wait for the connection, because an old price or a lost payment costs money.",
+    "shots": [
+      {
+        "id": "offline-job",
+        "label": "A step, saved for later",
+        "alt": "The Windows app with no connection: a step ticked on a job is marked as not sent yet."
+      },
+      {
+        "id": "offline-quotes",
+        "label": "Quotes wait",
+        "alt": "The quotes screen with no connection, saying that quoting needs current prices."
+      },
+      {
+        "id": "offline-pay",
+        "label": "Payments wait",
+        "alt": "A job's payments with no connection: the button is off and the reason is written under it."
+      }
+    ]
+  },
+  "built": {
+    "title": "How it's built",
+    "parts": [
+      {
+        "title": "One set of rules",
+        "text": "Totals, dates, checklists and the morning message live in one shared package. The desktop, the phone and the server all call it, so they can't disagree."
+      },
+      {
+        "title": "Agreements can't change",
+        "text": "The database itself refuses edits to an accepted quote's lines. Money is stored in whole cents."
+      },
+      {
+        "title": "Built with AI agents",
+        "text": "Each ticket runs in its own copy of the app with its own database. Agents work from written decisions, and checks stop them from skipping the rules."
+      },
+      {
+        "title": "Tested like a person uses it",
+        "text": "More than 1,800 automated tests, plus runs that click through the real desktop app on every pull request. Screens are also checked for layout and accessibility."
+      }
+    ]
+  },
+  "next": {
+    "title": "What's next",
+    "items": [
+      "The redesign of both apps",
+      "The first run on a server in the shop",
+      "Customer emails beside the right job, with AI drafting the quote for a person to check"
+    ]
+  }
+}

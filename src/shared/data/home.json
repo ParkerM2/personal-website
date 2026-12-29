@@ -79,16 +79,11 @@
       }
     },
     {
-      "title": "Agentic Desktop Command",
-      "picture": "tower",
-      "text": "A desktop app for running agent teams across several projects. It starts Claude sessions, shows their output live, and moves each task through AI review and then human review. Everything is stored on your own computer.",
-      "tech": "TypeScript, React, Electron, SQLite",
-      "links": [
-        {
-          "label": "Code",
-          "href": "https://github.com/ParkerM2/Agentic-Desktop-Command"
-        }
-      ]
+      "title": "Tether",
+      "picture": "clipboard",
+      "text": "An operations platform that replaces paper work orders in a small custom shop. It covers quotes, jobs, a calendar and payments, and sends one message each morning about what is due and what is stuck.",
+      "tech": "TypeScript, React, Electron, React Native, PostgreSQL",
+      "links": [{ "label": "See what it does", "href": "/tether" }]
     }
   ]
 }
