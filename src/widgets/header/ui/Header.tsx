@@ -1,63 +1,25 @@
-import { Link } from "@tanstack/react-router"
-import { Menu } from "lucide-react"
+import { Link, useLocation } from "@tanstack/react-router"
 
 import { ThemeToggle } from "@/features/theme-toggle"
-import { IconButton, NavLink } from "@/shared/ui"
-
-import { useHeader } from "../model/useHeader"
-import { MobileNav } from "./MobileNav"
+import { siteConfig } from "@/shared/config"
 
 export function Header() {
-  const { isMenuOpen, setIsMenuOpen, navigationItems } = useHeader()
+  const isHome = useLocation({ select: (location) => location.pathname === "/" })
 
   return (
-    <header className="sticky top-0 z-50 bg-bg/80 backdrop-blur-md border-b border-border">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
-        {/* Logo */}
+    <header className="absolute inset-x-0 top-0 z-20 flex h-16 items-center justify-between px-5 sm:px-10">
+      {/* On the home page the swarm writes the name. */}
+      {isHome ? (
+        <span />
+      ) : (
         <Link
           to="/"
-          className="font-mono text-accent font-bold tracking-[3px] text-sm hover:opacity-80 transition-opacity"
+          className="text-lg font-extrabold underline-offset-4 hover:underline"
         >
-          PARKER
+          {siteConfig.name}
         </Link>
-
-        {/* Desktop nav */}
-        <nav
-          className="hidden md:flex items-center gap-6"
-          aria-label="Main navigation"
-        >
-          {navigationItems.map((item) => (
-            <NavLink
-              key={item.href}
-              to={item.href}
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
-
-        {/* Right side */}
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <IconButton
-            className="md:hidden"
-            aria-label="Open navigation menu"
-            aria-expanded={isMenuOpen}
-            aria-controls="mobile-nav"
-            onClick={() => {
-              setIsMenuOpen(true)
-            }}
-          >
-            <Menu className="h-5 w-5" />
-          </IconButton>
-        </div>
-      </div>
-
-      <MobileNav
-        open={isMenuOpen}
-        onOpenChange={setIsMenuOpen}
-        items={navigationItems}
-      />
+      )}
+      <ThemeToggle />
     </header>
   )
 }

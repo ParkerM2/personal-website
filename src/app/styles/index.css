@@ -1,25 +1,51 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+/* A built file: its text is not class names. */
+@source not "../../features/brain-demo/vendor";
 
 @custom-variant dark (&:is(.dark *));
 
-/* Dark mode (default) */
+/* Darker Grotesque is small for its size; size-adjust brings it level with other fonts. */
+@font-face {
+  font-family: "Darker Grotesque";
+  src: url("@fontsource-variable/darker-grotesque/files/darker-grotesque-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+  size-adjust: 122%;
+  ascent-override: 78%;
+  descent-override: 22%;
+}
+
+/* The swarm draws its words with this one. */
+@font-face {
+  font-family: "Rubik Mono One";
+  src: url("@fontsource/rubik-mono-one/files/rubik-mono-one-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* Dark: the yellow page turned inside out */
 :root {
-  --bg: #0a0a0a;
-  --bg-surface: #141414;
-  --bg-elevated: #1a1a1a;
-  --fg: #ffffff;
-  --fg-secondary: #a0a0a0;
-  --fg-muted: #555555;
-  --border: #1f1f1f;
-  --accent: #bfff00;
-  --accent-glow: #bfff0033;
-  --accent-secondary: #7c3aed;
-  --border-accent: #bfff0044;
-  --error: #ff4444;
-  --success: #00ff88;
-  --warning: #ffb800;
-  --info: #3b82f6;
+  --bg: #160f29;
+  --bg-surface: #221a3a;
+  --bg-elevated: #2d2449;
+  --fg: #fff6cf;
+  --fg-secondary: #c9bfe0;
+  --fg-muted: #a69bc4;
+  --border: #4a3f6b;
+  --accent: #ffd400;
+  --on-accent: #160f29;
+  --accent-glow: #ffd40033;
+  --accent-secondary: #8fa6ff;
+  --border-accent: #ffd40066;
+  --error: #ff8fa3;
+  --success: #7ee0a8;
+  --warning: #ffb95c;
+  --info: #8fa6ff;
+  --swarm-rest: #ffd400;
+  --swarm-1: #ff4f7b;
+  --swarm-2: #7c97ff;
+  --swarm-3: #ffffff;
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 16px;
@@ -32,17 +58,28 @@
   --spacing-3xl: 80px;
 }
 
-/* Light mode override */
+/* Light: the default */
 .light {
-  --bg: #fafafa;
-  --bg-surface: #ffffff;
-  --bg-elevated: #f0f0f0;
-  --fg: #0a0a0a;
-  --fg-secondary: #525252;
-  --fg-muted: #a3a3a3;
-  --border: #e5e5e5;
-  --accent-glow: #bfff0044;
-  --border-accent: #bfff0066;
+  --bg: #ffd400;
+  --bg-surface: #fff6cf;
+  --bg-elevated: #ffe768;
+  --fg: #160f29;
+  --fg-secondary: #43365f;
+  --fg-muted: #52466c;
+  --border: #160f29;
+  --accent: #a80f38;
+  --on-accent: #ffffff;
+  --accent-glow: #a80f3833;
+  --accent-secondary: #1f3fd1;
+  --border-accent: #a80f3866;
+  --error: #a80f38;
+  --success: #14532d;
+  --warning: #6b3500;
+  --info: #1f3fd1;
+  --swarm-rest: #160f29;
+  --swarm-1: #e0144c;
+  --swarm-2: #1f4bff;
+  --swarm-3: #ffffff;
 }
 
 @theme inline {
@@ -55,6 +92,7 @@
   --color-fg-muted: var(--fg-muted);
   --color-border: var(--border);
   --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
   --color-accent-glow: var(--accent-glow);
   --color-accent-secondary: var(--accent-secondary);
   --color-border-accent: var(--border-accent);
@@ -69,7 +107,7 @@
   --radius-lg: var(--radius-lg);
 
   /* Fonts */
-  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Darker Grotesque", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
@@ -81,73 +119,26 @@
     background-color: var(--bg);
     color: var(--fg);
     font-family: var(--font-display);
+    font-weight: 500;
+  }
+  :where(a, button, input, textarea):focus-visible {
+    outline: 3px solid var(--fg);
+    outline-offset: 3px;
   }
 }
 
-/* ═══════════════════════════════════════════════════
-   Background Circle Animation (#1)
-   Gentle floating drift for concentric ring pairs
-   ═══════════════════════════════════════════════════ */
-
-@keyframes circle-float {
-  0%,
-  100% {
-    transform: translate(-50%, -50%) translate(0, 0);
-  }
-  25% {
-    transform: translate(-50%, -50%) translate(6px, -8px);
-  }
-  50% {
-    transform: translate(-50%, -50%) translate(-4px, 5px);
-  }
-  75% {
-    transform: translate(-50%, -50%) translate(3px, 7px);
-  }
+@utility scene-title {
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-@keyframes circle-float-reverse {
-  0%,
-  100% {
-    transform: translate(-50%, -50%) translate(0, 0);
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
-  25% {
-    transform: translate(-50%, -50%) translate(-5px, 6px);
-  }
-  50% {
-    transform: translate(-50%, -50%) translate(7px, -4px);
-  }
-  75% {
-    transform: translate(-50%, -50%) translate(-3px, -7px);
-  }
-}
-
-.bg-circle {
-  animation: circle-float 20s ease-in-out infinite;
-}
-
-.bg-circle-reverse {
-  animation: circle-float-reverse 24s ease-in-out infinite;
-}
-
-/* ═══════════════════════════════════════════════════
-   Marquee animation for tech stack
-   ═══════════════════════════════════════════════════ */
-
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  animation: marquee 30s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
 }
 
 /* Accessibility: Respect reduced motion preferences */

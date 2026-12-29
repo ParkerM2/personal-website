@@ -1,204 +1,401 @@
 {
-  "name": "Syrnia Client",
-  "tagline": "A desktop companion for Syrnia that tracks everything you do, and stays on your machine.",
-  "description": "An unofficial desktop client for Syrnia, the browser-based text MMORPG. The game runs inside the app exactly as it does in your browser. Around it, the client reads what the game shows you, stores it in a local database and turns it into dashboards: experience per hour, loot, fights, a calendar of your play, and more.",
-  "disclaimer": "Not affiliated with, endorsed by, or supported by Syrnia or its owners.",
-  "iconUrl": "/syrnia/icon.png",
-  "release": {
-    "version": "0.1.0",
-    "channel": "Tester preview",
-    "status": "upcoming",
-    "date": null,
-    "highlights": [
-      "Only one copy runs at a time. Launching it again brings the open window forward.",
-      "Your databases are backed up automatically before an update changes their layout.",
-      "Settings → About & diagnostics: version info, log and data folders, and a one-click diagnostics copy for bug reports.",
-      "A Windows installer, plus a first macOS build for Apple silicon and Intel Macs."
-    ]
+  "tagline": "A desktop app for Syrnia, a browser game I play. The game runs on the left. On the right, the app turns what I do into something I can plan with.",
+  "description": "It reads the pages the game shows and saves each action to a database on the computer. From there it works out experience, profit, supplies and how long the next level will take. It never plays for you: it sends the game no clicks and no keystrokes.",
+  "tech": "TypeScript, React, Electron, SQLite",
+  "disclaimer": "Unofficial. Not made or supported by Syrnia or its owners.",
+  "video": {
+    "src": "/syrnia/tour.mp4",
+    "poster": "/syrnia/tour.webp",
+    "label": "A tour of the app: the side pane is dragged from a third of the window to half, then all 14 panes are opened in turn"
   },
-  "downloads": [
+  "dataNote": "The fights and their loot are from my own play, with the dates moved forward. The missed hits, food used, gathering, crafting, gear, stock, houses, clan, goals, farm timers, journal, some jobs and all the other players are made up for the recording.",
+  "panes": [
     {
-      "id": "windows-x64",
-      "platform": "windows",
-      "label": "Windows",
-      "arch": "x64 installer",
-      "fileName": "SyrniaClient-Setup-0.1.0.exe",
-      "url": null,
-      "sizeBytes": null,
-      "sha256": null,
-      "requirements": "Windows 10 or 11, 64-bit"
-    },
-    {
-      "id": "macos-arm64",
-      "platform": "macos",
-      "label": "macOS",
-      "arch": "Apple silicon",
-      "fileName": "Syrnia Client-0.1.0-arm64.dmg",
-      "url": null,
-      "sizeBytes": null,
-      "sha256": null,
-      "requirements": "macOS 13 Ventura or later, M1 or newer"
-    },
-    {
-      "id": "macos-x64",
-      "platform": "macos",
-      "label": "macOS",
-      "arch": "Intel",
-      "fileName": "Syrnia Client-0.1.0-x64.dmg",
-      "url": null,
-      "sizeBytes": null,
-      "sha256": null,
-      "requirements": "macOS 13 Ventura or later, Intel Mac"
-    }
-  ],
-  "features": [
-    {
+      "id": "dashboard",
       "title": "Dashboard",
-      "description": "See what each hour of your day was spent on, broken down by skill and activity."
+      "text": "Today, hour by hour.",
+      "points": [
+        "Experience by skill for each hour, with the level and what is left to the next",
+        "What the hour brought in, what it cost, and the net in gold",
+        "The current hour updates while you play, and any earlier day is a click back"
+      ],
+      "use": "Find the hour that made money and the one that only cost food.",
+      "shots": [
+        {
+          "id": "today",
+          "label": "Today",
+          "alt": "Today split into hours, each with its experience by skill and its net gold"
+        },
+        {
+          "id": "details",
+          "label": "Hour details",
+          "alt": "One hour opened to its loot, fights, food used and net gain"
+        },
+        { "id": "yesterday", "label": "Earlier day", "alt": "The day before, hour by hour" }
+      ]
     },
     {
+      "id": "activity",
+      "title": "Current activity",
+      "text": "What you are doing right now, and whether it is worth it.",
+      "points": [
+        "Fights left to the next level, and hours left on the goal it counts towards",
+        "Experience and profit for this session, per hour, with the last 15 minutes beside it",
+        "Results by creature, and everything you have done at this place before"
+      ],
+      "use": "Notice within minutes that a new spot pays worse than the last one.",
+      "shots": [
+        {
+          "id": "session",
+          "label": "Session",
+          "alt": "The current fight with its goal, fights to the next level, and experience this session"
+        },
+        {
+          "id": "profit",
+          "label": "Profit",
+          "alt": "Profit this session with food cost, and results for each creature"
+        },
+        {
+          "id": "place",
+          "label": "Place",
+          "alt": "What the app knows about the place you are fighting in"
+        },
+        { "id": "loot", "label": "Loot", "alt": "What this session has dropped so far" },
+        { "id": "history", "label": "History", "alt": "All earlier results for the same activity" }
+      ]
+    },
+    {
+      "id": "calendar",
       "title": "Calendar",
-      "description": "Year, month, week and day views of your play, with a summary for any period."
+      "text": "Every day you have played, and what comes next.",
+      "points": [
+        "Year, month, week and day, shaded by experience, in six layouts or as a list",
+        "Crops that are due and journal entries are marked on their days",
+        "Forecast dates for the next levels, and a better place to fight if there is one",
+        "What your stock is worth over time, and what you made and used up"
+      ],
+      "use": "Plan the week around crops that ripen and levels that are close.",
+      "shots": [
+        {
+          "id": "month",
+          "label": "Month",
+          "alt": "December as a heat map, with crop and journal marks on the days"
+        },
+        {
+          "id": "stock",
+          "label": "Stock and use",
+          "alt": "The value of the stock over the month, and items made and used"
+        },
+        {
+          "id": "forecast",
+          "label": "Next levels",
+          "alt": "Predicted dates for the next levels, and a better place to fight"
+        },
+        {
+          "id": "week",
+          "label": "Week",
+          "alt": "One week split into night, morning, afternoon and evening"
+        },
+        { "id": "year", "label": "Year", "alt": "The year by month, with one month's totals" },
+        { "id": "heat", "label": "Heat map", "alt": "The month in the heat map layout" },
+        { "id": "bento", "label": "Bento", "alt": "The month in the bento layout" },
+        { "id": "dial", "label": "Radial dial", "alt": "The month as a radial dial" },
+        { "id": "ladder", "label": "Skill ladder", "alt": "The month as a ladder of skills" },
+        { "id": "classic", "label": "Classic", "alt": "The month in the classic calendar layout" },
+        { "id": "list", "label": "List", "alt": "The month as a list" }
+      ]
     },
     {
+      "id": "performance",
       "title": "Performance",
-      "description": "A combat explorer you can filter by weapon, armour and level, plus a session recorder."
+      "text": "How well you fight, and what changed it.",
+      "points": [
+        "Filter every recorded fight by place, weapon, armour and level",
+        "Record a session with notes, and see levels and experience from start to end",
+        "Experience per hour by day, and weapons side by side"
+      ],
+      "use": "Check that the new axe earned more than the old one.",
+      "shots": [
+        {
+          "id": "explorer",
+          "label": "Explorer",
+          "alt": "Fight figures for each creature, with filters above"
+        },
+        { "id": "sessions", "label": "Sessions", "alt": "Recorded combat sessions" },
+        {
+          "id": "session",
+          "label": "One session",
+          "alt": "A recorded session with its notes, levels, experience and loot"
+        },
+        {
+          "id": "trends",
+          "label": "Trends",
+          "alt": "Experience per hour by day, and two weapons compared"
+        }
+      ]
     },
     {
+      "id": "combat",
+      "title": "Combat calculator",
+      "text": "What a fight should pay before you travel there.",
+      "points": [
+        "Starts from your own levels and the gear you are wearing",
+        "Expected experience and health lost per hour, next to what you recorded there",
+        "Change a level, a piece of gear or an enchant and see the difference"
+      ],
+      "use": "Compare two caves, or two armour sets, without paying for either.",
+      "shots": [
+        {
+          "id": "place",
+          "label": "Estimate",
+          "alt": "Expected experience and health lost per hour at a chosen place"
+        },
+        {
+          "id": "creatures",
+          "label": "Levels and gear",
+          "alt": "The creatures at that place, and the levels and gear the estimate uses"
+        }
+      ]
+    },
+    {
+      "id": "farming",
+      "title": "Farming timer",
+      "text": "A countdown for every crop you planted.",
+      "points": [
+        "When each crop can first be checked, and when it is sure to be grown",
+        "A desktop notification at both moments",
+        "The same dates appear on the Calendar"
+      ],
+      "use": "Plant in three towns and stop travelling back too early.",
+      "shots": [
+        { "id": "timers", "label": "Timers", "alt": "Six crops with the time left on each" },
+        {
+          "id": "dates",
+          "label": "Dates",
+          "alt": "One crop opened to its planting, check and grown dates"
+        },
+        { "id": "new", "label": "New timer", "alt": "The form for a new crop timer, filled in" }
+      ]
+    },
+    {
+      "id": "journal",
+      "title": "Journal",
+      "text": "Your own notes, kept with the data.",
+      "points": [
+        "Entries in Markdown, with pins and search",
+        "Links from an entry to items and places in the Manual",
+        "Each entry is marked on its day in the Calendar"
+      ],
+      "use": "Write down why you changed gear, then find it next to the results.",
+      "shots": [
+        {
+          "id": "entries",
+          "label": "Entries",
+          "alt": "A list of journal entries, two of them pinned"
+        },
+        {
+          "id": "entry",
+          "label": "One entry",
+          "alt": "A shopping list entry shown as formatted text"
+        }
+      ]
+    },
+    {
+      "id": "goals",
+      "title": "Goals",
+      "text": "Pick a level. Get a route and a date.",
+      "points": [
+        "Goals for a skill, your combat or total level, or an amount of an item",
+        "A likely date from your own pace, with an early and a late end",
+        "A route with the best method for each stretch, which you can pin or leave out",
+        "Small goals can sit under a bigger one, like the ore for a smithing level"
+      ],
+      "use": "See that a goal is running late while there is still time to change the plan.",
+      "shots": [
+        {
+          "id": "goals",
+          "label": "Goals",
+          "alt": "Goals in short, mid and long term groups, with progress and likely dates"
+        },
+        {
+          "id": "combat-route",
+          "label": "Combat route",
+          "alt": "The route to a Defence level, with the place, the fights and the hours"
+        },
+        {
+          "id": "making-route",
+          "label": "Making route",
+          "alt": "The route to a crafting level, with its materials"
+        },
+        {
+          "id": "mid",
+          "label": "Item goal",
+          "alt": "A goal for an amount of ore, and long term goals"
+        },
+        { "id": "reached", "label": "Reached", "alt": "Goals already reached, with their dates" }
+      ]
+    },
+    {
+      "id": "jobs",
+      "title": "Jobs",
+      "text": "The timed jobs from one of the caves, and whether they pay.",
+      "points": [
+        "Items each job used and gave, and the net in gold",
+        "Completed and failed jobs, with the trips each one took",
+        "The open job and its clock also show in the title bar"
+      ],
+      "use": "Learn which jobs to skip.",
+      "shots": [
+        {
+          "id": "jobs",
+          "label": "Totals",
+          "alt": "Totals for all jobs, with items used and gained"
+        },
+        {
+          "id": "recent",
+          "label": "Recent jobs",
+          "alt": "A list of recent jobs, completed and failed"
+        }
+      ]
+    },
+    {
+      "id": "loot",
       "title": "Loot",
-      "description": "Drops, crafted items and gathered resources added up and priced."
+      "text": "Everything you found, made or gathered, with a price.",
+      "points": [
+        "Any period from an hour to all time, as a table or a grid",
+        "Drop rate, amount and value for each item",
+        "Filter by creature or place, and set your own prices"
+      ],
+      "use": "See which drops carry the profit and which are bag filler.",
+      "shots": [
+        {
+          "id": "month",
+          "label": "Month",
+          "alt": "A month of loot as a table with drop rates and values"
+        },
+        { "id": "grid", "label": "Grid", "alt": "The same loot as a grid of item pictures" },
+        { "id": "all", "label": "All time", "alt": "All loot ever recorded" }
+      ]
     },
     {
-      "title": "History",
-      "description": "Experience and activity over everything you have ever recorded."
+      "id": "resources",
+      "title": "Resources",
+      "text": "What you own, and how many levels it is worth.",
+      "points": [
+        "Inventory, houses and clan stockhouse in one list, with a total value",
+        "The levels you can reach with what you hold, and every step to get there",
+        "Recipes for cooking, smithing and magic, ranked by experience per item or per gold"
+      ],
+      "use": "Find six smithing levels already sitting in storage.",
+      "shots": [
+        {
+          "id": "smithing",
+          "label": "Smithing plan",
+          "alt": "A 20 step smithing plan from level 104 to 110, using items already held"
+        },
+        { "id": "cooking", "label": "Cooking plan", "alt": "The cooking plan and its recipes" },
+        { "id": "magic", "label": "Magic plan", "alt": "The magic plan and its recipes" },
+        {
+          "id": "holdings",
+          "label": "All holdings",
+          "alt": "Items held in the inventory, houses and clan stockhouse, in one list"
+        },
+        {
+          "id": "inventory-only",
+          "label": "Inventory only",
+          "alt": "The same list with only the inventory counted"
+        }
+      ]
     },
     {
-      "title": "Tabs & pop-outs",
-      "description": "Keep other pages beside the game, side by side or in their own windows."
+      "id": "manual",
+      "title": "Manual",
+      "text": "The game's manual, searchable, beside the game.",
+      "points": [
+        "Items, places and creatures, linked to each other",
+        "What an item is made from, and every recipe that uses it",
+        "Skill tables and guides"
+      ],
+      "use": "Look up a recipe without leaving the fight.",
+      "shots": [
+        {
+          "id": "home",
+          "label": "Home",
+          "alt": "The manual's home page with skills, guides and lists"
+        },
+        { "id": "search", "label": "Search", "alt": "Searching the manual for an item" },
+        {
+          "id": "item",
+          "label": "One item",
+          "alt": "An item page with its recipe and the recipes that use it"
+        },
+        {
+          "id": "bestiary",
+          "label": "Bestiary",
+          "alt": "A table of creatures with level, health and experience"
+        },
+        { "id": "locations", "label": "Locations", "alt": "A list of places in the game" }
+      ]
     },
     {
-      "title": "Clan stockhouse & manual",
-      "description": "Your clan's stockhouse and an offline copy of the game manual, each in its own window."
+      "id": "community",
+      "title": "Community Stats",
+      "text": "How your clan and friends are doing.",
+      "points": [
+        "Your own skills by hour, 12 hours and week",
+        "Your clan, ranked for any skill",
+        "Lists of players you make yourself, compared week by week"
+      ],
+      "use": "Run a mining race with three friends.",
+      "shots": [
+        { "id": "me", "label": "Me", "alt": "One player's skills with gains by hour and week" },
+        { "id": "me-weeks", "label": "My weeks", "alt": "Gains in each skill over four weeks" },
+        { "id": "me-history", "label": "My history", "alt": "One player's experience history" },
+        {
+          "id": "me-loot",
+          "label": "My loot",
+          "alt": "One player's loot over the last seven days"
+        },
+        { "id": "clan", "label": "Clan", "alt": "Clan members ranked by experience" },
+        { "id": "lists", "label": "Lists", "alt": "Two named lists of players" },
+        { "id": "list-weeks", "label": "List by week", "alt": "One list compared week by week" },
+        { "id": "recents", "label": "Recents", "alt": "Players and clans looked up before" }
+      ]
     },
     {
-      "title": "Stats sync",
-      "description": "Checks the game's own stats page on a timer so your skill totals stay accurate."
+      "id": "help",
+      "title": "Help",
+      "text": "How to start, and every shortcut.",
+      "points": [
+        "Three steps to get going, and a link to each pane",
+        "Keyboard shortcuts for the app and the game",
+        "Buttons to open the data folder or back it up"
+      ],
+      "use": "Find the key that moves you between the game and the app.",
+      "shots": [
+        {
+          "id": "help",
+          "label": "Getting started",
+          "alt": "The first steps and a list of the panes"
+        },
+        {
+          "id": "shortcuts",
+          "label": "Shortcuts",
+          "alt": "Keyboard shortcuts, and buttons for the data folder and backups"
+        }
+      ]
     }
   ],
   "principles": [
     {
       "title": "It never plays for you",
-      "description": "The client sends the game no clicks and no keystrokes. It only reads the pages the game serves you."
+      "text": "No clicks, no keystrokes. It reads the pages the game shows you."
     },
     {
-      "title": "Your data stays local",
-      "description": "Everything is stored in SQLite on your own computer. Nothing is uploaded anywhere."
+      "title": "Your history stays with you",
+      "text": "It is saved on your own computer. No account and no analytics. Looking up a player sends only that name to a public stats site."
     },
-    {
-      "title": "Built for feedback",
-      "description": "Settings → About & diagnostics copies your version, system and recent log for a bug report, with your user folder hidden."
-    }
-  ],
-  "installSteps": {
-    "windows": [
-      "Download the installer and check its SHA-256 against the value on this page.",
-      "Run the installer. If SmartScreen appears, choose More info, check that the publisher is shown, then select Run anyway.",
-      "Launch Syrnia Client from the Start menu and log in to Syrnia as you normally would."
-    ],
-    "macos": [
-      "Download the disk image for your Mac (Apple silicon or Intel) and check its SHA-256.",
-      "Open the .dmg and drag Syrnia Client into Applications.",
-      "Launch it from Applications. The first time, macOS may ask you to confirm you want to open an app downloaded from the internet."
-    ]
-  },
-  "faq": [
-    {
-      "question": "Is this allowed by Syrnia?",
-      "answer": "The client does not automate anything. It shows the normal game and reads the pages you load, the same way your browser does. It is still an unofficial project, so follow the game's rules as you would in any browser."
-    },
-    {
-      "question": "Where is my data stored?",
-      "answer": "In a folder on your computer (%APPDATA%\\syrnia-client on Windows). Settings → About & diagnostics has a button that opens it."
-    },
-    {
-      "question": "How do I report a bug?",
-      "answer": "Open Settings → About & diagnostics, select Copy diagnostics, and paste it into a message along with what happened. Send it through the contact page or the tester channel."
-    },
-    {
-      "question": "Why do I need to check the SHA-256?",
-      "answer": "The checksum proves that the file you downloaded is exactly the one that was built and tested. If the two values don't match, don't run the file."
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "/syrnia/shots/02-dashboard.webp",
-      "fallbackSrc": "/syrnia/shots/02-dashboard.jpg",
-      "alt": "The Dashboard showing one day hour by hour: experience gained per skill, levels and experience left, and net gold for each hour.",
-      "caption": "Dashboard: every hour of a day, by skill, with gold gained and spent.",
-      "width": 1600,
-      "height": 900
-    },
-    {
-      "src": "/syrnia/shots/03-calendar.webp",
-      "fallbackSrc": "/syrnia/shots/03-calendar.jpg",
-      "alt": "The Calendar in month view for November 2026, each day shaded by experience gained, beside a period summary listing the month's drops by value.",
-      "caption": "Calendar: a month of play at a glance, with the period's drops.",
-      "width": 1600,
-      "height": 900
-    },
-    {
-      "src": "/syrnia/shots/04-performance.webp",
-      "fallbackSrc": "/syrnia/shots/04-performance.jpg",
-      "alt": "The Performance explorer listing creatures fought with fights taken and experience per fight for each.",
-      "caption": "Performance: every creature fought, with experience per fight.",
-      "width": 1600,
-      "height": 900
-    },
-    {
-      "src": "/syrnia/shots/05-loot.webp",
-      "fallbackSrc": "/syrnia/shots/05-loot.jpg",
-      "alt": "The Loot panel for all recorded play: drops sorted by total value, each with quantity and price.",
-      "caption": "Loot: 18,458 fights of drops, priced and added up.",
-      "width": 1600,
-      "height": 900
-    },
-    {
-      "src": "/syrnia/shots/06-jobs.webp",
-      "fallbackSrc": "/syrnia/shots/06-jobs.jpg",
-      "alt": "The Koban jobs panel: completed and failed jobs, net gold, items used and items gained, and a list of recent jobs.",
-      "caption": "Jobs: completed jobs with what went in and what came out.",
-      "width": 1600,
-      "height": 900
-    },
-    {
-      "src": "/syrnia/shots/07-manual.webp",
-      "fallbackSrc": "/syrnia/shots/07-manual.jpg",
-      "alt": "The offline game manual open on the Ruby item: the recipes that use it, its category, prices and the creatures that drop it.",
-      "caption": "Manual: an offline copy of the game manual, searchable.",
-      "width": 1600,
-      "height": 900
-    },
-    {
-      "src": "/syrnia/shots/08-light.webp",
-      "fallbackSrc": "/syrnia/shots/08-light.jpg",
-      "alt": "The Dashboard and Loot panels side by side in the light theme.",
-      "caption": "Light theme, with panels side by side.",
-      "width": 1600,
-      "height": 900
-    }
-  ],
-  "video": {
-    "mp4": "/syrnia/demo.mp4",
-    "webm": "/syrnia/demo.webm",
-    "loopMp4": "/syrnia/hero.mp4",
-    "loopWebm": "/syrnia/hero.webm",
-    "poster": "/syrnia/poster.webp",
-    "posterSmall": "/syrnia/poster-800.webp",
-    "posterSrcSet": "/syrnia/poster-480.webp 480w, /syrnia/poster-800.webp 800w, /syrnia/poster.webp 1600w",
-    "width": 1600,
-    "height": 900,
-    "durationSeconds": 80,
-    "title": "Syrnia Client walkthrough",
-    "description": "A walk through the client on real recorded play: the Dashboard, Calendar, Performance, Loot, Jobs and Manual panels, and the light theme."
-  }
+    { "title": "Not out yet", "text": "A tester build for Windows and Mac comes first." }
+  ]
 }

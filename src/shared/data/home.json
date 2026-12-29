@@ -1,0 +1,94 @@
+{
+  "intro": "I ship full-stack features at EstateSpace, and I build the tools that let AI agents work on real code safely.",
+  "work": {
+    "title": "My job is EstateSpace",
+    "intro": "EstateSpace makes property management software. I joined in April 2022 as a junior engineer. Now I own full-stack features, from design handoff to production.",
+    "points": [
+      {
+        "title": "Modals and forms",
+        "text": "I rebuilt the modal system, moved Contacts onto TanStack Form, and built shared form fields."
+      },
+      {
+        "title": "Notifications",
+        "text": "One path for every kind, so reminders slotted straight in."
+      },
+      {
+        "title": "Layouts and data",
+        "text": "Screens that fit phone to desktop, and one shared way to load data."
+      }
+    ],
+    "before": "I started there on the React Native app for iOS and Android. Before that: a React Native internship at Spotlist, a MERN certificate from UT Austin, and a B.S. in Exercise Physiology from Mississippi State."
+  },
+  "ai": {
+    "title": "Learning AI on real code",
+    "intro": "I learn by putting agents to work, on the job and in my own projects, and then measuring what changed.",
+    "points": [
+      {
+        "title": "Tell them how the code works",
+        "text": "At EstateSpace I built the team's agent platform: specialist agents, automation skills, and architecture references written for agents to read. It runs on Claude Code, OpenAI Codex and GitHub Copilot."
+      },
+      {
+        "title": "Check their work",
+        "text": "I built a quality gate that checks agents' code before it is pushed."
+      },
+      {
+        "title": "Keep a person in charge",
+        "text": "Several tickets run at once, each in its own git worktree, and each waits for a person's approval."
+      },
+      {
+        "title": "Measure, then decide",
+        "text": "In a side project, I replayed three finished tickets against hidden tests. New instructions raised the tests passed from 93.0% to 96.5%, but used 27.5% more tokens. My limit was 15%, so I turned them down."
+      }
+    ]
+  },
+  "projects": [
+    {
+      "title": "Syrnia Client",
+      "picture": "castle",
+      "text": "A desktop app that turns Syrnia, a browser game, into dashboards for experience, loot, fights and play time. It never plays for you, and your data stays on your computer. It grew out of a Chrome extension I made first, Syrnia Tracker.",
+      "tech": "TypeScript, React, Electron, SQLite",
+      "links": [
+        {
+          "label": "See the app",
+          "href": "/syrnia"
+        },
+        {
+          "label": "The extension's code",
+          "href": "https://github.com/ParkerM2/Syrnia-Tracker"
+        }
+      ],
+      "image": {
+        "src": "/syrnia/tour.webp",
+        "alt": "Syrnia Client with the game on the left and the dashboard on the right"
+      }
+    },
+    {
+      "title": "The Brain",
+      "picture": "brain",
+      "text": "A system that gives my AI agents the right rules and references as they work. I built the screens in Obsidian that show every session live on a map, replay it, and break down its time and tokens.",
+      "tech": "Markdown, Node.js, Claude Code plugin, Obsidian",
+      "links": [
+        {
+          "label": "See how it works",
+          "href": "/brain"
+        }
+      ],
+      "image": {
+        "src": "/brain/live.webp",
+        "alt": "Four AI sessions moving across the map of the Brain in Obsidian"
+      }
+    },
+    {
+      "title": "Agentic Desktop Command",
+      "picture": "tower",
+      "text": "A desktop app for running agent teams across several projects. It starts Claude sessions, shows their output live, and moves each task through AI review and then human review. Everything is stored on your own computer.",
+      "tech": "TypeScript, React, Electron, SQLite",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/ParkerM2/Agentic-Desktop-Command"
+        }
+      ]
+    }
+  ]
+}
