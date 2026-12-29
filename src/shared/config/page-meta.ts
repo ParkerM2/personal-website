@@ -1,3 +1,4 @@
+import { mediaUrl } from "./media"
 import { siteConfig } from "./site"
 
 /**
@@ -85,7 +86,8 @@ export const allPages: PageMeta[] = [
 export const pageUrl = (page: PageMeta) =>
   page.path === "/" ? `${siteConfig.url}/` : `${siteConfig.url}${page.path}`
 
-export function pageHead(page: PageMeta) {
+/** The build passes its own `addressOf`, because `mediaUrl` works only in built code. */
+export function pageHead(page: PageMeta, addressOf = mediaUrl) {
   const url = pageUrl(page)
   return {
     meta: [
@@ -98,7 +100,7 @@ export function pageHead(page: PageMeta) {
       { property: "og:url", content: url },
       ...(page.image === undefined
         ? []
-        : [{ property: "og:image", content: `${siteConfig.url}${page.image}` }]),
+        : [{ property: "og:image", content: `${siteConfig.url}${addressOf(page.image)}` }]),
       { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: url }],

@@ -3,6 +3,7 @@ import { dirname, join } from "node:path"
 
 import type { Plugin } from "vite"
 
+import { withVersion } from "../src/shared/config/media"
 import type { PageMeta } from "../src/shared/config/page-meta"
 import {
   allPages,
@@ -12,6 +13,9 @@ import {
   pageUrl,
   personJsonLd,
 } from "../src/shared/config/page-meta"
+import { mediaVersions } from "./media-versions"
+
+const versions = mediaVersions()
 
 const MARKER = /<!-- page-head:.*?-->/
 
@@ -28,7 +32,7 @@ const tag = (name: string, attributes: object) =>
     .join(" ")} />`
 
 export function renderHead(page: PageMeta): string {
-  const head = pageHead(page)
+  const head = pageHead(page, (address) => withVersion(versions, address))
   const tags = head.meta.map((meta) =>
     "title" in meta
       ? `<title data-static-head>${escapeHtml(meta.title ?? "")}</title>`
