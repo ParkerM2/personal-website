@@ -14,3 +14,6 @@ Object.defineProperty(window, "matchMedia", {
     dispatchEvent: () => false,
   }),
 })
+
+// Nor scrolling an element into view
+Element.prototype.scrollIntoView = () => {}

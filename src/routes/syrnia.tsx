@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router"
 
 import { SyrniaPage } from "@/pages/syrnia"
 import { pageHead, syrniaMeta } from "@/shared/config/page-meta"
-import syrnia from "@/shared/data/syrnia-client.json"
 
 export const Route = createFileRoute("/syrnia")({
   component: SyrniaPage,
@@ -17,7 +16,7 @@ export const Route = createFileRoute("/syrnia")({
           rel: "preload",
           as: "image",
           type: "image/webp",
-          href: syrnia.video.poster,
+          href: "/syrnia/tour.webp",
           fetchPriority: "high",
         },
       ],

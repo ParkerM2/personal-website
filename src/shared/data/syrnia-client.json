@@ -2,14 +2,28 @@
   "tagline": "A desktop app for Syrnia, a browser game I play. The game runs on the left. On the right, the app turns what I do into something I can plan with.",
   "description": "It reads the pages the game shows and saves each action to a database on the computer. From there it works out experience, profit, supplies and how long the next level will take. It never plays for you: it sends the game no clicks and no keystrokes.",
   "tech": "TypeScript, React, Electron, SQLite",
-  "disclaimer": "Unofficial. Not made or supported by Syrnia or its owners.",
-  "video": {
-    "src": "/syrnia/tour.mp4",
-    "poster": "/syrnia/tour.webp",
-    "label": "A tour of the app: the side pane is dragged from a third of the window to half, then all 14 panes are opened in turn"
-  },
   "dataNote": "The fights and their loot are from my own play, with the dates moved forward. The missed hits, food used, gathering, crafting, gear, stock, houses, clan, goals, farm timers, journal, some jobs and all the other players are made up for the recording.",
-  "panes": [
+  "features": [
+    {
+      "id": "tour",
+      "title": "The whole app",
+      "text": "The game on the left, 14 panes on the right.",
+      "points": [
+        "Drag the divider to give either side more room",
+        "Each pane opens beside the game, so nothing covers it"
+      ],
+      "use": "Start here, then pick a pane from the list.",
+      "media": [
+        {
+          "id": "tour",
+          "kind": "video",
+          "label": "Tour",
+          "alt": "A tour of the app: the side pane is dragged from a third of the window to half, then all 14 panes are opened in turn",
+          "width": 1600,
+          "height": 900
+        }
+      ]
+    },
     {
       "id": "dashboard",
       "title": "Dashboard",
@@ -20,18 +34,39 @@
         "The current hour updates while you play, and any earlier day is a click back"
       ],
       "use": "Find the hour that made money and the one that only cost food.",
-      "shots": [
+      "media": [
         {
-          "id": "today",
+          "id": "panes/dashboard",
+          "kind": "video",
+          "label": "Video",
+          "alt": "Dashboard: a walk through its views",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/dashboard-today",
+          "kind": "image",
           "label": "Today",
-          "alt": "Today split into hours, each with its experience by skill and its net gold"
+          "alt": "Today split into hours, each with its experience by skill and its net gold",
+          "width": 820,
+          "height": 858
         },
         {
-          "id": "details",
+          "id": "panes/dashboard-details",
+          "kind": "image",
           "label": "Hour details",
-          "alt": "One hour opened to its loot, fights, food used and net gain"
+          "alt": "One hour opened to its loot, fights, food used and net gain",
+          "width": 820,
+          "height": 858
         },
-        { "id": "yesterday", "label": "Earlier day", "alt": "The day before, hour by hour" }
+        {
+          "id": "panes/dashboard-yesterday",
+          "kind": "image",
+          "label": "Earlier day",
+          "alt": "The day before, hour by hour",
+          "width": 820,
+          "height": 858
+        }
       ]
     },
     {
@@ -44,24 +79,55 @@
         "Results by creature, and everything you have done at this place before"
       ],
       "use": "Notice within minutes that a new spot pays worse than the last one.",
-      "shots": [
+      "media": [
         {
-          "id": "session",
+          "id": "panes/activity",
+          "kind": "video",
+          "label": "Video",
+          "alt": "Current activity: a walk through its views",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/activity-session",
+          "kind": "image",
           "label": "Session",
-          "alt": "The current fight with its goal, fights to the next level, and experience this session"
+          "alt": "The current fight with its goal, fights to the next level, and experience this session",
+          "width": 820,
+          "height": 858
         },
         {
-          "id": "profit",
+          "id": "panes/activity-profit",
+          "kind": "image",
           "label": "Profit",
-          "alt": "Profit this session with food cost, and results for each creature"
+          "alt": "Profit this session with food cost, and results for each creature",
+          "width": 820,
+          "height": 858
         },
         {
-          "id": "place",
+          "id": "panes/activity-place",
+          "kind": "image",
           "label": "Place",
-          "alt": "What the app knows about the place you are fighting in"
+          "alt": "What the app knows about the place you are fighting in",
+          "width": 820,
+          "height": 858
         },
-        { "id": "loot", "label": "Loot", "alt": "What this session has dropped so far" },
-        { "id": "history", "label": "History", "alt": "All earlier results for the same activity" }
+        {
+          "id": "panes/activity-loot",
+          "kind": "image",
+          "label": "Loot",
+          "alt": "What this session has dropped so far",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/activity-history",
+          "kind": "image",
+          "label": "History",
+          "alt": "All earlier results for the same activity",
+          "width": 820,
+          "height": 858
+        }
       ]
     },
     {
@@ -75,34 +141,103 @@
         "What your stock is worth over time, and what you made and used up"
       ],
       "use": "Plan the week around crops that ripen and levels that are close.",
-      "shots": [
+      "media": [
         {
-          "id": "month",
+          "id": "panes/calendar",
+          "kind": "video",
+          "label": "Video",
+          "alt": "Calendar: a walk through its views",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/calendar-month",
+          "kind": "image",
           "label": "Month",
-          "alt": "December as a heat map, with crop and journal marks on the days"
+          "alt": "December as a heat map, with crop and journal marks on the days",
+          "width": 820,
+          "height": 858
         },
         {
-          "id": "stock",
+          "id": "panes/calendar-stock",
+          "kind": "image",
           "label": "Stock and use",
-          "alt": "The value of the stock over the month, and items made and used"
+          "alt": "The value of the stock over the month, and items made and used",
+          "width": 820,
+          "height": 858
         },
         {
-          "id": "forecast",
+          "id": "panes/calendar-forecast",
+          "kind": "image",
           "label": "Next levels",
-          "alt": "Predicted dates for the next levels, and a better place to fight"
+          "alt": "Predicted dates for the next levels, and a better place to fight",
+          "width": 820,
+          "height": 858
         },
         {
-          "id": "week",
+          "id": "panes/calendar-week",
+          "kind": "image",
           "label": "Week",
-          "alt": "One week split into night, morning, afternoon and evening"
+          "alt": "One week split into night, morning, afternoon and evening",
+          "width": 820,
+          "height": 858
         },
-        { "id": "year", "label": "Year", "alt": "The year by month, with one month's totals" },
-        { "id": "heat", "label": "Heat map", "alt": "The month in the heat map layout" },
-        { "id": "bento", "label": "Bento", "alt": "The month in the bento layout" },
-        { "id": "dial", "label": "Radial dial", "alt": "The month as a radial dial" },
-        { "id": "ladder", "label": "Skill ladder", "alt": "The month as a ladder of skills" },
-        { "id": "classic", "label": "Classic", "alt": "The month in the classic calendar layout" },
-        { "id": "list", "label": "List", "alt": "The month as a list" }
+        {
+          "id": "panes/calendar-year",
+          "kind": "image",
+          "label": "Year",
+          "alt": "The year by month, with one month's totals",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/calendar-heat",
+          "kind": "image",
+          "label": "Heat map",
+          "alt": "The month in the heat map layout",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/calendar-bento",
+          "kind": "image",
+          "label": "Bento",
+          "alt": "The month in the bento layout",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/calendar-dial",
+          "kind": "image",
+          "label": "Radial dial",
+          "alt": "The month as a radial dial",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/calendar-ladder",
+          "kind": "image",
+          "label": "Skill ladder",
+          "alt": "The month as a ladder of skills",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/calendar-classic",
+          "kind": "image",
+          "label": "Classic",
+          "alt": "The month in the classic calendar layout",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/calendar-list",
+          "kind": "image",
+          "label": "List",
+          "alt": "The month as a list",
+          "width": 820,
+          "height": 858
+        }
       ]
     },
     {
@@ -115,22 +250,46 @@
         "Experience per hour by day, and weapons side by side"
       ],
       "use": "Check that the new axe earned more than the old one.",
-      "shots": [
+      "media": [
         {
-          "id": "explorer",
+          "id": "panes/performance",
+          "kind": "video",
+          "label": "Video",
+          "alt": "Performance: a walk through its views",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/performance-explorer",
+          "kind": "image",
           "label": "Explorer",
-          "alt": "Fight figures for each creature, with filters above"
+          "alt": "Fight figures for each creature, with filters above",
+          "width": 820,
+          "height": 858
         },
-        { "id": "sessions", "label": "Sessions", "alt": "Recorded combat sessions" },
         {
-          "id": "session",
+          "id": "panes/performance-sessions",
+          "kind": "image",
+          "label": "Sessions",
+          "alt": "Recorded combat sessions",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/performance-session",
+          "kind": "image",
           "label": "One session",
-          "alt": "A recorded session with its notes, levels, experience and loot"
+          "alt": "A recorded session with its notes, levels, experience and loot",
+          "width": 820,
+          "height": 858
         },
         {
-          "id": "trends",
+          "id": "panes/performance-trends",
+          "kind": "image",
           "label": "Trends",
-          "alt": "Experience per hour by day, and two weapons compared"
+          "alt": "Experience per hour by day, and two weapons compared",
+          "width": 820,
+          "height": 858
         }
       ]
     },
@@ -144,16 +303,30 @@
         "Change a level, a piece of gear or an enchant and see the difference"
       ],
       "use": "Compare two caves, or two armour sets, without paying for either.",
-      "shots": [
+      "media": [
         {
-          "id": "place",
-          "label": "Estimate",
-          "alt": "Expected experience and health lost per hour at a chosen place"
+          "id": "panes/combat",
+          "kind": "video",
+          "label": "Video",
+          "alt": "Combat calculator: a walk through its views",
+          "width": 820,
+          "height": 858
         },
         {
-          "id": "creatures",
+          "id": "panes/combat-place",
+          "kind": "image",
+          "label": "Estimate",
+          "alt": "Expected experience and health lost per hour at a chosen place",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/combat-creatures",
+          "kind": "image",
           "label": "Levels and gear",
-          "alt": "The creatures at that place, and the levels and gear the estimate uses"
+          "alt": "The creatures at that place, and the levels and gear the estimate uses",
+          "width": 820,
+          "height": 858
         }
       ]
     },
@@ -167,14 +340,39 @@
         "The same dates appear on the Calendar"
       ],
       "use": "Plant in three towns and stop travelling back too early.",
-      "shots": [
-        { "id": "timers", "label": "Timers", "alt": "Six crops with the time left on each" },
+      "media": [
         {
-          "id": "dates",
-          "label": "Dates",
-          "alt": "One crop opened to its planting, check and grown dates"
+          "id": "panes/farming",
+          "kind": "video",
+          "label": "Video",
+          "alt": "Farming timer: a walk through its views",
+          "width": 820,
+          "height": 858
         },
-        { "id": "new", "label": "New timer", "alt": "The form for a new crop timer, filled in" }
+        {
+          "id": "panes/farming-timers",
+          "kind": "image",
+          "label": "Timers",
+          "alt": "Six crops with the time left on each",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/farming-dates",
+          "kind": "image",
+          "label": "Dates",
+          "alt": "One crop opened to its planting, check and grown dates",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/farming-new",
+          "kind": "image",
+          "label": "New timer",
+          "alt": "The form for a new crop timer, filled in",
+          "width": 820,
+          "height": 858
+        }
       ]
     },
     {
@@ -187,16 +385,30 @@
         "Each entry is marked on its day in the Calendar"
       ],
       "use": "Write down why you changed gear, then find it next to the results.",
-      "shots": [
+      "media": [
         {
-          "id": "entries",
-          "label": "Entries",
-          "alt": "A list of journal entries, two of them pinned"
+          "id": "panes/journal",
+          "kind": "video",
+          "label": "Video",
+          "alt": "Journal: a walk through its views",
+          "width": 820,
+          "height": 858
         },
         {
-          "id": "entry",
+          "id": "panes/journal-entries",
+          "kind": "image",
+          "label": "Entries",
+          "alt": "A list of journal entries, two of them pinned",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/journal-entry",
+          "kind": "image",
           "label": "One entry",
-          "alt": "A shopping list entry shown as formatted text"
+          "alt": "A shopping list entry shown as formatted text",
+          "width": 820,
+          "height": 858
         }
       ]
     },
@@ -211,28 +423,55 @@
         "Small goals can sit under a bigger one, like the ore for a smithing level"
       ],
       "use": "See that a goal is running late while there is still time to change the plan.",
-      "shots": [
+      "media": [
         {
-          "id": "goals",
+          "id": "panes/goals",
+          "kind": "video",
+          "label": "Video",
+          "alt": "Goals: a walk through its views",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/goals-goals",
+          "kind": "image",
           "label": "Goals",
-          "alt": "Goals in short, mid and long term groups, with progress and likely dates"
+          "alt": "Goals in short, mid and long term groups, with progress and likely dates",
+          "width": 820,
+          "height": 858
         },
         {
-          "id": "combat-route",
+          "id": "panes/goals-combat-route",
+          "kind": "image",
           "label": "Combat route",
-          "alt": "The route to a Defence level, with the place, the fights and the hours"
+          "alt": "The route to a Defence level, with the place, the fights and the hours",
+          "width": 820,
+          "height": 858
         },
         {
-          "id": "making-route",
+          "id": "panes/goals-making-route",
+          "kind": "image",
           "label": "Making route",
-          "alt": "The route to a crafting level, with its materials"
+          "alt": "The route to a crafting level, with its materials",
+          "width": 820,
+          "height": 858
         },
         {
-          "id": "mid",
+          "id": "panes/goals-mid",
+          "kind": "image",
           "label": "Item goal",
-          "alt": "A goal for an amount of ore, and long term goals"
+          "alt": "A goal for an amount of ore, and long term goals",
+          "width": 820,
+          "height": 858
         },
-        { "id": "reached", "label": "Reached", "alt": "Goals already reached, with their dates" }
+        {
+          "id": "panes/goals-reached",
+          "kind": "image",
+          "label": "Reached",
+          "alt": "Goals already reached, with their dates",
+          "width": 820,
+          "height": 858
+        }
       ]
     },
     {
@@ -245,16 +484,30 @@
         "The open job and its clock also show in the title bar"
       ],
       "use": "Learn which jobs to skip.",
-      "shots": [
+      "media": [
         {
-          "id": "jobs",
-          "label": "Totals",
-          "alt": "Totals for all jobs, with items used and gained"
+          "id": "panes/jobs",
+          "kind": "video",
+          "label": "Video",
+          "alt": "Jobs: a walk through its views",
+          "width": 820,
+          "height": 858
         },
         {
-          "id": "recent",
+          "id": "panes/jobs-jobs",
+          "kind": "image",
+          "label": "Totals",
+          "alt": "Totals for all jobs, with items used and gained",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/jobs-recent",
+          "kind": "image",
           "label": "Recent jobs",
-          "alt": "A list of recent jobs, completed and failed"
+          "alt": "A list of recent jobs, completed and failed",
+          "width": 820,
+          "height": 858
         }
       ]
     },
@@ -268,14 +521,39 @@
         "Filter by creature or place, and set your own prices"
       ],
       "use": "See which drops carry the profit and which are bag filler.",
-      "shots": [
+      "media": [
         {
-          "id": "month",
-          "label": "Month",
-          "alt": "A month of loot as a table with drop rates and values"
+          "id": "panes/loot",
+          "kind": "video",
+          "label": "Video",
+          "alt": "Loot: a walk through its views",
+          "width": 820,
+          "height": 858
         },
-        { "id": "grid", "label": "Grid", "alt": "The same loot as a grid of item pictures" },
-        { "id": "all", "label": "All time", "alt": "All loot ever recorded" }
+        {
+          "id": "panes/loot-month",
+          "kind": "image",
+          "label": "Month",
+          "alt": "A month of loot as a table with drop rates and values",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/loot-grid",
+          "kind": "image",
+          "label": "Grid",
+          "alt": "The same loot as a grid of item pictures",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/loot-all",
+          "kind": "image",
+          "label": "All time",
+          "alt": "All loot ever recorded",
+          "width": 820,
+          "height": 858
+        }
       ]
     },
     {
@@ -288,23 +566,54 @@
         "Recipes for cooking, smithing and magic, ranked by experience per item or per gold"
       ],
       "use": "Find six smithing levels already sitting in storage.",
-      "shots": [
+      "media": [
         {
-          "id": "smithing",
+          "id": "panes/resources",
+          "kind": "video",
+          "label": "Video",
+          "alt": "Resources: a walk through its views",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/resources-smithing",
+          "kind": "image",
           "label": "Smithing plan",
-          "alt": "A 20 step smithing plan from level 104 to 110, using items already held"
+          "alt": "A 20 step smithing plan from level 104 to 110, using items already held",
+          "width": 820,
+          "height": 858
         },
-        { "id": "cooking", "label": "Cooking plan", "alt": "The cooking plan and its recipes" },
-        { "id": "magic", "label": "Magic plan", "alt": "The magic plan and its recipes" },
         {
-          "id": "holdings",
+          "id": "panes/resources-cooking",
+          "kind": "image",
+          "label": "Cooking plan",
+          "alt": "The cooking plan and its recipes",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/resources-magic",
+          "kind": "image",
+          "label": "Magic plan",
+          "alt": "The magic plan and its recipes",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/resources-holdings",
+          "kind": "image",
           "label": "All holdings",
-          "alt": "Items held in the inventory, houses and clan stockhouse, in one list"
+          "alt": "Items held in the inventory, houses and clan stockhouse, in one list",
+          "width": 820,
+          "height": 858
         },
         {
-          "id": "inventory-only",
+          "id": "panes/resources-inventory-only",
+          "kind": "image",
           "label": "Inventory only",
-          "alt": "The same list with only the inventory counted"
+          "alt": "The same list with only the inventory counted",
+          "width": 820,
+          "height": 858
         }
       ]
     },
@@ -318,24 +627,55 @@
         "Skill tables and guides"
       ],
       "use": "Look up a recipe without leaving the fight.",
-      "shots": [
+      "media": [
         {
-          "id": "home",
+          "id": "panes/manual",
+          "kind": "video",
+          "label": "Video",
+          "alt": "Manual: a walk through its views",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/manual-home",
+          "kind": "image",
           "label": "Home",
-          "alt": "The manual's home page with skills, guides and lists"
+          "alt": "The manual's home page with skills, guides and lists",
+          "width": 820,
+          "height": 858
         },
-        { "id": "search", "label": "Search", "alt": "Searching the manual for an item" },
         {
-          "id": "item",
+          "id": "panes/manual-search",
+          "kind": "image",
+          "label": "Search",
+          "alt": "Searching the manual for an item",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/manual-item",
+          "kind": "image",
           "label": "One item",
-          "alt": "An item page with its recipe and the recipes that use it"
+          "alt": "An item page with its recipe and the recipes that use it",
+          "width": 820,
+          "height": 858
         },
         {
-          "id": "bestiary",
+          "id": "panes/manual-bestiary",
+          "kind": "image",
           "label": "Bestiary",
-          "alt": "A table of creatures with level, health and experience"
+          "alt": "A table of creatures with level, health and experience",
+          "width": 820,
+          "height": 858
         },
-        { "id": "locations", "label": "Locations", "alt": "A list of places in the game" }
+        {
+          "id": "panes/manual-locations",
+          "kind": "image",
+          "label": "Locations",
+          "alt": "A list of places in the game",
+          "width": 820,
+          "height": 858
+        }
       ]
     },
     {
@@ -348,19 +688,79 @@
         "Lists of players you make yourself, compared week by week"
       ],
       "use": "Run a mining race with three friends.",
-      "shots": [
-        { "id": "me", "label": "Me", "alt": "One player's skills with gains by hour and week" },
-        { "id": "me-weeks", "label": "My weeks", "alt": "Gains in each skill over four weeks" },
-        { "id": "me-history", "label": "My history", "alt": "One player's experience history" },
+      "media": [
         {
-          "id": "me-loot",
-          "label": "My loot",
-          "alt": "One player's loot over the last seven days"
+          "id": "panes/community",
+          "kind": "video",
+          "label": "Video",
+          "alt": "Community Stats: a walk through its views",
+          "width": 820,
+          "height": 858
         },
-        { "id": "clan", "label": "Clan", "alt": "Clan members ranked by experience" },
-        { "id": "lists", "label": "Lists", "alt": "Two named lists of players" },
-        { "id": "list-weeks", "label": "List by week", "alt": "One list compared week by week" },
-        { "id": "recents", "label": "Recents", "alt": "Players and clans looked up before" }
+        {
+          "id": "panes/community-me",
+          "kind": "image",
+          "label": "Me",
+          "alt": "One player's skills with gains by hour and week",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/community-me-weeks",
+          "kind": "image",
+          "label": "My weeks",
+          "alt": "Gains in each skill over four weeks",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/community-me-history",
+          "kind": "image",
+          "label": "My history",
+          "alt": "One player's experience history",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/community-me-loot",
+          "kind": "image",
+          "label": "My loot",
+          "alt": "One player's loot over the last seven days",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/community-clan",
+          "kind": "image",
+          "label": "Clan",
+          "alt": "Clan members ranked by experience",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/community-lists",
+          "kind": "image",
+          "label": "Lists",
+          "alt": "Two named lists of players",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/community-list-weeks",
+          "kind": "image",
+          "label": "List by week",
+          "alt": "One list compared week by week",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/community-recents",
+          "kind": "image",
+          "label": "Recents",
+          "alt": "Players and clans looked up before",
+          "width": 820,
+          "height": 858
+        }
       ]
     },
     {
@@ -373,16 +773,30 @@
         "Buttons to open the data folder or back it up"
       ],
       "use": "Find the key that moves you between the game and the app.",
-      "shots": [
+      "media": [
         {
-          "id": "help",
-          "label": "Getting started",
-          "alt": "The first steps and a list of the panes"
+          "id": "panes/help",
+          "kind": "video",
+          "label": "Video",
+          "alt": "Help: a walk through its views",
+          "width": 820,
+          "height": 858
         },
         {
-          "id": "shortcuts",
+          "id": "panes/help-help",
+          "kind": "image",
+          "label": "Getting started",
+          "alt": "The first steps and a list of the panes",
+          "width": 820,
+          "height": 858
+        },
+        {
+          "id": "panes/help-shortcuts",
+          "kind": "image",
           "label": "Shortcuts",
-          "alt": "Keyboard shortcuts, and buttons for the data folder and backups"
+          "alt": "Keyboard shortcuts, and buttons for the data folder and backups",
+          "width": 820,
+          "height": 858
         }
       ]
     }
@@ -396,6 +810,10 @@
       "title": "Your history stays with you",
       "text": "It is saved on your own computer. No account and no analytics. Looking up a player sends only that name to a public stats site."
     },
-    { "title": "Not out yet", "text": "A tester build for Windows and Mac comes first." }
-  ]
+    {
+      "title": "Not out yet",
+      "text": "A tester build for Windows and Mac comes first."
+    }
+  ],
+  "disclaimer": "Unofficial. Not made or supported by Syrnia or its owners."
 }
