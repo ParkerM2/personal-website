@@ -51,6 +51,13 @@ export const brainDemoMeta: PageMeta = {
   image: "/brain/replay.webp",
 }
 
+export const tetherMeta: PageMeta = {
+  path: "/tether",
+  title: titled("Tether"),
+  description:
+    "An operations platform for a small custom shop: quotes, jobs, a calendar and one message each morning about what is due and what is stuck.",
+}
+
 export const notFoundMeta: PageMeta = {
   path: "/404",
   title: titled("Page not found"),
@@ -64,6 +71,7 @@ export const allPages: PageMeta[] = [
   brainMeta,
   brainDemoMeta,
   syrniaMeta,
+  tetherMeta,
 ]
 
 export const pageUrl = (page: PageMeta) =>

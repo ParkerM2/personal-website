@@ -1,0 +1,189 @@
+{
+  "intro": "An operations platform for a small custom shop. It takes a job from quote to finished work, and it makes sure nobody forgets one.",
+  "description": "I'm building it to replace paper work orders. It has a Windows app, an iPhone app and one server behind both. The test for every feature is simple: a customer should never arrive to collect work that nobody remembered was due.",
+  "tech": "TypeScript, React, Electron, React Native, Fastify, PostgreSQL",
+  "status": "The first version is built and tested, and isn't in daily use yet. A redesign of its screens comes next, then pictures and video.",
+  "exampleNote": "Every customer, job and price on this page is made up.",
+  "message": {
+    "title": "One message at 7:00 every morning",
+    "text": "It lists what is due and what is stuck. The wording says who has to act: a customer to call, a permit to wait for, or a job the shop can move itself. On a quiet day it still arrives and says all clear, so silence always means something is broken.",
+    "heading": "Example Shop, Thursday 11 March",
+    "groups": [
+      {
+        "label": "Due",
+        "lines": [
+          {
+            "job": "#1042 Van lettering",
+            "text": "Oak Street Plumbing. Overdue by 1 day, Wednesday 10 March (firm)"
+          },
+          {
+            "job": "#1047 24 work shirts",
+            "text": "Harbor Cafe. Due tomorrow, Friday 12 March (flexible)"
+          }
+        ]
+      },
+      {
+        "label": "Waiting",
+        "lines": [
+          {
+            "job": "#1039 Trailer wrap",
+            "text": "Pine Landscaping has been waiting on proof approved for 6 days. Not chased yet"
+          },
+          {
+            "job": "#1035 Storefront lettering",
+            "text": "Permit pending for 4 days, with a third party. Last chased 2 days ago"
+          },
+          {
+            "job": "#1044 Banner",
+            "text": "Sat at print for 3 days, ours to move"
+          }
+        ]
+      }
+    ],
+    "footer": "Staff only. Nothing in this message has been sent to any customer."
+  },
+  "quotes": {
+    "title": "Quotes",
+    "text": "Price any kind of job in one quote.",
+    "points": [
+      "Four kinds of line cover the work: material, labor, garments by size, and setup.",
+      "Prices are copied onto the quote when a line is added, so a later price change never alters it.",
+      "Old prices are flagged, and a material with no price can't be quoted.",
+      "Accepting a quote locks it and starts a job with its own copy, so what was agreed stays on record."
+    ],
+    "use": "The customer sees one total per group. Costs and markup stay in the shop.",
+    "staffLabel": "What the shop sees",
+    "customerLabel": "What the customer sees",
+    "lines": [
+      {
+        "name": "Printed vinyl",
+        "detail": "40 sq ft + 10% waste, $3.25, 60% markup",
+        "cents": 22880
+      },
+      { "name": "Install", "detail": "3 hours at $75", "cents": 22500 },
+      {
+        "name": "Work shirts",
+        "detail": "8 M, 10 L, 6 2XL at $4.50 (2XL +$2), 100% markup",
+        "cents": 24000
+      },
+      { "name": "Screens", "detail": "2 at $25", "cents": 5000 }
+    ],
+    "groups": [
+      { "name": "Van graphics", "cents": 45380 },
+      { "name": "Shirts", "cents": 29000 }
+    ]
+  },
+  "jobs": {
+    "title": "Jobs",
+    "text": "Every job carries the checklist for its kind of work.",
+    "points": [
+      "Each step belongs to the shop, the customer or a third party.",
+      "The first unticked step is where the job is. Nobody has to set a status.",
+      "Staff can edit the checklists. Jobs already running keep the one they started with.",
+      "Deposits and payments are recorded on the job, with what is still owed.",
+      "Customers are only emailed when someone reads the message and presses send."
+    ],
+    "use": "Open a job and see whose move it is.",
+    "label": "#1039 Trailer wrap",
+    "steps": [
+      { "name": "Design", "owner": "Shop", "isDone": true },
+      { "name": "Proof sent", "owner": "Shop", "isDone": true },
+      { "name": "Proof approved", "owner": "Customer", "isDone": false },
+      { "name": "Print", "owner": "Shop", "isDone": false },
+      { "name": "Laminate", "owner": "Shop", "isDone": false },
+      { "name": "Trim/weed", "owner": "Shop", "isDone": false },
+      { "name": "Vehicle dropped off", "owner": "Customer", "isDone": false },
+      { "name": "Install", "owner": "Shop", "isDone": false }
+    ]
+  },
+  "board": {
+    "title": "Home and calendar",
+    "text": "See the next seven days without asking anyone.",
+    "points": [
+      "Home sorts the week's jobs into four lanes, worked out from their checklists.",
+      "The calendar shows promised dates by month, week or day.",
+      "Late jobs stay marked as late until they are finished.",
+      "Each job has two dates: the one the customer was promised, and an earlier one for the shop."
+    ],
+    "use": "Anyone can answer “is it ready?” while the customer is on the phone.",
+    "label": "Home, the next seven days",
+    "lanes": [
+      { "name": "To do", "jobs": [{ "title": "#1049 Menu boards", "note": "Due in 5 days" }] },
+      {
+        "name": "In progress",
+        "jobs": [
+          { "title": "#1042 Van lettering", "note": "1 day late", "isLate": true },
+          { "title": "#1047 24 work shirts", "note": "Due tomorrow" }
+        ]
+      },
+      {
+        "name": "Waiting on approval",
+        "jobs": [{ "title": "#1039 Trailer wrap", "note": "Due in 6 days" }]
+      },
+      { "name": "Done", "jobs": [{ "title": "#1040 Window decals", "note": "Complete" }] }
+    ]
+  },
+  "repeats": {
+    "title": "Repeat orders",
+    "text": "“Same as last time” is the main way to take a job.",
+    "points": [
+      "Pick the customer and the earlier job, change the quantity, and set a date.",
+      "It shows last time's total beside today's before you save.",
+      "The new job uses the same artwork file, so there is no second copy to keep track of."
+    ],
+    "use": "Regulars reorder in a few steps, at today's prices.",
+    "carries": [
+      {
+        "label": "Carried over",
+        "items": ["Artwork", "Every line and quantity", "Steps up to the customer's approval"]
+      },
+      { "label": "Updated", "items": ["Material prices", "Labor rate"] },
+      { "label": "Left behind", "items": ["Old notes", "Old dates"] }
+    ]
+  },
+  "offline": {
+    "title": "On the phone, and offline",
+    "text": "Tick steps and take photos where the work happens.",
+    "points": [
+      "A photo files itself under the right customer, job and step.",
+      "Prices and settings can only be changed on the desktop.",
+      "If the connection drops, both apps follow one shared list of what still works, and say why something doesn't."
+    ],
+    "use": "Quotes and payments wait for the connection, because an old price or a lost payment costs money.",
+    "label": "When the connection is down",
+    "modes": [
+      { "label": "Still opens", "items": ["Schedule", "Open jobs"] },
+      { "label": "Saved, sent later", "items": ["Ticked steps", "Job notes", "Photos"] },
+      { "label": "Waits", "items": ["Quotes", "Repeat orders", "Payments"] }
+    ]
+  },
+  "built": {
+    "title": "How it's built",
+    "parts": [
+      {
+        "title": "One set of rules",
+        "text": "Totals, dates, checklists and the morning message live in one shared package. The desktop, the phone and the server all call it, so they can't disagree."
+      },
+      {
+        "title": "Agreements can't change",
+        "text": "The database itself refuses edits to an accepted quote's lines. Money is stored in whole cents."
+      },
+      {
+        "title": "Built with AI agents",
+        "text": "Each ticket runs in its own copy of the app with its own database. Agents work from written decisions, and checks stop them from skipping the rules."
+      },
+      {
+        "title": "Tested like a person uses it",
+        "text": "More than 1,800 automated tests, plus runs that click through the real desktop app on every pull request. Screens are also checked for layout and accessibility."
+      }
+    ]
+  },
+  "next": {
+    "title": "What's next",
+    "items": [
+      "The redesign of both apps",
+      "The first run on a server in the shop",
+      "Customer emails beside the right job, with AI drafting the quote for a person to check"
+    ]
+  }
+}
