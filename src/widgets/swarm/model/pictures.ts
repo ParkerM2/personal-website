@@ -1,4 +1,4 @@
-export type Picture = "house" | "robots" | "castle" | "brain" | "tower" | "letter"
+export type Picture = "house" | "robots" | "castle" | "brain" | "clipboard" | "letter"
 
 type Ctx = CanvasRenderingContext2D
 type Point = [x: number, y: number]
@@ -109,14 +109,19 @@ const pictures: Record<Picture, (g: Ctx, w: number, h: number) => void> = {
     }
     p.cut(() => p.box(0.485, 0, 0.03, 1))
   },
-  tower(g, w, h) {
+  /** A checklist on a clipboard: two steps ticked, one still open. */
+  clipboard(g, w, h) {
     const p = pen(g, w, h)
-    p.fill([0.5, 0.4], [0.34, 1], [0.66, 1])
-    p.cut(() => [0.58, 0.72, 0.87].forEach((y) => p.box(0.25, y, 0.5, 0.045)))
-    p.dot(0.5, 0.36, 0.085)
-    for (const r of [0.22, 0.35, 0.48]) {
-      for (const side of [0, Math.PI]) p.arc(0.5, 0.36, r, 0.055, side - 0.6, side + 0.6)
-    }
+    p.box(0.2, 0.1, 0.6, 0.9)
+    p.cut(() => {
+      p.box(0.33, 0.04, 0.34, 0.16)
+      p.line(0.04, [0.28, 0.38], [0.32, 0.43], [0.39, 0.32])
+      p.line(0.04, [0.28, 0.6], [0.32, 0.65], [0.39, 0.54])
+      p.box(0.28, 0.76, 0.1, 0.13)
+      for (const y of [0.35, 0.57, 0.795]) p.box(0.45, y, 0.27, 0.06)
+    })
+    p.box(0.36, 0.04, 0.28, 0.13)
+    p.dot(0.5, 0.045, 0.045)
   },
   letter(g, w, h) {
     const p = pen(g, w, h)

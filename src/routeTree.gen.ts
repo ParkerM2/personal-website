@@ -14,6 +14,7 @@ import { Route as BrainRouteImport } from './routes/brain'
 import { Route as BrainDemoRouteImport } from './routes/brain-demo'
 import { Route as EstatespaceRouteImport } from './routes/estatespace'
 import { Route as SyrniaRouteImport } from './routes/syrnia'
+import { Route as TetherRouteImport } from './routes/tether'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +41,11 @@ const SyrniaRoute = SyrniaRouteImport.update({
   path: '/syrnia',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TetherRoute = TetherRouteImport.update({
+  id: '/tether',
+  path: '/tether',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/brain-demo': typeof BrainDemoRoute
   '/estatespace': typeof EstatespaceRoute
   '/syrnia': typeof SyrniaRoute
+  '/tether': typeof TetherRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/brain-demo': typeof BrainDemoRoute
   '/estatespace': typeof EstatespaceRoute
   '/syrnia': typeof SyrniaRoute
+  '/tether': typeof TetherRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +70,22 @@ export interface FileRoutesById {
   '/brain-demo': typeof BrainDemoRoute
   '/estatespace': typeof EstatespaceRoute
   '/syrnia': typeof SyrniaRoute
+  '/tether': typeof TetherRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/brain' | '/brain-demo' | '/estatespace' | '/syrnia'
+  fullPaths:
+    '/' | '/brain' | '/brain-demo' | '/estatespace' | '/syrnia' | '/tether'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/brain' | '/brain-demo' | '/estatespace' | '/syrnia'
-  id: '__root__' | '/' | '/brain' | '/brain-demo' | '/estatespace' | '/syrnia'
+  to: '/' | '/brain' | '/brain-demo' | '/estatespace' | '/syrnia' | '/tether'
+  id:
+    | '__root__'
+    | '/'
+    | '/brain'
+    | '/brain-demo'
+    | '/estatespace'
+    | '/syrnia'
+    | '/tether'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +94,7 @@ export interface RootRouteChildren {
   BrainDemoRoute: typeof BrainDemoRoute
   EstatespaceRoute: typeof EstatespaceRoute
   SyrniaRoute: typeof SyrniaRoute
+  TetherRoute: typeof TetherRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,6 +134,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SyrniaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tether': {
+      id: '/tether'
+      path: '/tether'
+      fullPath: '/tether'
+      preLoaderRoute: typeof TetherRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -125,6 +150,7 @@ const rootRouteChildren: RootRouteChildren = {
   BrainDemoRoute: BrainDemoRoute,
   EstatespaceRoute: EstatespaceRoute,
   SyrniaRoute: SyrniaRoute,
+  TetherRoute: TetherRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

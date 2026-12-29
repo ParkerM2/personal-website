@@ -28,3 +28,7 @@
 # Brain page media: cache for 1 day
 /brain/*
   Cache-Control: public, max-age=86400
+
+# Tether page pictures: cache for 1 day
+/tether/*
+  Cache-Control: public, max-age=86400

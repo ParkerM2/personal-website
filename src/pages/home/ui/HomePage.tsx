@@ -210,7 +210,7 @@ function Project({ project }: { project: (typeof home.projects)[number] }) {
       <p className="mt-4 text-fg-secondary">{project.tech}</p>
       <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
         {project.links.map((link) =>
-          link.href === "/syrnia" || link.href === "/brain" ? (
+          link.href === "/syrnia" || link.href === "/brain" || link.href === "/tether" ? (
             <Link
               key={link.href}
               to={link.href}

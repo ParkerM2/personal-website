@@ -1,7 +1,7 @@
 import { useState } from "react"
 
-import { cn } from "@/lib/utils"
 import type syrnia from "@/shared/data/syrnia-client.json"
+import { Thumb } from "@/shared/ui/Thumb"
 
 type Pane = (typeof syrnia)["panes"][number]
 
@@ -78,6 +78,8 @@ export function PaneRow({ pane }: { pane: Pane }) {
         )}
         <ul className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-x-3 gap-y-4">
           <Thumb
+            width={WIDTH}
+            height={HEIGHT}
             src={`${base}-s.webp`}
             label="Video"
             isCurrent={shot === undefined}
@@ -88,6 +90,8 @@ export function PaneRow({ pane }: { pane: Pane }) {
           {pane.shots.map((item) => (
             <Thumb
               key={item.id}
+              width={WIDTH}
+              height={HEIGHT}
               src={`${base}-${item.id}-s.webp`}
               label={item.label}
               isCurrent={item.id === shotId}
@@ -99,45 +103,5 @@ export function PaneRow({ pane }: { pane: Pane }) {
         </ul>
       </div>
     </section>
-  )
-}
-
-interface ThumbProps {
-  src: string
-  label: string
-  isCurrent: boolean
-  onPick: () => void
-}
-
-function Thumb({ src, label, isCurrent, onPick }: ThumbProps) {
-  return (
-    <li>
-      <button
-        type="button"
-        aria-pressed={isCurrent}
-        onClick={onPick}
-        className="group block w-full cursor-pointer text-left"
-      >
-        <img
-          src={src}
-          alt=""
-          width={WIDTH}
-          height={HEIGHT}
-          loading="lazy"
-          className={cn(
-            "h-auto w-full border-[3px]",
-            isCurrent ? "border-accent" : "border-fg group-hover:border-accent",
-          )}
-        />
-        <span
-          className={cn(
-            "mt-1 block text-sm leading-tight",
-            isCurrent ? "font-extrabold" : "font-semibold text-fg-secondary",
-          )}
-        >
-          {label}
-        </span>
-      </button>
-    </li>
   )
 }
