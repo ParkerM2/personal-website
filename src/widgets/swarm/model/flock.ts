@@ -21,7 +21,8 @@ interface Dart {
 
 const STEP = 1000 / 60
 const AWAKE_MS = 5000
-const NARROW = 1024
+/** How far down the screen a scene's top must be for it to be the one being read. */
+const READING_LINE = 0.72
 const POINTER_REACH = 110
 const BURST_REACH = 330
 const FLIGHT_COLORS = ["--swarm-1", "--swarm-2", "--swarm-3"]
@@ -35,9 +36,9 @@ const shapeOf = (scene: HTMLElement): Picture | string[] => {
 /**
  * The swarm. It fills a fixed canvas behind the page and draws the picture of whichever scene is
  * being read. In `root`, a scene is `[data-swarm]` (a picture's name) or `[data-swarm-words]`
- * (lines split by `|`). Its picture goes in its own visible `[data-swarm-stage]`, or in the shared
- * one, `[data-swarm-stage="shared"]`. The swarm fades behind `[data-swarm-quiet]`, so text stays
- * readable while darts cross it.
+ * (lines split by `|`). Its picture goes in its `[data-swarm-stage]`; a scene whose stage is hidden
+ * is skipped. The swarm fades behind `[data-swarm-quiet]`, so text stays readable while darts cross
+ * it.
  */
 export class Flock {
   private readonly canvas: HTMLCanvasElement
@@ -179,19 +180,14 @@ export class Flock {
 
   /** Finds the scene being read, and moves with its stage as the page scrolls. */
   private follow() {
-    const scenes = [...this.root.querySelectorAll<HTMLElement>("[data-swarm], [data-swarm-words]")]
-    if (scenes.length === 0) return
-    const { innerWidth, innerHeight } = window
-    const boxes = scenes.map((scene) => scene.getBoundingClientRect())
-    const line = innerWidth < NARROW ? 0.72 : 0.5
-    const scene = scenes[activeScene(boxes, innerHeight, line)]
-
-    const own = scene.querySelector("[data-swarm-stage]")
-    const stage =
-      own !== null && own.getBoundingClientRect().height > 0
-        ? own
-        : this.root.querySelector('[data-swarm-stage="shared"]')
-    if (stage === null) return
+    const stages = [...this.root.querySelectorAll("[data-swarm-stage]")].flatMap((stage) => {
+      const scene = stage.closest<HTMLElement>("[data-swarm], [data-swarm-words]")
+      const isShown = stage.getBoundingClientRect().height > 0
+      return scene === null || !isShown ? [] : [{ scene, stage }]
+    })
+    if (stages.length === 0) return
+    const boxes = stages.map(({ scene }) => scene.getBoundingClientRect())
+    const { scene, stage } = stages[activeScene(boxes, window.innerHeight, READING_LINE)]
     const rect = stage.getBoundingClientRect()
 
     const drawing = shapeOf(scene)

@@ -101,6 +101,10 @@
   --color-warning: var(--warning);
   --color-info: var(--info);
 
+  /* Wide screens: 1800px and 2200px. In rem, like Tailwind's own, or the order breaks. */
+  --breakpoint-3xl: 112.5rem;
+  --breakpoint-4xl: 137.5rem;
+
   /* Radius */
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
@@ -133,6 +137,33 @@
   line-height: 0.98;
   letter-spacing: -0.02em;
   text-wrap: balance;
+}
+
+/* A page fills the screen, however wide. Its columns multiply; its lines of text stay short. */
+@utility page {
+  width: 100%;
+  padding: 6rem clamp(1.25rem, 3vw, 6rem);
+}
+
+@utility text-link {
+  font-weight: 700;
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+/* Ultrawide and 4K screens: a little larger, so text is not lost in the room. */
+@media (min-width: 137.5rem) and (min-height: 1100px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+@media (min-width: 200rem) and (min-height: 1700px) {
+  html {
+    font-size: 137.5%;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -1,54 +1,31 @@
 import { Link } from "@tanstack/react-router"
 
 import syrnia from "@/shared/data/syrnia-client.json"
-
-import { PaneRow } from "./PaneRow"
-import { TourVideo } from "./TourVideo"
+import { FeatureViewer } from "@/widgets/feature-viewer"
 
 export function SyrniaPage() {
   return (
-    <div className="mx-auto max-w-6xl px-5 pb-24 pt-24 sm:px-10">
+    <div className="page">
       <div className="grid items-end gap-x-12 gap-y-5 lg:grid-cols-2">
         <div>
           <h1 className="scene-title">Syrnia Client</h1>
-          <p className="mt-5 text-pretty text-xl leading-snug">{syrnia.tagline}</p>
+          <p className="mt-4 max-w-3xl text-pretty text-xl leading-snug">{syrnia.tagline}</p>
         </div>
-        <div>
+        <div className="max-w-3xl">
           <p className="text-pretty leading-normal">{syrnia.description}</p>
           <p className="mt-3 font-bold leading-normal">{syrnia.tech}</p>
         </div>
       </div>
-      <TourVideo video={syrnia.video} />
-      <p className="mt-3 max-w-3xl text-pretty text-fg-secondary">{syrnia.dataNote}</p>
 
-      <nav
-        aria-label="Panes"
-        className="mt-10"
-      >
-        <ul className="flex flex-wrap gap-x-5 gap-y-1">
-          {syrnia.panes.map((pane) => (
-            <li key={pane.id}>
-              <a
-                href={`#${pane.id}`}
-                className="inline-block py-1 font-bold underline decoration-2 underline-offset-4 hover:text-accent"
-              >
-                {pane.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <div className="mt-16 flex flex-col gap-20">
-        {syrnia.panes.map((pane) => (
-          <PaneRow
-            key={pane.id}
-            pane={pane}
-          />
-        ))}
+      <div className="mt-10">
+        <FeatureViewer
+          label="Parts of Syrnia Client"
+          features={syrnia.features}
+          folder="/syrnia"
+        />
       </div>
 
-      <dl className="mt-24 grid gap-x-10 gap-y-6 sm:grid-cols-3">
+      <dl className="mt-16 grid gap-x-10 gap-y-6 sm:grid-cols-3">
         {syrnia.principles.map((item) => (
           <div key={item.title}>
             <dt className="text-lg font-extrabold leading-tight">{item.title}</dt>
@@ -60,12 +37,14 @@ export function SyrniaPage() {
         <Link
           to="/"
           hash="contact"
-          className="font-bold underline decoration-2 underline-offset-4 hover:text-accent"
+          className="text-link"
         >
           Ask to test it
         </Link>
       </p>
-      <p className="mt-6 text-fg-secondary">{syrnia.disclaimer}</p>
+      <p className="mt-6 max-w-4xl text-pretty text-fg-secondary">
+        {syrnia.dataNote} {syrnia.disclaimer}
+      </p>
     </div>
   )
 }

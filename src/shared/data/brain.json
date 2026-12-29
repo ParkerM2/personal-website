@@ -1,35 +1,6 @@
 {
   "intro": "A system that gives my AI agents the right knowledge at the right moment, then shows me what they did with it, step by step and token by token.",
   "why": "The notes are Markdown files in a git repo. That part is simple on purpose. What makes it work is everything that runs around them.",
-  "uses": [
-    {
-      "title": "Change a file you have never seen",
-      "text": "An agent asks what covers a file before editing it. It gets a list of sections with their sizes, and opens only the one it needs.",
-      "terminal": "$ brain ref for src/widgets/swarm/model/flock.ts\npersonal-website:site  How the site is built  3,111 chars\n\n$ brain ref toc site\n#layers                       355 chars\n#the-home-page-and-the-swarm  1,058 chars\n#adding-or-removing-a-page    317 chars\n\n$ brain ref get 'site#adding-or-removing-a-page'\n1. The route file in src/routes\n2. Its entry in page-meta.ts, and in allPages\n3. For a removed page, a line in public/_redirects",
-      "note": "Real output from this website's notes, shortened.",
-      "result": "To add this page, an agent reads 317 characters of rules, not 3,111."
-    },
-    {
-      "title": "Pick up where the last session stopped",
-      "text": "Agents move their own tickets and write down what changed and what is left. The ticket is a text file, so the board in Obsidian updates as they do it.",
-      "video": {
-        "src": "/brain/board.mp4",
-        "poster": "/brain/board.webp",
-        "label": "A command moves a ticket to review and then to done, and the board follows"
-      },
-      "result": "A new session, on another computer or with another AI tool, starts from the ticket and not from a chat history."
-    },
-    {
-      "title": "Do the same job the same way",
-      "text": "A workflow is a list of steps, each a short file: who does it, what they may use, what to hand over. I edit them on a screen I built in Obsidian. This one is web research: split the question, read, check the claims against a second source, write it up.",
-      "video": {
-        "src": "/brain/workflow.mp4",
-        "poster": "/brain/workflow.webp",
-        "label": "Clicking through the steps of the web research workflow in the editor"
-      },
-      "result": "Changing a step changes it for every project that uses it."
-    }
-  ],
   "resultsIntro": "Because every run is measured, I can test a change before I keep it. The tests use finished tickets from my Syrnia project. They are small, so I read them as a direction and not as proof.",
   "results": [
     {
@@ -83,72 +54,138 @@
     }
   ],
   "watchIntro": "I built these screens as an Obsidian plugin, on top of the open-source Advanced Graph View. The recordings use real work on my Syrnia client. File names from its private code are hidden.",
-  "watch": [
+  "usage": [
     {
-      "title": "Every session, live on the map",
-      "text": "Each dot is something an agent can use: a rule, a reference, a skill, a step, another agent. A numbered badge is a running session. It moves to what the session is using and leaves a trail, and the feed on the right says what it was.",
-      "video": {
-        "src": "/brain/live.mp4",
-        "poster": "/brain/live.webp",
-        "label": "Four numbered sessions moving across the Brain map while a feed lists what each one uses"
-      },
-      "note": "Four builder sessions that ran side by side on 23 December, played back at 60 times the speed."
+      "label": "Starting the reviewer agents",
+      "tokens": 177
     },
     {
-      "title": "Replay any session",
-      "text": "Press play and a finished session runs through the map again. Below it is the timeline: how full the agent’s context was, when it was cut down to make room, every edit, and when each reviewer agent worked.",
-      "video": {
-        "src": "/brain/replay.mp4",
-        "poster": "/brain/replay.webp",
-        "label": "A finished session replayed on the map, with trails between the rules, references and agents it used"
-      },
-      "note": "One ticket, “Ctrl+K search opens views and settings”: 39 minutes of work and 170 stops."
+      "label": "Reading files",
+      "tokens": 151
     },
     {
-      "title": "What a ticket cost, and why",
-      "text": "One ticket can take several sessions: a coordinator, a builder and its reviewers. This screen joins them into one run and compares it with others like it. The first run here had nothing to fix. The second was sent back twice, and the screen flags it: 43 minutes of rework, where nine in ten runs stay under 10.",
-      "video": {
-        "src": "/brain/run.mp4",
-        "poster": "/brain/run.webp",
-        "label": "Two ticket runs opened in turn, each with its time, waiting, tokens, phases and sessions"
-      },
-      "note": "The list is a selection of my runs. Weighted tokens count cached input at a tenth and output at five times, close to how they are priced."
+      "label": "Starting the session",
+      "tokens": 87
     },
     {
-      "title": "Every step, with its tokens",
-      "text": "The same session as a line of steps. Each branch is a reviewer agent, each bar is the tokens that step brought in, and the table opens down to single actions: what was read, what was read twice, and what failed.",
-      "image": {
-        "src": "/brain/flow.webp",
-        "alt": "A session drawn as 19 steps with three reviewer branches, token bars under each step and a table of actions"
-      },
-      "note": "327 actions, 216k tokens brought in by tools, 6% of what it read from files read again."
+      "label": "Command output",
+      "tokens": 63
+    },
+    {
+      "label": "Searches and web",
+      "tokens": 1
     }
   ],
-  "usage": {
-    "title": "Where that session’s tokens came from",
-    "text": "Starting three reviewer agents brought in more than every file the session read. That makes it the first place to look for savings.",
-    "rows": [
-      {
-        "label": "Starting the reviewer agents",
-        "tokens": 177
-      },
-      {
-        "label": "Reading files",
-        "tokens": 151
-      },
-      {
-        "label": "Starting the session",
-        "tokens": 87
-      },
-      {
-        "label": "Command output",
-        "tokens": 63
-      },
-      {
-        "label": "Searches and web",
-        "tokens": 1
-      }
-    ],
-    "note": "Thousands of tokens. Conversation, thinking and edits are not counted."
-  }
+  "features": [
+    {
+      "id": "live",
+      "title": "Every session, live on the map",
+      "text": "Each dot is something an agent can use: a rule, a reference, a skill, a step, another agent. A numbered badge is a running session. It moves to what the session is using and leaves a trail, and the feed on the right says what it was.",
+      "note": "Four builder sessions that ran side by side on 23 December, played back at 60 times the speed.",
+      "media": [
+        {
+          "id": "live",
+          "kind": "video",
+          "label": "Video",
+          "alt": "Four numbered sessions moving across the Brain map while a feed lists what each one uses",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "id": "replay",
+      "title": "Replay any session",
+      "text": "Press play and a finished session runs through the map again. Below it is the timeline: how full the agent’s context was, when it was cut down to make room, every edit, and when each reviewer agent worked.",
+      "note": "One ticket, “Ctrl+K search opens views and settings”: 39 minutes of work and 170 stops.",
+      "media": [
+        {
+          "id": "replay",
+          "kind": "video",
+          "label": "Video",
+          "alt": "A finished session replayed on the map, with trails between the rules, references and agents it used",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "id": "run",
+      "title": "What a ticket cost, and why",
+      "text": "One ticket can take several sessions: a coordinator, a builder and its reviewers. This screen joins them into one run and compares it with others like it. The first run here had nothing to fix. The second was sent back twice, and the screen flags it: 43 minutes of rework, where nine in ten runs stay under 10.",
+      "note": "The list is a selection of my runs. Weighted tokens count cached input at a tenth and output at five times, close to how they are priced.",
+      "media": [
+        {
+          "id": "run",
+          "kind": "video",
+          "label": "Video",
+          "alt": "Two ticket runs opened in turn, each with its time, waiting, tokens, phases and sessions",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "Every step, with its tokens",
+      "text": "The same session as a line of steps. Each branch is a reviewer agent, each bar is the tokens that step brought in, and the table opens down to single actions: what was read, what was read twice, and what failed.",
+      "note": "327 actions, 216k tokens brought in by tools, 6% of what it read from files read again.",
+      "media": [
+        {
+          "id": "flow",
+          "kind": "image",
+          "label": "Steps",
+          "alt": "A session drawn as 19 steps with three reviewer branches, token bars under each step and a table of actions",
+          "width": 1440,
+          "height": 810
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Where that session’s tokens came from",
+      "text": "Starting three reviewer agents brought in more than every file the session read. That makes it the first place to look for savings.",
+      "note": "Thousands of tokens. Conversation, thinking and edits are not counted."
+    },
+    {
+      "id": "lookup",
+      "title": "Change a file you have never seen",
+      "text": "An agent asks what covers a file before editing it. It gets a list of sections with their sizes, and opens only the one it needs.",
+      "use": "To add this page, an agent reads 317 characters of rules, not 3,111.",
+      "note": "Real output from this website's notes, shortened."
+    },
+    {
+      "id": "tickets",
+      "title": "Pick up where the last session stopped",
+      "text": "Agents move their own tickets and write down what changed and what is left. The ticket is a text file, so the board in Obsidian updates as they do it.",
+      "use": "A new session, on another computer or with another AI tool, starts from the ticket and not from a chat history.",
+      "media": [
+        {
+          "id": "board",
+          "kind": "video",
+          "label": "Video",
+          "alt": "A command moves a ticket to review and then to done, and the board follows",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "id": "workflows",
+      "title": "Do the same job the same way",
+      "text": "A workflow is a list of steps, each a short file: who does it, what they may use, what to hand over. I edit them on a screen I built in Obsidian. This one is web research: split the question, read, check the claims against a second source, write it up.",
+      "use": "Changing a step changes it for every project that uses it.",
+      "media": [
+        {
+          "id": "workflow",
+          "kind": "video",
+          "label": "Video",
+          "alt": "Clicking through the steps of the web research workflow in the editor",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    }
+  ],
+  "terminal": "$ brain ref for src/widgets/swarm/model/flock.ts\npersonal-website:site  How the site is built  3,111 chars\n\n$ brain ref toc site\n#layers                       355 chars\n#the-home-page-and-the-swarm  1,058 chars\n#adding-or-removing-a-page    317 chars\n\n$ brain ref get 'site#adding-or-removing-a-page'\n1. The route file in src/routes\n2. Its entry in page-meta.ts, and in allPages\n3. For a removed page, a line in public/_redirects"
 }

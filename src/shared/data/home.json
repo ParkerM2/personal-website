@@ -16,8 +16,7 @@
         "title": "Layouts and data",
         "text": "Screens that fit phone to desktop, and one shared way to load data."
       }
-    ],
-    "before": "I started there on the React Native app for iOS and Android. Before that: a React Native internship at Spotlist, a MERN certificate from UT Austin, and a B.S. in Exercise Physiology from Mississippi State."
+    ]
   },
   "ai": {
     "title": "Learning AI on real code",
@@ -49,10 +48,6 @@
       "tech": "TypeScript, React, Electron, SQLite",
       "links": [
         {
-          "label": "See the app",
-          "href": "/syrnia"
-        },
-        {
           "label": "The extension's code",
           "href": "https://github.com/ParkerM2/Syrnia-Tracker"
         }
@@ -60,30 +55,32 @@
       "image": {
         "src": "/syrnia/tour.webp",
         "alt": "Syrnia Client with the game on the left and the dashboard on the right"
-      }
+      },
+      "page": "/syrnia"
     },
     {
       "title": "The Brain",
       "picture": "brain",
       "text": "A system that gives my AI agents the right rules and references as they work. I built the screens in Obsidian that show every session live on a map, replay it, and break down its time and tokens.",
       "tech": "Markdown, Node.js, Claude Code plugin, Obsidian",
-      "links": [
-        {
-          "label": "See how it works",
-          "href": "/brain"
-        }
-      ],
+      "links": [],
       "image": {
         "src": "/brain/live.webp",
         "alt": "Four AI sessions moving across the map of the Brain in Obsidian"
-      }
+      },
+      "page": "/brain"
     },
     {
       "title": "Tether",
       "picture": "clipboard",
       "text": "An operations platform that replaces paper work orders in a small custom shop. It covers quotes, jobs, a calendar and payments, and sends one message each morning about what is due and what is stuck.",
       "tech": "TypeScript, React, Electron, React Native, PostgreSQL",
-      "links": [{ "label": "See what it does", "href": "/tether" }]
+      "links": [],
+      "page": "/tether",
+      "image": {
+        "src": "/tether/home.webp",
+        "alt": "Tether's home screen: counts for today, then the week's jobs in four lanes"
+      }
     }
   ]
 }
