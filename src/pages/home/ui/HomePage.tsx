@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router"
 
 import { ContactForm } from "@/features/contact-form"
 import { siteConfig } from "@/shared/config"
+import { mediaUrl } from "@/shared/config/media"
 import home from "@/shared/data/home.json"
 import type { Picture } from "@/widgets/swarm"
 import { Swarm } from "@/widgets/swarm"
@@ -282,7 +283,7 @@ function Project({ project, onPoint }: ProjectProps) {
         className="block self-start"
       >
         <img
-          src={project.image.src}
+          src={mediaUrl(project.image.src)}
           alt=""
           width={1600}
           height={900}
