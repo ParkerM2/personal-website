@@ -1,4 +1,5 @@
 import path from "path"
+import { mediaVersions } from "./scripts/media-versions"
 import { staticPages } from "./scripts/static-pages"
 import { defineConfig } from "vite"
 import react from "@vitejs/plugin-react"
@@ -17,6 +18,7 @@ export default defineConfig({
     react(),
     staticPages(),
   ],
+  define: { __MEDIA_VERSIONS__: JSON.stringify(mediaVersions()) },
   build: {
     rollupOptions: {
       output: {
