@@ -40,7 +40,7 @@ export function Callout({ stop, onClose, children }: CalloutProps) {
       {box === null ? null : (
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed z-40 border-[3px] border-[#e0144c] shadow-[0_0_0_200vmax_rgb(22_15_41/0.55)]"
+          className="pointer-events-none fixed z-40 border-[3px] border-accent shadow-[0_0_0_200vmax_rgb(0_0_0/0.6)]"
           style={box}
         />
       )}
@@ -50,7 +50,7 @@ export function Callout({ stop, onClose, children }: CalloutProps) {
         aria-labelledby="callout-title"
         aria-describedby="callout-text"
         tabIndex={-1}
-        className="fixed z-50 w-[22rem] border-[3px] border-fg bg-bg-surface p-5 text-fg shadow-[6px_6px_0_#160f29] outline-none"
+        className="fixed z-50 w-[22rem] border-[3px] border-fg bg-bg-surface p-5 text-fg shadow-[6px_6px_0_var(--accent)] outline-none"
         style={place ?? { left: 0, top: 0, opacity: 0 }}
       >
         <h2
