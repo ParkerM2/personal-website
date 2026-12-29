@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 
 import { allPages, homeMeta, notFoundMeta, pageUrl } from "../src/shared/config/page-meta"
-import { renderPage, renderSitemap } from "./static-pages"
+import { renderHead, renderPage, renderSitemap } from "./static-pages"
 
 const template = readFileSync("index.html", "utf8")
 
@@ -45,4 +45,10 @@ describe("static pages", () => {
       "https://parkermanning.com/sitemap.xml",
     )
   })
+})
+
+it("versions every link-preview image", () => {
+  for (const page of allPages.filter(({ image }) => image !== undefined)) {
+    expect(renderHead(page)).toMatch(/og:image" content="[^"]+\?v=[0-9a-f]{8}"/)
+  }
 })
