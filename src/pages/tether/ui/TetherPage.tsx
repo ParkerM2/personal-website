@@ -2,9 +2,9 @@ import { Link } from "@tanstack/react-router"
 
 import tether from "@/shared/data/tether.json"
 
-import { Board, Checklist, Lists, QuoteExample } from "./examples"
 import { FeatureRow } from "./FeatureRow"
 import { MorningMessage } from "./MorningMessage"
+import { Shots } from "./Shots"
 
 export function TetherPage() {
   const { quotes, jobs, board, repeats, offline } = tether
@@ -21,38 +21,21 @@ export function TetherPage() {
         </div>
       </div>
       <p className="mt-8 max-w-3xl text-pretty leading-normal">{tether.status}</p>
+      <p className="mt-2 max-w-3xl text-pretty leading-normal text-fg-secondary">
+        {tether.exampleNote}
+      </p>
 
       <MorningMessage message={tether.message} />
-      <p className="mt-3 text-fg-secondary">{tether.exampleNote}</p>
 
       <div className="mt-24 flex flex-col gap-24">
-        <FeatureRow feature={quotes}>
-          <QuoteExample quote={quotes} />
-        </FeatureRow>
-        <FeatureRow feature={jobs}>
-          <Checklist
-            label={jobs.label}
-            steps={jobs.steps}
-          />
-        </FeatureRow>
-        <FeatureRow feature={board}>
-          <Board
-            label={board.label}
-            lanes={board.lanes}
-          />
-        </FeatureRow>
-        <FeatureRow feature={repeats}>
-          <Lists
-            label="What a repeat order brings with it"
-            lists={repeats.carries}
-          />
-        </FeatureRow>
-        <FeatureRow feature={offline}>
-          <Lists
-            label={offline.label}
-            lists={offline.modes}
-          />
-        </FeatureRow>
+        {[quotes, jobs, board, repeats, offline].map((feature) => (
+          <FeatureRow
+            key={feature.title}
+            feature={feature}
+          >
+            <Shots shots={feature.shots} />
+          </FeatureRow>
+        ))}
       </div>
 
       <section

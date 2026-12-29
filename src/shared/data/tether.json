@@ -2,45 +2,12 @@
   "intro": "An operations platform for a small custom shop. It takes a job from quote to finished work, and it makes sure nobody forgets one.",
   "description": "I'm building it to replace paper work orders. It has a Windows app, an iPhone app and one server behind both. The test for every feature is simple: a customer should never arrive to collect work that nobody remembered was due.",
   "tech": "TypeScript, React, Electron, React Native, Fastify, PostgreSQL",
-  "status": "The first version is built and tested, and isn't in daily use yet. A redesign of its screens comes next, then pictures and video.",
-  "exampleNote": "Every customer, job and price on this page is made up.",
+  "status": "The first version is built and tested, and isn't in daily use yet. A redesign of its screens comes next, so these pictures will change.",
+  "exampleNote": "The pictures are the real Windows app running on seed data. Every customer, job and price is made up.",
   "message": {
     "title": "One message at 7:00 every morning",
     "text": "It lists what is due and what is stuck. The wording says who has to act: a customer to call, a permit to wait for, or a job the shop can move itself. On a quiet day it still arrives and says all clear, so silence always means something is broken.",
-    "heading": "Example Shop, Thursday 11 March",
-    "groups": [
-      {
-        "label": "Due",
-        "lines": [
-          {
-            "job": "#1042 Van lettering",
-            "text": "Oak Street Plumbing. Overdue by 1 day, Wednesday 10 March (firm)"
-          },
-          {
-            "job": "#1047 24 work shirts",
-            "text": "Harbor Cafe. Due tomorrow, Friday 12 March (flexible)"
-          }
-        ]
-      },
-      {
-        "label": "Waiting",
-        "lines": [
-          {
-            "job": "#1039 Trailer wrap",
-            "text": "Pine Landscaping has been waiting on proof approved for 6 days. Not chased yet"
-          },
-          {
-            "job": "#1035 Storefront lettering",
-            "text": "Permit pending for 4 days, with a third party. Last chased 2 days ago"
-          },
-          {
-            "job": "#1044 Banner",
-            "text": "Sat at print for 3 days, ours to move"
-          }
-        ]
-      }
-    ],
-    "footer": "Staff only. Nothing in this message has been sent to any customer."
+    "alt": "The morning message for a made-up shop: six jobs due or overdue, then nine that are waiting, each with who has to act and when they were last chased."
   },
   "quotes": {
     "title": "Quotes",
@@ -52,25 +19,17 @@
       "Accepting a quote locks it and starts a job with its own copy, so what was agreed stays on record."
     ],
     "use": "The customer sees one total per group. Costs and markup stay in the shop.",
-    "staffLabel": "What the shop sees",
-    "customerLabel": "What the customer sees",
-    "lines": [
+    "shots": [
       {
-        "name": "Printed vinyl",
-        "detail": "40 sq ft + 10% waste, $3.25, 60% markup",
-        "cents": 22880
+        "id": "quote",
+        "label": "What the shop sees",
+        "alt": "A quote for 32 wrestling warm-ups, with its labor line and a garment line priced by size, cost and markup."
       },
-      { "name": "Install", "detail": "3 hours at $75", "cents": 22500 },
       {
-        "name": "Work shirts",
-        "detail": "8 M, 10 L, 6 2XL at $4.50 (2XL +$2), 100% markup",
-        "cents": 24000
-      },
-      { "name": "Screens", "detail": "2 at $25", "cents": 5000 }
-    ],
-    "groups": [
-      { "name": "Van graphics", "cents": 45380 },
-      { "name": "Shirts", "cents": 29000 }
+        "id": "quote-customer",
+        "label": "What the customer sees",
+        "alt": "The same quote as the customer sees it: design, apparel, decoration and one total of $1,487.84."
+      }
     ]
   },
   "jobs": {
@@ -84,16 +43,22 @@
       "Customers are only emailed when someone reads the message and presses send."
     ],
     "use": "Open a job and see whose move it is.",
-    "label": "#1039 Trailer wrap",
-    "steps": [
-      { "name": "Design", "owner": "Shop", "isDone": true },
-      { "name": "Proof sent", "owner": "Shop", "isDone": true },
-      { "name": "Proof approved", "owner": "Customer", "isDone": false },
-      { "name": "Print", "owner": "Shop", "isDone": false },
-      { "name": "Laminate", "owner": "Shop", "isDone": false },
-      { "name": "Trim/weed", "owner": "Shop", "isDone": false },
-      { "name": "Vehicle dropped off", "owner": "Customer", "isDone": false },
-      { "name": "Install", "owner": "Shop", "isDone": false }
+    "shots": [
+      {
+        "id": "job-steps",
+        "label": "Checklist",
+        "alt": "A van wrap's checklist, waiting on the customer to approve the proof for 13 days, with its deposit and balance below."
+      },
+      {
+        "id": "job",
+        "label": "One job",
+        "alt": "The same job from the top: its details, promised date, earlier shop date, vehicle and notes."
+      },
+      {
+        "id": "orders",
+        "label": "All jobs",
+        "alt": "The list of work orders, with each job's promised date, status and total."
+      }
     ]
   },
   "board": {
@@ -106,21 +71,22 @@
       "Each job has two dates: the one the customer was promised, and an earlier one for the shop."
     ],
     "use": "Anyone can answer “is it ready?” while the customer is on the phone.",
-    "label": "Home, the next seven days",
-    "lanes": [
-      { "name": "To do", "jobs": [{ "title": "#1049 Menu boards", "note": "Due in 5 days" }] },
+    "shots": [
       {
-        "name": "In progress",
-        "jobs": [
-          { "title": "#1042 Van lettering", "note": "1 day late", "isLate": true },
-          { "title": "#1047 24 work shirts", "note": "Due tomorrow" }
-        ]
+        "id": "home",
+        "label": "Home",
+        "alt": "Home: counts for today, then the next seven days' jobs in four lanes, with three late jobs outlined in orange."
       },
       {
-        "name": "Waiting on approval",
-        "jobs": [{ "title": "#1039 Trailer wrap", "note": "Due in 6 days" }]
+        "id": "month",
+        "label": "Month",
+        "alt": "The calendar by month, with late jobs marked and the coming week's jobs on their promised dates."
       },
-      { "name": "Done", "jobs": [{ "title": "#1040 Window decals", "note": "Complete" }] }
+      {
+        "id": "week",
+        "label": "Week",
+        "alt": "The calendar by week, each job showing its customer and the step it is on."
+      }
     ]
   },
   "repeats": {
@@ -132,13 +98,17 @@
       "The new job uses the same artwork file, so there is no second copy to keep track of."
     ],
     "use": "Regulars reorder in a few steps, at today's prices.",
-    "carries": [
+    "shots": [
       {
-        "label": "Carried over",
-        "items": ["Artwork", "Every line and quantity", "Steps up to the customer's approval"]
+        "id": "repeat",
+        "label": "Check and take it",
+        "alt": "Repeating an order for 75 yard signs: $2,823.94 last time, $3,057.09 today, with the approved steps already ticked."
       },
-      { "label": "Updated", "items": ["Material prices", "Labor rate"] },
-      { "label": "Left behind", "items": ["Old notes", "Old dates"] }
+      {
+        "id": "repeat-pick",
+        "label": "Pick the job",
+        "alt": "One customer's earlier jobs, each with its total, to pick which one to repeat."
+      }
     ]
   },
   "offline": {
@@ -150,11 +120,22 @@
       "If the connection drops, both apps follow one shared list of what still works, and say why something doesn't."
     ],
     "use": "Quotes and payments wait for the connection, because an old price or a lost payment costs money.",
-    "label": "When the connection is down",
-    "modes": [
-      { "label": "Still opens", "items": ["Schedule", "Open jobs"] },
-      { "label": "Saved, sent later", "items": ["Ticked steps", "Job notes", "Photos"] },
-      { "label": "Waits", "items": ["Quotes", "Repeat orders", "Payments"] }
+    "shots": [
+      {
+        "id": "offline-job",
+        "label": "A step, saved for later",
+        "alt": "The Windows app with no connection: a step ticked on a job is marked as not sent yet."
+      },
+      {
+        "id": "offline-quotes",
+        "label": "Quotes wait",
+        "alt": "The quotes screen with no connection, saying that quoting needs current prices."
+      },
+      {
+        "id": "offline-pay",
+        "label": "Payments wait",
+        "alt": "A job's payments with no connection: the button is off and the reason is written under it."
+      }
     ]
   },
   "built": {

@@ -7,7 +7,7 @@ interface Feature {
   use: string
 }
 
-/** One part of Tether: what it does, beside an example. The app's own pictures go in the same place. */
+/** One part of Tether: what it does, beside its screens. */
 export function FeatureRow({ feature, children }: { feature: Feature; children: ReactNode }) {
   const titleId = useId()
   return (
