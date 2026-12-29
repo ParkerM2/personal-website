@@ -10,7 +10,7 @@ export function mediaVersions(): Record<string, string> {
   return Object.fromEntries(
     FOLDERS.flatMap((folder) =>
       readdirSync(path.join(publicDir, folder), { recursive: true, encoding: "utf8" })
-        .filter((file) => /\.(webp|mp4)$/.test(file))
+        .filter((file) => /\.(webp|mp4|png)$/.test(file))
         .map((file) => [
           `/${folder}/${file.replaceAll("\\", "/")}`,
           createHash("sha256")
