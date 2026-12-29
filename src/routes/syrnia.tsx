@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router"
 
 import { SyrniaPage } from "@/pages/syrnia"
+import { mediaUrl } from "@/shared/config/media"
 import { pageHead, syrniaMeta } from "@/shared/config/page-meta"
 
 export const Route = createFileRoute("/syrnia")({
@@ -16,7 +17,7 @@ export const Route = createFileRoute("/syrnia")({
           rel: "preload",
           as: "image",
           type: "image/webp",
-          href: "/syrnia/tour.webp",
+          href: mediaUrl("/syrnia/tour.webp"),
           fetchPriority: "high",
         },
       ],

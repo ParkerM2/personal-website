@@ -66,7 +66,7 @@ describe("FeatureViewer", () => {
     fireEvent.click(screen.getByRole("button", { name: picture.label }))
     expect(screen.getByRole("img", { name: picture.alt })).toHaveAttribute(
       "src",
-      `/tether/${picture.id}.webp`,
+      expect.stringMatching(new RegExp(`^/tether/${picture.id}\\.webp\\?v=[0-9a-f]{8}$`)),
     )
     expect(screen.queryByLabelText(video.alt)).not.toBeInTheDocument()
   })

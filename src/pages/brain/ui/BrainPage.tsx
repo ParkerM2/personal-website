@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router"
 
+import { mediaUrl } from "@/shared/config/media"
 import brain from "@/shared/data/brain.json"
 import { FeatureViewer } from "@/widgets/feature-viewer"
 
@@ -110,7 +111,7 @@ export function BrainPage() {
           </p>
         </div>
         <img
-          src="/brain/ref.webp"
+          src={mediaUrl("/brain/ref.webp")}
           alt="The reference for this website, open in Obsidian"
           width={1280}
           height={720}

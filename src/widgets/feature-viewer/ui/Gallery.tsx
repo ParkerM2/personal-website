@@ -1,6 +1,7 @@
 import { useState } from "react"
 
 import { cn } from "@/lib/utils"
+import { mediaUrl } from "@/shared/config/media"
 
 import type { Media } from "../model/types"
 import { useAfterPageLoad } from "../model/useAfterPageLoad"
@@ -39,7 +40,7 @@ export function Gallery({ media, folder, isPicked }: GalleryProps) {
           {media.map((item) => (
             <Thumb
               key={item.id}
-              src={`${folder}/${item.id}-s.webp`}
+              src={mediaUrl(`${folder}/${item.id}-s.webp`)}
               label={item.label}
               width={item.width}
               height={item.height}
@@ -67,8 +68,8 @@ function Large({ media, src, isPicked }: { media: Media; src: string; isPicked: 
       <video
         // A new element, because `autoplay` added to a waiting one is ignored by some browsers.
         key={plays ? "plays" : "waits"}
-        src={`${src}.mp4`}
-        poster={`${src}.webp`}
+        src={mediaUrl(`${src}.mp4`)}
+        poster={mediaUrl(`${src}.webp`)}
         controls
         muted
         loop
@@ -84,14 +85,14 @@ function Large({ media, src, isPicked }: { media: Media; src: string; isPicked: 
   }
   return (
     <a
-      href={`${src}.webp`}
+      href={mediaUrl(`${src}.webp`)}
       target="_blank"
       rel="noreferrer"
       title="Open full size"
       className="block"
     >
       <img
-        src={`${src}.webp`}
+        src={mediaUrl(`${src}.webp`)}
         alt={media.alt}
         width={media.width}
         height={media.height}
