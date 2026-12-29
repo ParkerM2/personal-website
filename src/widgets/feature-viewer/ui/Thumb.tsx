@@ -9,7 +9,7 @@ interface ThumbProps {
   onPick: () => void
 }
 
-/** A small picture that switches the big one above it. */
+/** A small picture that switches the big one. */
 export function Thumb({ src, label, width, height, isCurrent, onPick }: ThumbProps) {
   return (
     <li>

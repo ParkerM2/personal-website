@@ -35,6 +35,13 @@ export const estateSpaceMeta: PageMeta = {
     "What I built at EstateSpace: a modal system, forms on TanStack Form, a form component library, notifications and responsive layouts.",
 }
 
+export const resumeMeta: PageMeta = {
+  path: "/resume",
+  title: titled("Job history"),
+  description:
+    "Parker Manning's jobs and education: Software Engineer at EstateSpace since April 2022, across web, mobile and AI tooling.",
+}
+
 export const brainMeta: PageMeta = {
   path: "/brain",
   title: titled("The Brain"),
@@ -68,6 +75,7 @@ export const notFoundMeta: PageMeta = {
 export const allPages: PageMeta[] = [
   homeMeta,
   estateSpaceMeta,
+  resumeMeta,
   brainMeta,
   brainDemoMeta,
   syrniaMeta,

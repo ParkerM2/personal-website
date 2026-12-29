@@ -1,0 +1,67 @@
+{
+  "intro": "Software engineer since 2022. I came to it from personal training, and learned to code while I was still coaching.",
+  "jobs": [
+    {
+      "dates": "April 2022 to now",
+      "role": "Software Engineer",
+      "org": "EstateSpace",
+      "where": "Remote",
+      "text": "I own full-stack features from product and design handoff to production. I joined as a junior engineer.",
+      "groups": [
+        {
+          "title": "Web",
+          "points": [
+            "Rebuilt the modal system on one reducer and one registry",
+            "Moved Contacts onto TanStack Form, with a shared library of form fields",
+            "Led the frontend of Notifications, which reminders later joined",
+            "Rebuilt fixed layouts as responsive ones, a calendar among them",
+            "Replaced hand-written API calls with shared React Query hooks"
+          ]
+        },
+        {
+          "title": "AI tooling",
+          "points": [
+            "Built the team's agent platform: specialist agents, automation skills, and references written for agents to read",
+            "Brought it to Claude Code, OpenAI Codex and GitHub Copilot",
+            "Built the quality gate that checks agents' code before it is pushed",
+            "Built the harness that runs several tickets at once and stops each one for a person's approval"
+          ]
+        },
+        {
+          "title": "Mobile",
+          "points": [
+            "Built and maintained the React Native app for iOS and Android. It was my first work there"
+          ]
+        }
+      ]
+    },
+    {
+      "dates": "March to April 2022",
+      "role": "Software Engineer Intern",
+      "org": "Spotlist",
+      "where": "",
+      "text": "React Native. I added Redux state across components and built screens to the design standard.",
+      "groups": []
+    },
+    {
+      "dates": "July 2020 to April 2021",
+      "role": "Personal Trainer",
+      "org": "Manduu America",
+      "where": "",
+      "text": "I trained clients and new trainers one to one, while learning to code.",
+      "groups": []
+    }
+  ],
+  "education": [
+    {
+      "dates": "September 2020 to January 2021",
+      "what": "Certificate, MERN Stack Software Development",
+      "org": "The University of Texas at Austin"
+    },
+    {
+      "dates": "January 2016 to May 2018",
+      "what": "B.S. Exercise Physiology",
+      "org": "Mississippi State University"
+    }
+  ]
+}
