@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "command": "node scripts/grok-guard.mjs",
+        "matcher": "Shell|Write|StrReplace|Delete|EditNotebook",
+        "timeout": 15
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": "node scripts/grok-guard.mjs",
+        "timeout": 15
+      }
+    ]
+  }
+}
